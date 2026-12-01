@@ -30,6 +30,22 @@ import { createCatalogsRouter } from './modules/catalogs/catalogs.routes.js';
 import { createCatalogsService } from './modules/catalogs/catalogs.service.js';
 
 // [imports:courses] Módulo de cursos (SGC-228): sus imports van debajo de esta línea.
+import { createGemini } from './integrations/gemini.js';
+import { createMailer } from './integrations/mailer.js';
+import { logger } from './lib/logger.js';
+import { createCourseAccess } from './modules/courses/course-access.js';
+import { createCourseAiService } from './modules/courses/course-ai.service.js';
+import { createCourseAttachmentsService } from './modules/courses/course-attachments.service.js';
+import { createCourseWorkflowService } from './modules/courses/course-workflow.service.js';
+import { createCoursesController } from './modules/courses/courses.controller.js';
+import { createCoursesRepository } from './modules/courses/courses.repository.js';
+import {
+  createAiRouter,
+  createCoursesRouter,
+  createReviewInboxRouter,
+} from './modules/courses/courses.routes.js';
+import { createCoursesService } from './modules/courses/courses.service.js';
+import { createNotificationsService } from './modules/notifications/notifications.service.js';
 
 const dir = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 
@@ -104,6 +120,30 @@ export function createApp({ env, db, mongoClient, dummyPasswordHash, integration
   api.use('/catalogs', createCatalogsRouter(createCatalogsController(catalogsService), guards));
 
   // [module:courses] Composición y rutas del módulo de cursos (SGC-228) debajo de esta línea.
+  const mailer = integrations.mailer ?? createMailer(env);
+  const gemini = integrations.gemini ?? createGemini(env);
+  const notifications = createNotificationsService({
+    mailer,
+    usersService,
+    publish: notificationStream.publish,
+    logger,
+    env,
+  });
+  const coursesRepository = createCoursesRepository(db);
+  const courseAccess = createCourseAccess({ coursesRepository, usersService });
+  const courseDeps = { coursesRepository, access: courseAccess, catalogs: catalogsService };
+  const coursesService = createCoursesService(courseDeps);
+  const coursesController = createCoursesController({
+    coursesService,
+    workflowService: createCourseWorkflowService({ ...courseDeps, notifications, logger }),
+    attachmentsService: createCourseAttachmentsService({ ...courseDeps, filesStore }),
+    aiService: createCourseAiService({ ...courseDeps, gemini }),
+  });
+  services.countCoursesCreatedBy = coursesService.countCoursesCreatedBy;
+  services.countCoursesUsing = coursesService.countCoursesUsing;
+  api.use('/courses', createCoursesRouter(coursesController, guards));
+  api.use('/review-inbox', createReviewInboxRouter(coursesController, guards));
+  api.use('/ai', createAiRouter(coursesController, guards));
 
   api.use(apiNotFound);
   app.use('/api/v1', api);
