@@ -223,7 +223,174 @@
     }
   },
   "courses": {
-    "codePending": "To be assigned"
+    "codePending": "To be assigned",
+    "modal": {
+      "close": "Close"
+    },
+    "list": {
+      "documentTitle": "Courses · Course Management System",
+      "subtitle": "Courses from all schools · Inactive ones are shown with the Status filter",
+      "count": {
+        "one": "{count} course",
+        "other": "{count} courses"
+      },
+      "filtersLabel": "Search and filter courses",
+      "search": "Search by code or name",
+      "schoolFilter": "School:",
+      "allSchools": "All",
+      "statusFilter": "Status:",
+      "allExceptInactive": "All except Inactive",
+      "applyFilters": "Apply filters",
+      "caption": "Courses from all schools",
+      "columns": {
+        "code": "Code",
+        "name": "Course name",
+        "school": "School",
+        "status": "Status",
+        "updatedAt": "Last modified"
+      },
+      "summary": "Showing {from}–{to} of {total}",
+      "paginationLabel": "Course pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "emptyTitle": "There are no courses yet",
+      "emptyDescription": "Courses will appear here once schools register them.",
+      "noResultsTitle": "No matching courses",
+      "noResultsDescription": "Try another term or clear the filters. The search ignores case and accents.",
+      "clearFilters": "Clear filters",
+      "errorTitle": "We could not load the courses",
+      "errorDescription": "Check your connection. Your filters and search were kept.",
+      "viewCourse": "View details of {course}",
+      "continueDraft": "Continue draft {course}",
+      "reviewCourse": "Review {course}",
+      "deactivateCourse": "Change {course} to Inactive"
+    },
+    "mine": {
+      "documentTitle": "My courses · Course Management System",
+      "subtitle": "Courses of your school",
+      "newCourse": "New course",
+      "filtersLabel": "Search and filter my courses",
+      "filtersToggle": "Filters",
+      "caption": "Courses of your school",
+      "emptyTitle": "You have no courses yet",
+      "emptyDescription": "Use \"New course\" to register the first one."
+    },
+    "deactivate": {
+      "title": "Change {course} to Inactive?",
+      "description": "The course no longer appears in the default list. It is not deleted: it keeps its data and history and can be found with the Status = Inactive filter.",
+      "confirm": "Change to Inactive",
+      "done": "The course was changed to Inactive."
+    },
+    "production": {
+      "title": "Move {course} to In production?",
+      "description": "It indicates that the course is now offered. The date and your user will be recorded.",
+      "confirm": "Move to In production",
+      "done": "The course was moved to In production."
+    },
+    "detail": {
+      "documentTitle": "Course details · Course Management System",
+      "title": "Course details",
+      "readOnly": "Read only",
+      "updatedMeta": "{school} · Last modified {updatedAt}",
+      "tabsLabel": "Course sections",
+      "codeRequestedPending": "Pending (requested from Curriculum Development)",
+      "totalHoursValue": "{hours} (calculated)",
+      "programValue": "Yes · {name}",
+      "ecommerceOpen": "Yes · {start} – {end}",
+      "noAttachments": "This course has no attachments.",
+      "downloadAttachment": "Download {name}",
+      "fileSize": {
+        "kb": "{size} KB",
+        "mb": "{size} MB"
+      },
+      "side": {
+        "label": "Course status and actions",
+        "codeValidated": "{code} · validated",
+        "codeNotValidated": "{code} · not validated",
+        "submittedAt": "Submitted for review",
+        "approvedAt": "Approved",
+        "productionAt": "In production since",
+        "deactivatedAt": "Inactive since"
+      },
+      "history": {
+        "created": "Created as draft",
+        "status": "Changed to {status}",
+        "codeAssigned": "Code assigned: {code}",
+        "codeCorrected": "Code corrected: {from} → {to}",
+        "current": "current status",
+        "done": "completed"
+      },
+      "actions": {
+        "continueEditing": "Continue editing"
+      },
+      "notFoundTitle": "Course not found",
+      "notFoundDescription": "The course does not exist or you do not have access to it.",
+      "errorTitle": "We could not load the course",
+      "errorDescription": "Check your connection and try again.",
+      "tabs": {
+        "summary": "Summary",
+        "competency": "Competency and profiles",
+        "program": "Program and metadata",
+        "attachments": "Attachments",
+        "history": "History"
+      },
+      "fields": {
+        "code": "Code",
+        "school": "School",
+        "name": "Course name",
+        "codeRequested": "Requested code from Curriculum Development",
+        "createdBy": "Registered by",
+        "createdAt": "Registration date",
+        "sfiaArea": "SFIA area",
+        "topic": "Topic",
+        "learningMethodology": "Learning methodology",
+        "complexityLevel": "Complexity level",
+        "certification": "Certification",
+        "certifyingBody": "Certifying body",
+        "credits": "Credits",
+        "modality": "Modality",
+        "classHours": "Class hours",
+        "extraClassHours": "Out-of-class hours",
+        "totalHours": "Total hours",
+        "powerCampusName": "Name in Power Campus",
+        "metaDescription": "Meta description",
+        "shortDescription": "Short description",
+        "longDescription": "Long description",
+        "competency": "Competency",
+        "specificCapabilities": "Specific capabilities",
+        "requiredPrerequisites": "Institutional prerequisites",
+        "desiredPrerequisites": "Desirable prerequisites",
+        "entryProfile": "Entry profile",
+        "exitProfile": "Exit profile",
+        "keywords": "Keywords",
+        "belongsToProgram": "Belongs to a program",
+        "ecommerce": "E-commerce open",
+        "currency": "Currency",
+        "metadataUpdatedAt": "Metadata last modified",
+        "metadata": "Metadata"
+      },
+      "sections": {
+        "identification": "Identification",
+        "classification": "Academic classification",
+        "workload": "Workload and modality",
+        "texts": "Texts and descriptions",
+        "competency": "Competency and profiles",
+        "program": "Program, e-commerce and metadata",
+        "attachments": "Attachments",
+        "history": "Course history"
+      }
+    },
+    "powerCampus": {
+      "title": "Data for Power Campus",
+      "subtitle": "Copy each value when transcribing",
+      "hours": "Class / out-of-class hours",
+      "total": "Total {hours}",
+      "copy": "Copy {field}",
+      "copied": "{field}: value copied.",
+      "copyFailed": "Could not copy. Select the text and copy it manually.",
+      "manualTitle": "Manual transcription",
+      "manualText": "The system is not integrated with Power Campus."
+    }
   },
   "users": {
     "created": "User registered successfully",
@@ -581,6 +748,424 @@
       "viewCatalog": "View catalog"
     }
   },
+  "courseForm": {
+    "newTitle": "New course",
+    "saved": "Draft saved.",
+    "counter": "{count}/{max}",
+    "requiredNote": "Fields marked with * are required to submit for review.",
+    "optional": "(optional)",
+    "loadErrorTitle": "We could not load the course",
+    "loadErrorDescription": "It may no longer exist or there may be no connection to the server.",
+    "header": {
+      "newMeta": "It is created as a Draft when saved",
+      "meta": "{school} · Last saved {date}",
+      "metaNoSchool": "Last saved {date}"
+    },
+    "status": {
+      "unsaved": "Not saved",
+      "unsavedChanges": "Unsaved changes",
+      "savedShort": "Saved",
+      "saved": "Draft saved · {date}"
+    },
+    "actions": {
+      "saveDraft": "Save draft",
+      "readyToSubmit": "Ready to submit"
+    },
+    "stepper": {
+      "title": "Course sections",
+      "position": "Step {current} of {total} · {name}",
+      "summary": "Step {current} of {total} · {percent}% of required fields",
+      "requiredComplete": "Required fields completed",
+      "percent": "{percent}%",
+      "complete": "Complete",
+      "toFix": {
+        "one": "{count} field to fix",
+        "other": "{count} fields to fix"
+      }
+    },
+    "steps": {
+      "identification": {
+        "title": "Identification",
+        "hint": "School, code and name",
+        "documentTitle": "Course · Identification · Course Management System",
+        "sectionTitle": "1. Identification",
+        "sectionSubtitle": "Minimum data to create the draft"
+      },
+      "classification": {
+        "title": "Academic classification",
+        "hint": "Institutional catalogs",
+        "documentTitle": "Course · Academic classification · Course Management System",
+        "sectionTitle": "2. Academic classification",
+        "sectionSubtitle": "Only current values of each catalog are offered"
+      },
+      "workload": {
+        "title": "Academic workload",
+        "hint": "Credits, hours and modality",
+        "documentTitle": "Course · Academic workload · Course Management System",
+        "sectionTitle": "3. Academic workload and modality",
+        "sectionSubtitle": "Total hours are calculated automatically"
+      },
+      "texts": {
+        "title": "Texts and descriptions",
+        "hint": "Limits 40 / 250 / 155",
+        "documentTitle": "Course · Texts and descriptions · Course Management System",
+        "sectionTitle": "4. Texts and descriptions",
+        "sectionSubtitle": "Real-time counters; the text is never trimmed automatically"
+      },
+      "competency": {
+        "title": "Competency and profiles",
+        "hint": "Competency, prerequisites, profiles",
+        "documentTitle": "Course · Competency and profiles · Course Management System",
+        "sectionTitle": "5. Competency, prerequisites and profiles",
+        "sectionSubtitle": "Learning purpose and intended audience"
+      },
+      "program": {
+        "title": "Program, e-commerce and metadata",
+        "hint": "Program, e-commerce, metadata",
+        "documentTitle": "Course · Program, e-commerce and metadata · Course Management System",
+        "sectionTitle": "6a. Program",
+        "sectionSubtitle": "If you check the box, the program name is required"
+      },
+      "attachments": {
+        "title": "Attachments",
+        "hint": "Word or PDF · optional",
+        "documentTitle": "Course · Attachments · Course Management System",
+        "sectionTitle": "7. Attachments (optional)",
+        "sectionSubtitle": "They support the Curriculum Development review"
+      },
+      "review": {
+        "title": "Review and submission",
+        "hint": "Full validation",
+        "documentTitle": "Course · Review and submission · Course Management System",
+        "sectionTitle": "Summary before submitting"
+      }
+    },
+    "fields": {
+      "schoolId": "School",
+      "code": "Course code",
+      "codeRequested": "Request code from Curriculum Development",
+      "name": "Course name",
+      "sfiaAreaId": "SFIA area",
+      "topicId": "Topic",
+      "learningMethodologyId": "Learning methodology",
+      "complexityLevel": "Complexity level",
+      "certificationId": "Certification",
+      "certifyingBodyId": "Certifying body",
+      "credits": "Credits",
+      "totalHours": "Total hours",
+      "classHours": "Class hours",
+      "extraClassHours": "Out-of-class hours",
+      "modality": "Modality",
+      "currency": "Currency",
+      "powerCampusName": "Power Campus name",
+      "shortDescription": "Short description",
+      "metaDescription": "Meta description",
+      "longDescription": "Long description",
+      "learningMethodology": "Learning methodology (wording)",
+      "competency": "Competency",
+      "specificCapabilities": "Specific capabilities",
+      "requiredPrerequisites": "Required prerequisites",
+      "desiredPrerequisites": "Desired prerequisites",
+      "entryProfile": "Entry profile",
+      "exitProfile": "Exit profile",
+      "keywords": "Keywords",
+      "belongsToProgram": "Belongs to a program",
+      "programName": "Program name",
+      "ecommerce": {
+        "isOpen": "E-commerce open",
+        "startDate": "Start date",
+        "endDate": "End date"
+      },
+      "metadata": "Metadata",
+      "metadataUpdatedAt": "Metadata last modified"
+    },
+    "identification": {
+      "infoTitle": "Progressive saving",
+      "infoText": "To save the draft you only need School, Code (or the request to Curriculum Development) and Name. The remaining fields are required when submitting.",
+      "schoolHelp": "Assigned from your profile; it cannot be changed.",
+      "codeHelp": "Format PREFIX-NUMBER, e.g. SOFT-101. It must be unique.",
+      "codeRequestedHelp": "If you do not know the code, check this box: the Code field is no longer required and Curriculum Development will generate it during the review.",
+      "nameHelp": "At least 3 characters."
+    },
+    "classification": {
+      "sfiaHelp": "It may be left unselected.",
+      "certificationHelp": "It always includes the “None” option.",
+      "certifyingBodyHelp": "Required because the course has a certification."
+    },
+    "workload": {
+      "creditsHelp": "Whole number between 1 and 12.",
+      "totalHoursHelp": "Class hours + Out-of-class hours · not editable.",
+      "hoursHelp": "Whole number between 0 and 300."
+    },
+    "texts": {
+      "aiInfoTitle": "Writing assistance with Gemini",
+      "aiInfoText": "Available for Methodology, Short description, Meta description and Long description. The proposal only replaces your text if you accept it.",
+      "powerCampusHelp": "Maximum 40 characters (Power Campus limit).",
+      "methodologyPending": "Pending validation",
+      "methodologyHelp": "The methodology is chosen from the catalog in step 2. Gemini can propose supporting wording that you can copy; it is not saved in the course."
+    },
+    "ai": {
+      "suggest": "Suggest with Gemini",
+      "suggestFor": {
+        "shortDescription": "Suggest with Gemini for the short description",
+        "metaDescription": "Suggest with Gemini for the meta description",
+        "longDescription": "Suggest with Gemini for the long description",
+        "learningMethodology": "Suggest with Gemini for the learning methodology"
+      },
+      "title": "Gemini proposal",
+      "disclaimer": "AI-generated · review before using",
+      "loading": "Generating proposal…",
+      "errorTitle": "Gemini did not respond",
+      "discard": "Discard",
+      "regenerate": "Regenerate",
+      "accept": "Use proposal",
+      "copy": "Copy text",
+      "copied": "Text copied to the clipboard.",
+      "copyFailed": "Could not copy. Select the text and copy it manually.",
+      "proposalLabel": "Proposal for {field}",
+      "length": {
+        "one": "{count} character",
+        "other": "{count} characters"
+      }
+    },
+    "competency": {
+      "competencyHelp": "No AI assistance."
+    },
+    "keywords": {
+      "placeholder": "Type and separate with commas…",
+      "help": "They are saved as individual tags, without duplicates.",
+      "remove": "Remove keyword {keyword}"
+    },
+    "program": {
+      "ecommerceTitle": "6b. E-commerce",
+      "ecommerceSubtitle": "Commercial availability of the course",
+      "metadataTitle": "6c. Metadata",
+      "metadataSubtitle": "Free text · structure pending validation",
+      "metadataUpdatedAtHelp": "Independent of the course's last modification.",
+      "metadataNotSaved": "No metadata saved yet"
+    },
+    "attachments": {
+      "dropPrefix": "Drag files here or",
+      "browse": "select them from your device",
+      "help": "Only .doc, .docx or .pdf files of up to 10 MB each.",
+      "listLabel": "Attached files",
+      "empty": "There are no attached files yet.",
+      "uploading": "Uploading files…",
+      "sizeKb": "{size} KB",
+      "sizeMb": "{size} MB",
+      "meta": "{size} · {date}",
+      "download": "Download {fileName}",
+      "delete": "Remove {fileName}",
+      "confirmDelete": "Remove “{fileName}” from the course? This action cannot be undone.",
+      "deleted": "Attachment removed.",
+      "uploaded": {
+        "one": "{count} file attached.",
+        "other": "{count} files attached."
+      },
+      "rejected": {
+        "file_type_not_allowed": "“{fileName}” was not attached: only .doc, .docx or .pdf files are allowed.",
+        "file_too_large": "“{fileName}” was not attached: it exceeds the 10 MB maximum."
+      }
+    },
+    "review": {
+      "allComplete": "All required sections are complete",
+      "missing": {
+        "one": "{count} field is missing before you can submit",
+        "other": "{count} fields are missing before you can submit"
+      },
+      "complete": "Complete",
+      "pending": {
+        "one": "{count} field to complete",
+        "other": "{count} fields to complete"
+      },
+      "attachments": {
+        "one": "{count} attachment (optional)",
+        "other": "{count} attachments (optional)"
+      },
+      "goToSection": "Go to section",
+      "keyDataTitle": "Key course data",
+      "keyDataSubtitle": "Check before submitting",
+      "infoTitle": "What happens when you submit",
+      "infoText": "The course moves to In development, Curriculum Development receives an email and a desktop notification, and you will no longer be able to edit it.",
+      "blockedTitle": {
+        "one": "Cannot submit: {count} field needs attention",
+        "other": "Cannot submit: {count} fields need attention"
+      },
+      "blockedText": "Fix them in the sections indicated. Everything you entered was kept.",
+      "blockedItem": "{field}: {message}",
+      "confirmTitle": "Submit {course} for review?",
+      "confirmDescription": "The course will move to In development and you will no longer be able to edit it. Curriculum Development will receive an email and a desktop notification.",
+      "confirm": "Submit for review",
+      "closeDialog": "Close"
+    },
+    "submitted": {
+      "documentTitle": "Course submitted · Course Management System",
+      "readOnly": "Read only",
+      "meta": "Submitted {date} · {school}",
+      "alertTitle": "Course submitted for review",
+      "alertText": "Curriculum Development was notified. We will email you when it is approved. The course can no longer be edited.",
+      "viewDetail": "View course details",
+      "backToCourses": "Back to My courses"
+    }
+  },
+  "review": {
+    "inbox": {
+      "documentTitle": "Review inbox · Course Management System",
+      "subtitle": "In development courses from all schools · oldest first",
+      "count": {
+        "one": "{count} pending course",
+        "other": "{count} pending courses"
+      },
+      "filtersLabel": "Search and filter the inbox",
+      "caption": "In development courses pending review, oldest first",
+      "columns": {
+        "submittedAt": "Submitted",
+        "waiting": "Waiting"
+      },
+      "waitingToday": "Today",
+      "waitingDays": {
+        "one": "{count} day",
+        "other": "{count} days"
+      },
+      "review": "Review",
+      "paginationLabel": "Inbox pagination",
+      "cardsLabel": "Courses pending review",
+      "emptyTitle": "There are no courses pending review",
+      "emptyDescription": "Courses submitted by schools will appear here."
+    },
+    "course": {
+      "documentTitle": "Course review · Course Management System",
+      "title": "Course review",
+      "submittedMeta": "{school} · Submitted by {author} · {submittedAt}"
+    },
+    "code": {
+      "title": "Course code",
+      "registeredLabel": "Registered by the School Director",
+      "notValidated": "Not validated",
+      "validated": "Validated",
+      "correct": "Correct",
+      "validate": "Validate code",
+      "requestedTitle": "The School Director requested the code",
+      "requestedText": "Generate the next available code with the school prefix and adjust it if needed.",
+      "generate": "Generate code",
+      "newCode": "New code",
+      "proposedCode": "Proposed code",
+      "formatHint": "PREFIX-NUMBER format, unique (for example, SOFT-102). Who changed the code and when will be recorded.",
+      "save": "Save code",
+      "validatedNotice": "Code validated.",
+      "savedNotice": "Code saved and validated."
+    },
+    "decision": {
+      "title": "Decision",
+      "approve": "Approve course",
+      "approveHint": "Validate the code to enable approval.",
+      "productionHint": "\"Move to In production\" when the course starts being offered.",
+      "notInReview": "This course is no longer under review."
+    },
+    "approve": {
+      "title": "Approve {course}?",
+      "description": "The status will change to Approved and your user and the date will be recorded. The School Director and the Vice-Rectorate will be notified for transcription to Power Campus."
+    },
+    "approved": {
+      "title": "Course approved",
+      "text": "Your user and the date ({date}) were recorded. The system notifies the School Director and the Vice-Rectorate."
+    },
+    "error": {
+      "title": "The course could not be approved",
+      "text": "The course keeps its previous status: it was not partially approved.",
+      "retry": "Retry approval"
+    }
+  },
+  "reports": {
+    "readOnly": "Read only",
+    "calculatedAt": "Calculated at the time of the query",
+    "noExport": "No export",
+    "updated": "Report updated",
+    "scrollHint": "Scroll horizontally to see all columns →",
+    "requiredNote": "Fields marked with * are required.",
+    "errorTitle": "We could not load the report",
+    "errorDescription": "Check your connection. Your filters were kept.",
+    "notRunTitle": "Query not run",
+    "tabs": {
+      "label": "Report types",
+      "production": "Production",
+      "history": "History and comparison",
+      "historyLabel": "History report type",
+      "period": "By period",
+      "comparison": "Comparison"
+    },
+    "events": {
+      "created": "Created",
+      "approved": "Approved",
+      "deactivated": "Deactivated"
+    },
+    "production": {
+      "documentTitle": "Production report · Course Management System",
+      "title": "Course production",
+      "filtersLabel": "Filter production report",
+      "schoolFilter": "School:",
+      "programFilter": "Degree program:",
+      "allOption": "All",
+      "programFilterPending": "Degree program filter: course–program relationship pending validation",
+      "schoolLocked": "The school filter is fixed for your role.",
+      "applyFilters": "Apply filters",
+      "courses": "Courses",
+      "shareOfTotal": "{percent} of total",
+      "schoolCount": {
+        "one": "{count} school",
+        "other": "{count} schools"
+      },
+      "courseCount": {
+        "one": "Total: {count} course",
+        "other": "Total: {count} courses"
+      },
+      "byStatusTitle": "Courses by status",
+      "tableTitle": "Courses by school and status",
+      "bySchoolTitle": "By school",
+      "school": "School",
+      "total": "Total",
+      "institutionalTotal": "Institutional total",
+      "emptyTitle": "There are no courses to show",
+      "emptyDescription": "There are no courses registered for the selected filter yet."
+    },
+    "history": {
+      "documentTitle": "History report by period · Course Management System",
+      "title": "History and comparison",
+      "filtersTitle": "Report period",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "inPeriod": "In the period",
+      "chartTitle": "Created, approved and deactivated",
+      "inactiveNote": "Inactive courses are counted in the period in which they were created or approved.",
+      "monthlyTable": "View data table by month",
+      "caption": "Courses created, approved and deactivated by month",
+      "month": "Month",
+      "emptyTitle": "No activity in the period",
+      "emptyDescription": "No courses were created, approved or deactivated between the selected dates.",
+      "notRunDescription": "Fix the date range to see the results."
+    },
+    "comparison": {
+      "documentTitle": "Comparison report · Course Management System",
+      "title": "History and comparison",
+      "filtersTitle": "Months to compare",
+      "month": "Month",
+      "yearA": "Year A",
+      "yearB": "Year B",
+      "sameYear": "Choose two different years.",
+      "compare": "Compare",
+      "versus": "{a} vs. {b}",
+      "caption": "Comparison of {a} and {b}",
+      "tableSubtitle": "Values side by side with their difference",
+      "metric": "Metric",
+      "difference": "Difference",
+      "chartTitle": "Visual comparison",
+      "chartSubtitle": "Year A vs. Year B",
+      "emptyTitle": "No activity in the compared months",
+      "emptyDescription": "No courses were created, approved or deactivated in either month.",
+      "notRunDescription": "Choose two different years to compare."
+    }
+  },
   "shell": {
     "languageRemembered": "Your preference is remembered.",
     "role": "Role",
@@ -592,5 +1177,105 @@
     "compactNav": "Compact main navigation",
     "topBar": "Top bar",
     "breadcrumb": "Breadcrumb"
+  },
+  "home": {
+    "documentTitle": "Home · Course Management System",
+    "updated": "Summary updated",
+    "errorTitle": "We couldn't load the summary",
+    "errorDescription": "Check your connection and try again.",
+    "notAvailable": "—",
+    "allSchools": "All schools",
+    "coursesRegistered": "Registered courses",
+    "approvedMeta": "Waiting to move to production",
+    "offered": "Being offered",
+    "viewAll": "View all",
+    "productionReport": "Production report",
+    "chart": {
+      "caption": "Chart with labeled values; the data table shows the same information.",
+      "showTable": "Show data table",
+      "schoolsTitle": "Courses by status and school",
+      "schoolsSubtitle": "Current count per school",
+      "schoolSummary": {
+        "one": "{school}: {count} course",
+        "other": "{school}: {count} courses"
+      },
+      "monthSummary": "{month}: {count}"
+    },
+    "admin": {
+      "subtitle": "Summary at the time of the query",
+      "users": "Users",
+      "directorCount": {
+        "one": "{count} school director",
+        "other": "{count} school directors"
+      },
+      "inReview": "Under review",
+      "inReviewMeta": "Courses in In development status",
+      "programCount": {
+        "one": "{count} degree program",
+        "other": "{count} degree programs"
+      },
+      "quickLinks": "Quick links",
+      "newUser": "Register user",
+      "csvImport": "Import catalog CSV",
+      "schoolsAndPrograms": "Schools and degree programs"
+    },
+    "director": {
+      "greeting": "Hello, {name}",
+      "scope": "{school} · only your school's courses",
+      "draftMeta": "Not yet submitted for review",
+      "inDevelopmentMeta": "Under review by Curriculum Development",
+      "draftsTitle": "Pick up where you left off",
+      "draftsSubtitle": "Drafts sorted by last save",
+      "progress": "Progress",
+      "lastSaved": "Last saved",
+      "progressLabel": "Required fields complete for {course}",
+      "continue": "Continue",
+      "noDraftsTitle": "You have no pending drafts",
+      "noDraftsDescription": "Courses you save as drafts will appear here."
+    },
+    "curriculum": {
+      "subtitle": "Institutional course review",
+      "openInbox": "Open inbox",
+      "pending": "Pending review",
+      "oldest": "Oldest submission",
+      "codePending": "Code pending",
+      "codePendingMeta": "Requested by directors",
+      "nextTitle": "Next in the inbox",
+      "nextSubtitle": "From oldest to newest",
+      "viewInbox": "View inbox",
+      "caption": "Next courses in the review inbox, from oldest to newest"
+    },
+    "rector": {
+      "documentTitle": "Institutional production · Course Management System",
+      "title": "Institutional production",
+      "viewReports": "View reports",
+      "approvedYear": "Approved {year}",
+      "monthRange": "{from} – {to}",
+      "inactive": "Inactive",
+      "inactiveMeta": "Their history is kept",
+      "productionTitle": "Production by school",
+      "productionSubtitle": "Courses by status",
+      "approvedByMonth": "Approved by month · {year}",
+      "approvedSubtitle": "Courses that moved to Approved",
+      "approvedColumn": "Approved",
+      "month": "Month",
+      "noApproved": "No courses have been approved this year yet"
+    },
+    "viceRector": {
+      "documentTitle": "Recently approved courses · Course Management System",
+      "title": "Recently approved courses",
+      "transcription": "For manual transcription into Power Campus",
+      "week": "Approved (7 days)",
+      "since": "Since {date}",
+      "month": "Approved this month",
+      "recentTitle": "Recently approved",
+      "recentSubtitle": "Courses in Approved status, from newest to oldest",
+      "caption": "Recently approved courses with their Power Campus name",
+      "viewDetail": "View details",
+      "noApprovedTitle": "There are no courses in Approved status",
+      "noApprovedDescription": "Courses approved by Curriculum Development will appear here.",
+      "manualTitle": "No Power Campus integration",
+      "manualDescription": "Transcription is manual and done outside the system."
+    }
   }
 }
