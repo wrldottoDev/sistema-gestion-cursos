@@ -3,13 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mis cursos · Sistema de Gestión de Cursos</title>
+    <title data-i18n="courses.mine.documentTitle">Mis cursos · Sistema de Gestión de Cursos</title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/my-courses.page.js"></script> (C-02, TB-03, MB-02, RF-009, RF-039, RF-041) -->
+    <script type="module" src="/js/pages/my-courses.page.js"></script>
+    <!-- C-02, TB-03, MB-02 · RF-009, RF-039, RF-041 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
@@ -31,7 +34,7 @@
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">Mis cursos</p>
+        <p class="app-mobilebar__title" aria-hidden="true" data-i18n="nav.myCourses">Mis cursos</p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
@@ -65,21 +68,42 @@
         </button>
         <ul class="app-rail__list">
           <li>
-            <a class="app-rail__link" href="/pages/home-director.html"
+            <a class="app-rail__link" href="/pages/home-admin.html"
               ><svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-layout-dashboard"></use></svg
               >Inicio</a
             >
           </li>
           <li>
-            <a class="app-rail__link" href="/pages/my-courses.html" aria-current="page"
+            <a class="app-rail__link" href="/pages/users.html" aria-current="page"
+              ><svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-user"></use></svg
+              >Usuarios</a
+            >
+          </li>
+          <li>
+            <a class="app-rail__link" href="/pages/catalogs.html"
+              ><svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-layers"></use></svg
+              >Catálogos</a
+            >
+          </li>
+          <li>
+            <a class="app-rail__link" href="/pages/csv-import.html"
+              ><svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-upload"></use></svg
+              >CSV</a
+            >
+          </li>
+          <li>
+            <a class="app-rail__link" href="/pages/courses.html"
               ><svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-book-open"></use></svg
               >Cursos</a
             >
           </li>
           <li>
-            <a class="app-rail__link" href="/pages/report-production-director.html"
+            <a class="app-rail__link" href="/pages/report-production.html"
               ><svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-chart-column"></use></svg
               >Reportes</a
@@ -108,7 +132,7 @@
             ></button>
           </div>
           <div class="offcanvas-body app-sidebar__body">
-            <a class="app-sidebar__brand" href="/pages/home-director.html">
+            <a class="app-sidebar__brand" href="/pages/home-admin.html">
               <img
                 class="app-sidebar__logo"
                 src="/img/logo-horizontal-blanco.svg"
@@ -126,21 +150,42 @@
               <p class="app-sidebar__heading" id="sidebar-menu-label" data-i18n="nav.menu">Menú</p>
               <ul class="app-sidebar__list">
                 <li>
-                  <a class="app-sidebar__link" href="/pages/home-director.html"
+                  <a class="app-sidebar__link" href="/pages/home-admin.html"
                     ><svg class="icon" aria-hidden="true" focusable="false">
                       <use href="/img/icons.svg#i-layout-dashboard"></use></svg
                     >Inicio</a
                   >
                 </li>
                 <li>
-                  <a class="app-sidebar__link" href="/pages/my-courses.html" aria-current="page"
+                  <a class="app-sidebar__link" href="/pages/users.html" aria-current="page"
                     ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-book-open"></use></svg
-                    >Mis cursos</a
+                      <use href="/img/icons.svg#i-user"></use></svg
+                    >Usuarios</a
                   >
                 </li>
                 <li>
-                  <a class="app-sidebar__link" href="/pages/report-production-director.html"
+                  <a class="app-sidebar__link" href="/pages/catalogs.html"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-layers"></use></svg
+                    >Catálogos</a
+                  >
+                </li>
+                <li>
+                  <a class="app-sidebar__link" href="/pages/csv-import.html"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-upload"></use></svg
+                    >Importar CSV</a
+                  >
+                </li>
+                <li>
+                  <a class="app-sidebar__link" href="/pages/courses.html"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-book-open"></use></svg
+                    >Cursos</a
+                  >
+                </li>
+                <li>
+                  <a class="app-sidebar__link" href="/pages/report-production.html"
                     ><svg class="icon" aria-hidden="true" focusable="false">
                       <use href="/img/icons.svg#i-chart-column"></use></svg
                     >Reportes</a
@@ -199,8 +244,12 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/home-director.html">Inicio</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Mis cursos</li>
+              <li class="breadcrumb-item">
+                <a href="/" data-i18n="nav.home">Inicio</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page" data-i18n="nav.myCourses">
+                Mis cursos
+              </li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
@@ -277,8 +326,6 @@
                 <dl class="user-menu__details">
                   <dt data-i18n="shell.role">Rol</dt>
                   <dd></dd>
-                  <dt>Escuela</dt>
-                  <dd>Ingeniería del Software</dd>
                 </dl>
                 <fieldset>
                   <legend class="form-legend" data-i18n="common.interfaceLanguage">
@@ -328,37 +375,52 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">Mis cursos</h1>
-              <p class="page-header__subtitle">Escuela de Ingeniería del Software · 36 cursos</p>
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-i18n="nav.myCourses"
+              >
+                Mis cursos
+              </h1>
+              <p class="page-header__subtitle">
+                <span data-i18n="courses.mine.subtitle">Cursos de su escuela</span
+                ><span data-field="total"></span>
+              </p>
             </div>
             <div class="page-header__actions">
               <a class="btn btn-primary" href="/pages/course-form-identification.html"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-plus"></use></svg
-                >Nuevo curso</a
+                ><span data-i18n="courses.mine.newCourse">Nuevo curso</span></a
               >
             </div>
           </div>
-
+          <!-- A11Y-26: anuncia el total de resultados sin mover el foco -->
+          <p class="visually-hidden" role="status" data-list-status></p>
           <form
             class="filter-bar"
             role="search"
             aria-label="Buscar y filtrar mis cursos"
+            data-i18n-attr="aria-label:courses.mine.filtersLabel"
             data-form="course-filters"
           >
             <div class="search-field">
               <svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-search"></use>
               </svg>
-              <label class="visually-hidden" for="course-search">Buscar por código o nombre</label>
+              <label class="visually-hidden" for="course-search" data-i18n="courses.list.search"
+                >Buscar por código o nombre</label
+              >
               <input
                 class="form-control"
                 id="course-search"
                 name="q"
                 type="search"
                 placeholder="Buscar por código o nombre"
+                data-i18n-attr="placeholder:courses.list.search"
+                autocomplete="off"
               />
             </div>
+
             <button
               class="icon-button border rounded-3 bg-white d-md-none"
               type="button"
@@ -367,6 +429,7 @@
               aria-expanded="false"
               aria-controls="course-filters"
               aria-label="Filtros"
+              data-i18n-attr="aria-label:courses.mine.filtersToggle"
             >
               <svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-funnel"></use>
@@ -374,417 +437,374 @@
             </button>
             <div class="collapse d-md-block" id="course-filters">
               <div class="d-flex flex-wrap gap-3">
+                <!-- RF-009, RF-041 CA3: el filtro de escuela está fijo; el servidor limita el alcance -->
                 <div class="filter-select filter-select--locked">
                   <svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-lock"></use>
                   </svg>
-                  <label class="filter-select__label" for="course-school-filter">Escuela:</label>
+                  <label
+                    class="filter-select__label"
+                    for="course-school-filter"
+                    data-i18n="courses.list.schoolFilter"
+                    >Escuela:</label
+                  >
                   <select
                     class="form-select filter-select__control"
                     id="course-school-filter"
                     name="schoolId"
                     disabled
-                  >
-                    <option value="software-engineering" selected>Ingeniería del Software</option>
-                  </select>
+                  ></select>
                 </div>
-                <div class="filter-select">
+                <div class="filter-select" data-filter="status">
                   <svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-funnel"></use>
                   </svg>
-                  <label class="filter-select__label" for="course-status-filter">Estado:</label>
+                  <label
+                    class="filter-select__label"
+                    for="course-status-filter"
+                    data-i18n="courses.list.statusFilter"
+                    >Estado:</label
+                  >
                   <select
                     class="form-select filter-select__control"
                     id="course-status-filter"
                     name="status"
                   >
-                    <option value="" selected>Todos</option>
-                    <option value="draft">Borrador</option>
-                    <option value="in_development">En desarrollo</option>
-                    <option value="approved">Aprobado</option>
-                    <option value="in_production">En producción</option>
-                    <option value="inactive">Inactivo</option>
+                    <option value="" selected data-i18n="courses.list.allExceptInactive">
+                      Todos excepto Inactivo
+                    </option>
+                    <option value="draft" data-i18n="domain.courseStatus.draft">Borrador</option>
+                    <option value="in_development" data-i18n="domain.courseStatus.in_development">
+                      En desarrollo
+                    </option>
+                    <option value="approved" data-i18n="domain.courseStatus.approved">
+                      Aprobado
+                    </option>
+                    <option value="in_production" data-i18n="domain.courseStatus.in_production">
+                      En producción
+                    </option>
+                    <option value="inactive" data-i18n="domain.courseStatus.inactive">
+                      Inactivo
+                    </option>
                   </select>
                 </div>
               </div>
             </div>
-            <button class="btn btn-primary visually-hidden-focusable" type="submit">
+            <button
+              class="btn btn-primary visually-hidden-focusable"
+              type="submit"
+              data-i18n="courses.list.applyFilters"
+            >
               Aplicar filtros
             </button>
           </form>
-
-          <!-- Tabla (≥ 768 px). En tablet se combinan nombre, escuela y fecha en una celda de dos líneas (TB-03). -->
-          <section class="data-card d-none d-md-block" aria-labelledby="my-courses-caption">
-            <div class="table-responsive" tabindex="0">
-              <table class="table table-hover">
-                <caption class="visually-hidden" id="my-courses-caption">
-                  Cursos de la Escuela de Ingeniería del Software
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Código</th>
-                    <th scope="col" aria-sort="none">
-                      <span class="data-table__sort"
-                        >Nombre del curso
-                        <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-arrow-up-down"></use></svg
-                      ></span>
-                    </th>
-                    <th class="d-none d-xl-table-cell" scope="col">Escuela</th>
-                    <th scope="col">Estado</th>
-                    <th class="d-none d-xl-table-cell" scope="col" aria-sort="descending">
-                      <span class="data-table__sort"
-                        >Última modificación
-                        <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-arrow-up-down"></use></svg
-                      ></span>
-                    </th>
-                    <th class="text-end" scope="col">Acción</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th class="data-table__code" scope="row">
-                      <a href="/pages/course-form-classification.html">SOFT-210</a>
-                    </th>
-                    <td>
-                      Arquitectura de software<span class="data-table__secondary d-xl-none"
-                        >Ingeniería del Software · 12/10/2026</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                      <span class="school-marker school-marker--software-engineering"
-                        >Ingeniería del Software</span
-                      >
-                    </td>
-                    <td>
-                      <span class="badge status-badge status-badge--draft"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-pencil"></use></svg
-                        >Borrador</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell text-tabular">12/10/2026 10:24</td>
-                    <td>
-                      <div class="data-table__actions">
-                        <a
-                          class="icon-button"
-                          href="/pages/course-form-classification.html"
-                          aria-label="Editar borrador SOFT-210"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-pencil"></use></svg
-                        ></a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="data-table__code" scope="row">
-                      <a href="/pages/course-submitted.html"
-                        ><span class="tag tag--warning"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-hash"></use></svg
-                          >Código pendiente</span
-                        ></a
-                      >
-                    </th>
-                    <td>
-                      Pruebas de software<span class="data-table__secondary d-xl-none"
-                        >Ingeniería del Software · 06/10/2026</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                      <span class="school-marker school-marker--software-engineering"
-                        >Ingeniería del Software</span
-                      >
-                    </td>
-                    <td>
-                      <span class="badge status-badge status-badge--in-development"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-clock"></use></svg
-                        >En desarrollo</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell text-tabular">06/10/2026 09:12</td>
-                    <td>
-                      <div class="data-table__actions">
-                        <a
-                          class="icon-button"
-                          href="/pages/course-submitted.html"
-                          aria-label="Ver Pruebas de software"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-eye"></use></svg
-                        ></a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="data-table__code" scope="row">
-                      <a href="/pages/course-submitted.html">SOFT-101</a>
-                    </th>
-                    <td>
-                      Fundamentos de programación<span class="data-table__secondary d-xl-none"
-                        >Ingeniería del Software · 12/10/2026</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                      <span class="school-marker school-marker--software-engineering"
-                        >Ingeniería del Software</span
-                      >
-                    </td>
-                    <td>
-                      <span class="badge status-badge status-badge--approved"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-circle-check"></use></svg
-                        >Aprobado</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell text-tabular">12/10/2026 14:05</td>
-                    <td>
-                      <div class="data-table__actions">
-                        <a
-                          class="icon-button"
-                          href="/pages/course-submitted.html"
-                          aria-label="Ver SOFT-101"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-eye"></use></svg
-                        ></a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="data-table__code" scope="row">
-                      <a href="/pages/course-submitted.html">SOFT-118</a>
-                    </th>
-                    <td>
-                      Desarrollo web I<span class="data-table__secondary d-xl-none"
-                        >Ingeniería del Software · 11/10/2026</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                      <span class="school-marker school-marker--software-engineering"
-                        >Ingeniería del Software</span
-                      >
-                    </td>
-                    <td>
-                      <span class="badge status-badge status-badge--in-production"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-circle-play"></use></svg
-                        >En producción</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell text-tabular">11/10/2026 17:20</td>
-                    <td>
-                      <div class="data-table__actions">
-                        <a
-                          class="icon-button"
-                          href="/pages/course-submitted.html"
-                          aria-label="Ver SOFT-118"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-eye"></use></svg
-                        ></a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="data-table__code" scope="row">
-                      <a href="/pages/course-form-classification.html">SOFT-305</a>
-                    </th>
-                    <td>
-                      Patrones de diseño<span class="data-table__secondary d-xl-none"
-                        >Ingeniería del Software · 02/10/2026</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                      <span class="school-marker school-marker--software-engineering"
-                        >Ingeniería del Software</span
-                      >
-                    </td>
-                    <td>
-                      <span class="badge status-badge status-badge--draft"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-pencil"></use></svg
-                        >Borrador</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell text-tabular">02/10/2026 09:40</td>
-                    <td>
-                      <div class="data-table__actions">
-                        <a
-                          class="icon-button"
-                          href="/pages/course-form-classification.html"
-                          aria-label="Editar borrador SOFT-305"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-pencil"></use></svg
-                        ></a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="data-table__code" scope="row">
-                      <a href="/pages/course-submitted.html">SOFT-220</a>
-                    </th>
-                    <td>
-                      Ingeniería de requerimientos<span class="data-table__secondary d-xl-none"
-                        >Ingeniería del Software · 20/09/2026</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                      <span class="school-marker school-marker--software-engineering"
-                        >Ingeniería del Software</span
-                      >
-                    </td>
-                    <td>
-                      <span class="badge status-badge status-badge--in-production"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-circle-play"></use></svg
-                        >En producción</span
-                      >
-                    </td>
-                    <td class="d-none d-xl-table-cell text-tabular">20/09/2026 11:00</td>
-                    <td>
-                      <div class="data-table__actions">
-                        <a
-                          class="icon-button"
-                          href="/pages/course-submitted.html"
-                          aria-label="Ver SOFT-220"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-eye"></use></svg
-                        ></a>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="data-card__footer">
-              <p class="data-card__summary">Mostrando 1–6 de 36 cursos</p>
-              <nav aria-label="Paginación de mis cursos">
-                <ul class="pagination">
-                  <li class="page-item disabled">
-                    <span class="page-link"
-                      ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-chevron-left"></use></svg
-                      ><span class="visually-hidden">Página anterior</span></span
-                    >
-                  </li>
-                  <li class="page-item active">
-                    <a class="page-link" href="/pages/my-courses.html" aria-current="page">1</a>
-                  </li>
-                  <li class="page-item">
-                    <a class="page-link" href="/pages/my-courses.html">2</a>
-                  </li>
-                  <li class="page-item">
-                    <a class="page-link" href="/pages/my-courses.html">3</a>
-                  </li>
-                  <li class="page-item pagination__gap" aria-hidden="true">…</li>
-                  <li class="page-item">
-                    <a class="page-link" href="/pages/my-courses.html">5</a>
-                  </li>
-                  <li class="page-item">
-                    <a class="page-link" href="/pages/my-courses.html"
-                      ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-chevron-right"></use></svg
-                      ><span class="visually-hidden">Página siguiente</span></a
-                    >
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          </section>
-
-          <!-- Tarjetas (< 768 px, MB-02) -->
-          <section class="d-md-none" aria-label="Mis cursos">
-            <ul class="record-list">
-              <li class="record-card">
-                <div class="record-card__header">
-                  <span class="record-card__code">SOFT-210</span>
-                  <span class="badge status-badge status-badge--draft"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-pencil"></use></svg
-                    >Borrador</span
-                  >
-                </div>
-                <h2 class="record-card__title">
-                  <a class="record-card__link" href="/pages/course-form-classification.html"
-                    >Arquitectura de software</a
-                  >
+          <div aria-busy="true" data-courses-card>
+            <section class="card" data-state-panel="loading">
+              <div class="empty-state" role="status">
+                <div class="spinner-border text-primary" aria-hidden="true"></div>
+                <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+              </div>
+            </section>
+            <!-- RF-039 CA4: no hay cursos para mostrar -->
+            <section class="card" data-state-panel="empty" hidden>
+              <div class="empty-state" role="status">
+                <span class="icon-circle icon-circle--lg"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-book-open"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="courses.mine.emptyTitle">
+                  Aún no tiene cursos
                 </h2>
-                <p class="record-card__meta">
-                  <span class="school-marker school-marker--software-engineering"
-                    >Ing. del Software</span
-                  >
-                  · 12/10/2026
+                <p class="empty-state__description" data-i18n="courses.mine.emptyDescription">
+                  Use "Nuevo curso" para registrar el primero.
                 </p>
-                <svg class="icon record-card__chevron" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-chevron-right"></use>
-                </svg>
-              </li>
+              </div>
+            </section>
+            <!-- C-03: búsqueda o filtros sin resultados (RF-041 CA4) -->
+            <section class="card" data-state-panel="no-results" hidden>
+              <div class="empty-state" role="status">
+                <span class="icon-circle icon-circle--lg"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-search"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="courses.list.noResultsTitle">
+                  No hay cursos que coincidan
+                </h2>
+                <p class="empty-state__description" data-i18n="courses.list.noResultsDescription">
+                  Pruebe con otro término o limpie los filtros. La búsqueda no distingue mayúsculas
+                  ni tildes.
+                </p>
+                <button
+                  class="btn btn-outline-primary"
+                  type="button"
+                  data-action="clear-filters"
+                  data-i18n="courses.list.clearFilters"
+                >
+                  Limpiar filtros
+                </button>
+              </div>
+            </section>
+            <!-- C-04: error de carga con reintento; la búsqueda y los filtros se conservan -->
+            <section class="card" data-state-panel="error" hidden>
+              <div class="empty-state" role="alert">
+                <span class="icon-circle icon-circle--lg icon-circle--error"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-wifi-off"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="courses.list.errorTitle">
+                  No pudimos cargar los cursos
+                </h2>
+                <p class="empty-state__description" data-i18n="courses.list.errorDescription">
+                  Revise su conexión. Sus filtros y búsqueda se conservaron.
+                </p>
+                <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                  ><span data-i18n="common.retry">Reintentar</span>
+                </button>
+              </div>
+            </section>
+
+            <div data-state-panel="ready" hidden>
+              <!-- Tabla (≥ 768 px). En tablet se combinan nombre, escuela y fecha en una celda de dos líneas (TB-03). -->
+              <section class="data-card d-none d-md-block" aria-labelledby="courses-table-caption">
+                <div class="table-responsive" tabindex="0">
+                  <table class="table table-hover">
+                    <caption
+                      class="visually-hidden"
+                      id="courses-table-caption"
+                      data-i18n="courses.mine.caption"
+                    >
+                      Cursos de su escuela
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" aria-sort="none" data-sort-column="code">
+                          <button
+                            class="data-table__sort border-0 bg-transparent p-0 text-reset fw-bold"
+                            type="button"
+                            data-action="sort"
+                            data-sort="code"
+                          >
+                            <span data-i18n="courses.list.columns.code">Código</span
+                            ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                              <use href="/img/icons.svg#i-arrow-up-down"></use>
+                            </svg>
+                          </button>
+                        </th>
+                        <th scope="col" aria-sort="none" data-sort-column="name">
+                          <button
+                            class="data-table__sort border-0 bg-transparent p-0 text-reset fw-bold"
+                            type="button"
+                            data-action="sort"
+                            data-sort="name"
+                          >
+                            <span data-i18n="courses.list.columns.name">Nombre del curso</span
+                            ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                              <use href="/img/icons.svg#i-arrow-up-down"></use>
+                            </svg>
+                          </button>
+                        </th>
+                        <th
+                          class="d-none d-xl-table-cell"
+                          scope="col"
+                          data-i18n="courses.list.columns.school"
+                        >
+                          Escuela
+                        </th>
+                        <th scope="col" data-i18n="courses.list.columns.status">Estado</th>
+                        <th
+                          class="d-none d-xl-table-cell"
+                          scope="col"
+                          aria-sort="descending"
+                          data-sort-column="updatedAt"
+                        >
+                          <button
+                            class="data-table__sort border-0 bg-transparent p-0 text-reset fw-bold"
+                            type="button"
+                            data-action="sort"
+                            data-sort="updatedAt"
+                          >
+                            <span data-i18n="courses.list.columns.updatedAt"
+                              >Última modificación</span
+                            ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                              <use href="/img/icons.svg#i-arrow-up-down"></use>
+                            </svg>
+                          </button>
+                        </th>
+                        <th class="text-end" scope="col" data-i18n="common.actions">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody data-course-rows></tbody>
+                  </table>
+                </div>
+                <div class="data-card__footer">
+                  <p class="data-card__summary" data-field="summary"></p>
+                  <nav
+                    aria-label="Paginación de cursos"
+                    data-i18n-attr="aria-label:courses.list.paginationLabel"
+                  >
+                    <ul class="pagination">
+                      <li class="page-item disabled">
+                        <button
+                          class="page-link"
+                          type="button"
+                          data-action="previous-page"
+                          aria-label="Página anterior"
+                          data-i18n-attr="aria-label:courses.list.previousPage"
+                          disabled
+                        >
+                          <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-chevron-left"></use>
+                          </svg>
+                        </button>
+                      </li>
+                      <li class="page-item active">
+                        <span class="page-link" aria-current="page" data-field="page"></span>
+                      </li>
+                      <li class="page-item disabled">
+                        <button
+                          class="page-link"
+                          type="button"
+                          data-action="next-page"
+                          aria-label="Página siguiente"
+                          data-i18n-attr="aria-label:courses.list.nextPage"
+                          disabled
+                        >
+                          <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-chevron-right"></use>
+                          </svg>
+                        </button>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+              </section>
+              <!-- Tarjetas (< 768 px, handoff D-11) -->
+              <section
+                class="d-md-none"
+                aria-label="Cursos"
+                data-i18n-attr="aria-label:nav.myCourses"
+              >
+                <ul class="record-list" data-course-cards></ul>
+                <p class="view-note text-center" data-field="summary"></p>
+                <nav
+                  class="d-flex justify-content-center"
+                  aria-label="Paginación de cursos"
+                  data-i18n-attr="aria-label:courses.list.paginationLabel"
+                >
+                  <ul class="pagination">
+                    <li class="page-item disabled">
+                      <button
+                        class="page-link"
+                        type="button"
+                        data-action="previous-page"
+                        aria-label="Página anterior"
+                        data-i18n-attr="aria-label:courses.list.previousPage"
+                        disabled
+                      >
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-chevron-left"></use>
+                        </svg>
+                      </button>
+                    </li>
+                    <li class="page-item active">
+                      <span class="page-link" aria-current="page" data-field="page"></span>
+                    </li>
+                    <li class="page-item disabled">
+                      <button
+                        class="page-link"
+                        type="button"
+                        data-action="next-page"
+                        aria-label="Página siguiente"
+                        data-i18n-attr="aria-label:courses.list.nextPage"
+                        disabled
+                      >
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-chevron-right"></use>
+                        </svg>
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+              </section>
+            </div>
+            <template data-template="course-row">
+              <tr>
+                <th class="data-table__code" scope="row">
+                  <a href="/pages/course-detail.html" data-link="primary"
+                    ><span data-field="code"></span
+                    ><span class="tag tag--warning" data-code-pending hidden
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-hash"></use></svg
+                      ><span data-i18n="courses.codePending">Por asignar</span></span
+                    >
+                  </a>
+                </th>
+                <td>
+                  <span data-field="name"></span
+                  ><span class="data-table__secondary d-xl-none" data-field="secondary"></span>
+                </td>
+                <td class="d-none d-xl-table-cell">
+                  <span class="school-marker" data-field="school"></span>
+                </td>
+
+                <td>
+                  <span class="badge status-badge" data-status-badge
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-pencil" data-status-icon></use></svg
+                    ><span data-field="status"></span
+                  ></span>
+                </td>
+                <td class="d-none d-xl-table-cell text-tabular" data-field="updatedAt"></td>
+                <td>
+                  <div class="data-table__actions">
+                    <a
+                      class="icon-button"
+                      href="/pages/course-form-identification.html"
+                      data-link="continue"
+                      hidden
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-pencil"></use></svg
+                    ></a>
+                    <a class="icon-button" href="/pages/course-detail.html" data-link="view"
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-eye"></use></svg
+                    ></a>
+                  </div>
+                </td>
+              </tr>
+            </template>
+            <template data-template="course-card">
               <li class="record-card">
                 <div class="record-card__header">
-                  <span class="tag tag--warning"
+                  <span class="record-card__code" data-field="code"></span
+                  ><span class="tag tag--warning" data-code-pending hidden
                     ><svg class="icon" aria-hidden="true" focusable="false">
                       <use href="/img/icons.svg#i-hash"></use></svg
-                    >Código pendiente</span
+                    ><span data-i18n="courses.codePending">Por asignar</span></span
                   >
-                  <span class="badge status-badge status-badge--in-development"
+                  <span class="badge status-badge" data-status-badge
                     ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-clock"></use></svg
-                    >En desarrollo</span
-                  >
+                      <use href="/img/icons.svg#i-pencil" data-status-icon></use></svg
+                    ><span data-field="status"></span
+                  ></span>
                 </div>
                 <h2 class="record-card__title">
-                  <a class="record-card__link" href="/pages/course-submitted.html"
-                    >Pruebas de software</a
-                  >
+                  <a
+                    class="record-card__link"
+                    href="/pages/course-detail.html"
+                    data-link="primary"
+                    data-field="name"
+                  ></a>
                 </h2>
-                <p class="record-card__meta">
-                  <span class="school-marker school-marker--software-engineering"
-                    >Ing. del Software</span
-                  >
-                  · 06/10/2026
-                </p>
+                <p class="record-card__meta" data-field="secondary"></p>
                 <svg class="icon record-card__chevron" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chevron-right"></use>
                 </svg>
               </li>
-              <li class="record-card">
-                <div class="record-card__header">
-                  <span class="record-card__code">SOFT-101</span>
-                  <span class="badge status-badge status-badge--approved"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-circle-check"></use></svg
-                    >Aprobado</span
-                  >
-                </div>
-                <h2 class="record-card__title">
-                  <a class="record-card__link" href="/pages/course-submitted.html"
-                    >Fundamentos de programación</a
-                  >
-                </h2>
-                <p class="record-card__meta">
-                  <span class="school-marker school-marker--software-engineering"
-                    >Ing. del Software</span
-                  >
-                  · 12/10/2026
-                </p>
-                <svg class="icon record-card__chevron" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-chevron-right"></use>
-                </svg>
-              </li>
-            </ul>
-            <p class="view-note text-center">Mostrando 3 de 36 cursos</p>
-          </section>
-
-          <p class="view-note">
-            El filtro de escuela está fijo: solo ve los cursos de su escuela (RF-009, RF-041 CA3).
-          </p>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
+            </template>
+          </div>
         </main>
       </div>
 
@@ -792,11 +812,11 @@
       <nav class="app-bottomnav d-md-none" aria-label="Principal inferior">
         <ul class="app-bottomnav__list">
           <li>
-            <a class="app-bottomnav__link" href="/pages/home-director.html"
+            <a class="app-bottomnav__link" href="/"
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-layout-dashboard"></use></svg></span
-              >Inicio</a
+              ><span data-i18n="nav.home">Inicio</span></a
             >
           </li>
           <li>
@@ -804,7 +824,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-book-open"></use></svg></span
-              >Cursos</a
+              ><span data-i18n="nav.courses">Cursos</span></a
             >
           </li>
           <li>
@@ -812,7 +832,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chart-column"></use></svg></span
-              >Reportes</a
+              ><span data-i18n="nav.reports">Reportes</span></a
             >
           </li>
           <li>
@@ -820,7 +840,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-bell"></use></svg></span
-              >Avisos</a
+              ><span data-i18n="nav.notices">Avisos</span></a
             >
           </li>
         </ul>
@@ -842,9 +862,6 @@
         >
           Avisos
         </h2>
-        <button class="btn btn-link btn-sm ms-auto" type="button" data-action="mark-all-read">
-          Marcar todo como leído
-        </button>
         <button
           class="btn-close"
           type="button"
