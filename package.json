@@ -1,0 +1,56 @@
+{
+  "name": "sistema-gestion-cursos",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión y Estandarización de Cursos de la Universidad CENFOTEC.",
+  "main": "backend/src/server.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch backend/src/server.js",
+    "start": "node --env-file-if-exists=.env backend/src/server.js",
+    "test": "node --test \"backend/test/**/*.test.js\"",
+    "test:unit": "node --test \"backend/test/unit/**/*.test.js\"",
+    "test:integration": "node --test \"backend/test/integration/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage \"backend/test/**/*.test.js\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "node --env-file=.env backend/src/db/migrate.js",
+    "db:seed": "node --env-file=.env backend/src/db/seed.js",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wrldottoDev/sistema-gestion-cursos.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/wrldottoDev/sistema-gestion-cursos/issues"
+  },
+  "homepage": "https://github.com/wrldottoDev/sistema-gestion-cursos#readme",
+  "dependencies": {
+    "@google/genai": "3.6.1",
+    "connect-mongo": "6.0.0",
+    "express": "5.3.0",
+    "express-session": "1.19.0",
+    "google-auth-library": "11.3.4",
+    "helmet": "8.3.0",
+    "mongodb": "7.9.0",
+    "multer": "2.5.0",
+    "nodemailer": "10.6.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

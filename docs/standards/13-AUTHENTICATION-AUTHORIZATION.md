@@ -58,7 +58,7 @@ Decisión arquitectónica: [ADR-0005 · Sesiones de servidor y Google Identity](
 | ID | Regla |
 |---|---|
 | AUTH-19 | El inicio con Google **DEBERÍA** usar `nonce`: el servidor lo genera con `crypto.randomUUID()`, lo guarda en la sesión previa al login y lo entrega en `GET /api/v1/auth/google/config`; al verificar se compara con `payload.nonce` y se descarta. |
-| AUTH-20 | **DEBERÍA** existir `POST /api/v1/auth/logout` que llame a `req.session.destroy()` y limpie la cookie, aunque la interfaz no muestre el botón mientras [PV-03](README.md#7-decisiones-pendientes-de-validación) siga abierto. |
+| AUTH-20 | **DEBERÍA** existir `POST /api/v1/auth/logout` que llame a `req.session.destroy()` y limpie la cookie. Por decisión del equipo (30 nov 2026), la interfaz muestra "Cerrar sesión" en el menú de usuario y en el menú lateral móvil ([PV-03](README.md#7-decisiones-pendientes-de-validación)). |
 | AUTH-21 | Los intentos fallidos de inicio de sesión local **DEBERÍAN** limitarse según [SEC-23](12-SECURITY.md#42-recomendadas-debería). |
 | AUTH-22 | Los cambios de rol y las eliminaciones de usuarios **DEBERÍAN** invalidar las sesiones abiertas del usuario afectado (borrado en `sessions` por `userId`); con AUTH-09 el efecto ya es inmediato para el rol, esto además fuerza un nuevo inicio de sesión. |
 

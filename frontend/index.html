@@ -3,15 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Iniciar sesión · Sistema de Gestión de Cursos</title>
+    <title data-i18n="auth.login.documentTitle">
+      Iniciar sesión · Sistema de Gestión de Cursos
+    </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/login.page.js"></script> (A-01, RF-001, RF-002) -->
+    <!-- A-01 a A-05 · RF-001, RF-002 -->
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <script type="module" src="/js/pages/login.page.js"></script>
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
     <div class="auth-layout">
-      <div class="lang-switch auth-layout__lang" role="group" aria-label="Idioma de la interfaz">
+      <div
+        class="lang-switch auth-layout__lang"
+        role="group"
+        aria-label="Idioma de la interfaz"
+        data-i18n-attr="aria-label:common.interfaceLanguage"
+      >
         <svg class="icon" aria-hidden="true" focusable="false">
           <use href="/img/icons.svg#i-globe"></use>
         </svg>
@@ -45,8 +56,10 @@
           width="320"
           height="141"
         />
-        <p class="auth-layout__product">Sistema de Gestión de Cursos</p>
-        <p class="auth-layout__intro">
+        <p class="auth-layout__product" data-i18n="common.productName">
+          Sistema de Gestión de Cursos
+        </p>
+        <p class="auth-layout__intro" data-i18n="auth.login.intro">
           Registre, revise y consulte la oferta de cursos de la universidad en un solo lugar, con
           reglas claras por rol y escuela.
         </p>
@@ -56,21 +69,27 @@
               ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-check"></use></svg
             ></span>
-            Registro progresivo con las validaciones del estándar institucional
+            <span data-i18n="auth.login.feature1"
+              >Registro progresivo con las validaciones del estándar institucional</span
+            >
           </li>
           <li class="auth-layout__feature">
             <span class="auth-layout__feature-icon"
               ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-check"></use></svg
             ></span>
-            Revisión y aprobación por Desarrollo Curricular
+            <span data-i18n="auth.login.feature2"
+              >Revisión y aprobación por Desarrollo Curricular</span
+            >
           </li>
           <li class="auth-layout__feature">
             <span class="auth-layout__feature-icon"
               ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-check"></use></svg
             ></span>
-            Consulta y reportes por escuela, estado y período
+            <span data-i18n="auth.login.feature3"
+              >Consulta y reportes por escuela, estado y período</span
+            >
           </li>
         </ul>
         <p class="auth-layout__copyright">© Universidad CENFOTEC</p>
@@ -78,27 +97,38 @@
 
       <main id="main" class="auth-layout__main" tabindex="-1">
         <section class="auth-card" aria-labelledby="login-title">
-          <h1 class="auth-card__title" id="login-title">Iniciar sesión</h1>
-          <p class="auth-card__lead">Use su cuenta institucional @ucenfotec.ac.cr</p>
+          <h1 class="auth-card__title" id="login-title" data-i18n="auth.login.title">
+            Iniciar sesión
+          </h1>
+          <p class="auth-card__lead" data-i18n="auth.login.lead">
+            Use su cuenta institucional @ucenfotec.ac.cr
+          </p>
 
-          <button
-            class="btn btn-outline-primary w-100"
-            type="button"
-            data-action="sign-in-with-google"
-          >
+          <!-- A-03, A-04, A-05: el mensaje se llena desde login.page.js -->
+          <div class="alert alert-danger" role="alert" data-login-alert hidden>
             <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-google"></use>
+              <use href="/img/icons.svg#i-circle-alert"></use>
             </svg>
-            Continuar con Google
-          </button>
+            <div>
+              <p class="alert-heading" data-field="title"></p>
+              <p data-field="description"></p>
+            </div>
+          </div>
 
-          <p class="auth-card__divider">o con su correo institucional</p>
+          <!-- Botón oficial de Google Identity Services (AUTH-02); lo dibuja google-sign-in.js -->
+          <div class="d-flex justify-content-center" data-google-signin></div>
+          <p class="form-text text-center" data-google-unavailable hidden></p>
+
+          <p class="auth-card__divider" data-i18n="auth.login.divider">
+            o con su correo institucional
+          </p>
 
           <form id="login-form" data-form="login" novalidate>
             <div class="mb-3">
               <label class="form-label" for="email">
-                Correo institucional <span class="required-mark" aria-hidden="true">*</span
-                ><span class="visually-hidden">(obligatorio)</span>
+                <span data-i18n="auth.login.email">Correo institucional</span>
+                <span class="required-mark" aria-hidden="true">*</span
+                ><span class="visually-hidden" data-i18n="common.requiredHint">(obligatorio)</span>
               </label>
               <input
                 class="form-control"
@@ -113,8 +143,9 @@
 
             <div class="mb-4">
               <label class="form-label" for="password">
-                Contraseña <span class="required-mark" aria-hidden="true">*</span
-                ><span class="visually-hidden">(obligatorio)</span>
+                <span data-i18n="auth.login.password">Contraseña</span>
+                <span class="required-mark" aria-hidden="true">*</span
+                ><span class="visually-hidden" data-i18n="common.requiredHint">(obligatorio)</span>
               </label>
               <div class="password-field">
                 <input
@@ -124,6 +155,7 @@
                   type="password"
                   autocomplete="current-password"
                   placeholder="Ingrese su contraseña"
+                  data-i18n-attr="placeholder:auth.login.passwordPlaceholder"
                   required
                 />
                 <button
@@ -132,6 +164,7 @@
                   aria-controls="password"
                   aria-pressed="false"
                   aria-label="Mostrar contraseña"
+                  data-i18n-attr="aria-label:auth.login.showPassword"
                   data-action="toggle-password"
                 >
                   <svg class="icon" aria-hidden="true" focusable="false">
@@ -141,16 +174,15 @@
               </div>
             </div>
 
-            <button class="btn btn-primary w-100" type="submit">Iniciar sesión</button>
+            <button class="btn btn-primary w-100" type="submit" data-i18n="auth.login.submit">
+              Iniciar sesión
+            </button>
           </form>
 
-          <p class="auth-card__help">
+          <p class="auth-card__help" data-i18n="auth.login.help">
             ¿Problemas para ingresar? Contacte al Administrador del sistema.
           </p>
         </section>
-        <p class="view-note text-center">
-          Vista estática de demostración: el inicio de sesión no está conectado.
-        </p>
       </main>
     </div>
   </body>

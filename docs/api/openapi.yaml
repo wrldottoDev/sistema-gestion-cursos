@@ -1,0 +1,2970 @@
+openapi: 3.1.0
+info:
+  title: SGC CENFOTEC API
+  version: 1.0.0
+  description: |
+    API REST del Sistema de Gestión y Estandarización de Cursos de la Universidad CENFOTEC
+    (Proyecto Integrador I, Iteración 2). Contrato escrito a mano a partir del código integrado
+    (núcleo, catálogos y cursos) según `docs/standards/10-REST-API.md`.
+
+    Convenciones comunes a todas las operaciones:
+
+    - **Éxito**: el cuerpo JSON envuelve los datos en `data`; las colecciones paginadas agregan
+      `meta` con `page`, `pageSize`, `total` y `totalPages` (API-06, API-14).
+    - **Errores**: Problem Details (RFC 9457) con `Content-Type: application/problem+json`, `code`
+      estable, `requestId` y, cuando aplica, `errors[]` por campo (API-10, API-11). El frontend
+      traduce `code`; nunca muestra `detail`. En los errores 5xx no se envía `detail`.
+    - **Sesión**: cookie `sgc.sid` (HttpOnly, `SameSite=Lax`, `Secure` en producción). Solo
+      `POST /auth/login`, `POST /auth/google` y `GET /auth/google/config` son públicas (AUTH-10).
+      El rol y la escuela se leen de la base en cada petición (AUTH-09).
+    - **CSRF** (SEC-09): toda petición `POST`, `PATCH`, `PUT` o `DELETE` debe traer la cabecera
+      `Origin` igual a `APP_BASE_URL` (si no, 403 `origin_not_allowed`) y, si trae cuerpo, un
+      `Content-Type` `application/json` o `multipart/form-data` (si no, 415
+      `unsupported_media_type`).
+    - **Cuerpo JSON**: máximo 100 kB (413 `payload_too_large`); JSON mal formado responde 400
+      `malformed_json`. Los cuerpos de escritura usan lista blanca: un campo desconocido produce 422
+      `unknown_field` y uno de sistema 422 `read_only_field` (API-13).
+    - **Cabeceras**: todas las respuestas de la API llevan `Cache-Control: no-store` (API-19;
+      excepción: el flujo SSE usa `no-cache`) y `X-Request-Id` con el mismo valor que `requestId`.
+    - **Alcance por escuela**: un recurso fuera del alcance del usuario o con identificador mal
+      formado responde 404 igual que uno inexistente; un rol sin el permiso responde 403 (API-12).
+    - Cualquier operación puede responder 500 `internal_error` ante un error no previsto; no se
+      repite en cada operación.
+
+    Extensiones: `x-permission` (permiso de `backend/src/modules/auth/permissions.js`, `public` o
+    `authenticated`), `x-requirements` (identificadores de la ERS citados en el código) y
+    `x-pending-validation` con `x-pending-validation-note` cuando un valor depende de una decisión
+    pendiente (`PV-xx` de `docs/standards/README.md`) o se aparta de un estándar.
+servers:
+  - url: /api/v1
+security:
+  - sessionCookie: []
+tags:
+  - name: auth
+    description: Inicio y cierre de sesión, usuario autenticado y preferencias propias.
+  - name: users
+    description: Administración de usuarios y su fotografía (solo Administrador).
+  - name: notifications
+    description: Canal Server-Sent Events de avisos de escritorio.
+  - name: catalogs
+    description: Catálogos administrables, catálogos fijos e importación CSV.
+  - name: courses
+    description: Cursos, flujo de aprobación, adjuntos, bandeja de revisión y asistencia de IA.
+  - name: reports
+    description: Reportes de producción e histórico.
+
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: Inicia sesión con correo institucional y contraseña
+      description: |
+        Valida el formato, verifica la contraseña y abre la sesión regenerando el identificador
+        (AUTH-07). Si el correo no existe o la contraseña es incorrecta responde siempre el mismo
+        401 `invalid_credentials` (RNF-011). Un valor que no sea texto en `email` o `password`
+        responde 422 `invalid_format` sobre `email` antes de consultar la base.
+
+        Límite de intentos (SEC-23): tras 5 fallos en 15 minutos para la misma IP y correo responde
+        429 `too_many_requests` hasta que vence la ventana. El registro vive en memoria del proceso.
+      security: []
+      x-permission: public
+      x-requirements: [RF-002, RNF-011]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+      responses:
+        '200':
+          description: Sesión iniciada; `homePath` es la vista inicial del rol.
+          headers:
+            Set-Cookie:
+              $ref: '#/components/headers/SetSessionCookie'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+          description: '`invalid_credentials`: correo inexistente o contraseña incorrecta.'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`origin_not_allowed`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: >-
+            `validation_failed`: `email` (`required`, `invalid_format`, `invalid_email_domain`),
+            `password` (`required`) o campos fuera de la lista blanca (`unknown_field`).
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /auth/google:
+    post:
+      tags: [auth]
+      operationId: loginWithGoogle
+      summary: Inicia sesión con el ID token de Google Identity Services
+      description: |
+        Verifica en el servidor la firma, la audiencia, la expiración, el correo verificado, el
+        dominio `hd` institucional y el `nonce` guardado por `GET /auth/google/config`. Nunca crea
+        usuarios: una cuenta válida que no está registrada responde 403 `account_not_authorized`
+        (RF-001 CA2). Regenera la sesión, lo que descarta el `nonce` usado.
+      security: []
+      x-permission: public
+      x-requirements: [RF-001]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleLoginInput'
+      responses:
+        '200':
+          description: Sesión iniciada; `homePath` es la vista inicial del rol.
+          headers:
+            Set-Cookie:
+              $ref: '#/components/headers/SetSessionCookie'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+          description: '`invalid_google_token`: credencial vacía o token rechazado por Google.'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: >-
+            `account_not_authorized` (cuenta no admisible o no registrada) u `origin_not_allowed`.
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: '`validation_failed` con `unknown_field`.'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+          description: '`integration_not_configured`: falta `GOOGLE_CLIENT_ID`.'
+
+  /auth/google/config:
+    get:
+      tags: [auth]
+      operationId: getGoogleConfig
+      summary: Entrega el clientId público de Google y un nonce de un solo uso
+      description: |
+        Genera un `nonce` con `crypto.randomUUID()`, lo guarda en la sesión previa al inicio de
+        sesión (por eso la respuesta puede emitir la cookie `sgc.sid`) y lo devuelve junto con el
+        `clientId` público (AUTH-19).
+      security: []
+      x-permission: public
+      x-requirements: [RF-001]
+      responses:
+        '200':
+          description: Configuración del botón de Google.
+          headers:
+            Set-Cookie:
+              $ref: '#/components/headers/SetSessionCookie'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/GoogleConfig'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+          description: '`integration_not_configured`: falta `GOOGLE_CLIENT_ID`.'
+
+  /auth/me:
+    get:
+      tags: [auth]
+      operationId: getCurrentUser
+      summary: Devuelve el usuario autenticado con sus permisos
+      description: >-
+        Perfil mínimo del usuario de la sesión, la lista de permisos de su rol (fuente única de la
+        interfaz, AUTH-11) y su vista inicial.
+      x-permission: authenticated
+      x-requirements: [RF-002]
+      responses:
+        '200':
+          description: Usuario autenticado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CurrentUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: Cierra la sesión
+      description: Destruye la sesión en el servidor y limpia la cookie `sgc.sid` (AUTH-20).
+      x-permission: authenticated
+      x-requirements: []
+      x-pending-validation: true
+      x-pending-validation-note: >-
+        PV-03: el endpoint existe, pero la duración de sesión y el botón de cierre en la interfaz
+        siguen pendientes.
+      responses:
+        '204':
+          description: Sesión cerrada; la respuesta expira la cookie `sgc.sid`.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`origin_not_allowed`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+
+  /me/preferences:
+    patch:
+      tags: [auth]
+      operationId: updateMyPreferences
+      summary: Guarda el idioma preferido del usuario autenticado
+      x-permission: authenticated
+      x-requirements: [RF-044]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreferencesInput'
+      responses:
+        '200':
+          description: Preferencia guardada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Preferences'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`origin_not_allowed`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: >-
+            `preferredLanguage` con `required` o `invalid_option`; otros campos con
+            `unknown_field`.
+
+  /users:
+    get:
+      tags: [users]
+      operationId: listUsers
+      summary: Lista usuarios con búsqueda, filtro por rol y paginación
+      description: >-
+        `q` busca sin distinguir mayúsculas ni tildes en nombre, apellidos, identificación y correo.
+      x-permission: users:manage
+      x-requirements: [RF-005, RF-007, RN-04]
+      parameters:
+        - $ref: '#/components/parameters/Q'
+        - name: role
+          in: query
+          required: false
+          description: Filtra por rol; otro valor responde 400 `invalid_parameter`.
+          schema:
+            $ref: '#/components/schemas/Role'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: sort
+          in: query
+          required: false
+          description: >-
+            Campos `lastName`, `firstName`, `createdAt` separados por comas; prefijo `-` para
+            descendente. Por defecto `lastName`. Otro campo responde 400 `invalid_parameter`.
+          schema:
+            type: string
+            default: lastName
+      responses:
+        '200':
+          description: Página de usuarios.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: '`invalid_parameter` en `page`, `pageSize`, `sort` o `role`.'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [users]
+      operationId: createUser
+      summary: Registra un usuario
+      description: |
+        Todos los valores deben ser texto (o `null`); otro tipo responde 422 `invalid_format` con
+        `params.format: text`. La contraseña se guarda solo como hash. `schoolId` se exige y se
+        guarda solo para `school_director`; en los demás roles se ignora (RF-004 CA3).
+
+        Conflictos 409: `duplicate_value` en `email`, `nationalId` o `schoolId` (escuela que ya
+        tiene Director); `unique_role_taken` en `role` para `admin`, `rector` o `vice_rector`
+        (RN-03).
+      x-permission: users:manage
+      x-requirements: [RF-003, RF-004, RN-03, RN-04, RNF-001, RNF-002, RNF-003, RNF-004]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateInput'
+      responses:
+        '201':
+          description: Usuario creado.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`duplicate_value` o `unique_role_taken`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /users/{userId}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    get:
+      tags: [users]
+      operationId: getUser
+      summary: Devuelve un usuario
+      x-permission: users:manage
+      x-requirements: [RF-005, RN-04]
+      responses:
+        '200':
+          description: Usuario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [users]
+      operationId: updateUser
+      summary: Modifica un usuario
+      description: |
+        Solo valida los campos presentes, con las mismas reglas del registro. `password` vacía
+        conserva la anterior (RF-005 CA3). Si el rol final no es `school_director` se quita
+        `schoolId`. Cambiar el rol o la contraseña cierra las sesiones abiertas del usuario
+        (AUTH-22).
+
+        Conflictos 409: los del registro y `self_deletion_forbidden` en `role` si el Administrador
+        intenta cambiar su propio rol (AUTH-16).
+      x-permission: users:manage
+      x-requirements: [RF-004, RF-005, RN-03, RN-04]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '200':
+          description: Usuario actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`duplicate_value`, `unique_role_taken` o `self_deletion_forbidden`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+    delete:
+      tags: [users]
+      operationId: deleteUser
+      summary: Elimina un usuario
+      description: >-
+        Elimina el documento, su fotografía y sus sesiones. No permite que el Administrador se
+        elimine a sí mismo ni eliminar a un Director con cursos registrados (RN-29).
+      x-permission: users:manage
+      x-requirements: [RF-006, RN-04, RN-29]
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: >-
+            `self_deletion_forbidden` (campo `id`) o `director_has_courses` (campo `id`,
+            `params.count`).
+
+  /users/{userId}/photo:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    put:
+      tags: [users]
+      operationId: replaceUserPhoto
+      summary: Reemplaza la fotografía del usuario
+      description: >-
+        Recibe un único archivo en el campo `photo`. Se valida extensión en lista blanca, tipo
+        declarado, firma binaria y tamaño (SEC-13); se guarda en GridFS y se borra la anterior.
+      x-permission: users:manage
+      x-requirements: [RF-003, RN-04, RN-20]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [photo]
+              properties:
+                photo:
+                  type: string
+                  contentMediaType: application/octet-stream
+                  description: PNG, JPG/JPEG o WEBP de hasta 512 000 bytes (500 KB).
+            encoding:
+              photo:
+                contentType: image/png, image/jpeg, image/webp, application/octet-stream
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+          description: '`file_too_large`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+          description: '`file_type_not_allowed` (`params.allowed`) o `unsupported_media_type`.'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: >-
+            `validation_failed`: `photo` con `required`, o `unknown_field` si el archivo llega en
+            otro campo.
+    get:
+      tags: [users]
+      operationId: getUserPhoto
+      summary: Descarga la fotografía del usuario
+      x-permission: users:manage
+      x-requirements: [RF-003, RN-04, RN-20]
+      responses:
+        '200':
+          description: Imagen con `Content-Disposition` `inline`.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                const: inline
+          content:
+            image/png: {}
+            image/jpeg: {}
+            image/webp: {}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: '`not_found`: el usuario no existe o no tiene fotografía.'
+    delete:
+      tags: [users]
+      operationId: deleteUserPhoto
+      summary: Quita la fotografía del usuario
+      description: Si el usuario no tiene fotografía también responde 204.
+      x-permission: users:manage
+      x-requirements: [RF-003, RN-04, RN-20]
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /notifications/stream:
+    get:
+      tags: [notifications]
+      operationId: openNotificationStream
+      summary: Abre el canal Server-Sent Events de avisos del usuario
+      description: |
+        Mantiene la conexión abierta y la registra para el usuario autenticado. Eventos emitidos:
+
+        - `course_submitted`: a los usuarios de Desarrollo Curricular cuando un Director envía un
+          curso a revisión. `data` es el JSON de `CourseSubmittedEvent`.
+
+        Cada 25 segundos se envía el comentario `: ping` para mantener viva la conexión. Esta
+        respuesta usa `Cache-Control: no-cache`. El registro de conexiones vive en memoria del
+        proceso.
+      x-permission: authenticated
+      x-requirements: [RF-037]
+      x-pending-validation: true
+      x-pending-validation-note: >-
+        PV-05: notificaciones de escritorio con Server-Sent Events y Notifications API es la
+        propuesta del equipo, pendiente de validar.
+      responses:
+        '200':
+          description: Flujo `text/event-stream` abierto.
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: >-
+                  Secuencia de eventos `event: course_submitted` con `data:` JSON
+                  (`#/components/schemas/CourseSubmittedEvent`) y comentarios `: ping`.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /catalogs/{catalogKey}:
+    parameters:
+      - $ref: '#/components/parameters/CatalogKey'
+    get:
+      tags: [catalogs]
+      operationId: listCatalogItems
+      summary: Lista los elementos de un catálogo
+      description: |
+        Catálogos administrables (`schools`, `degree-programs`, `sfia-areas`, `topics`,
+        `learning-methodologies`, `certifying-bodies`, `certifications`): página de
+        `CatalogItem`. `q` busca por código o nombre sin distinguir mayúsculas ni tildes;
+        `schoolId` solo filtra `degree-programs` (en los demás se valida el formato y se ignora).
+
+        Catálogos fijos (`course-statuses`, `complexity-levels`, `modalities`, `currencies`):
+        todos los valores en el orden de la ERS como `{ id, value }`, sin `meta`; los parámetros de
+        consulta se ignoran.
+      x-permission: authenticated
+      x-requirements: [RF-010, RF-014, RF-016]
+      x-pending-validation: true
+      x-pending-validation-note: >-
+        La respuesta de los catálogos fijos es una colección sin `meta` ni paginación, distinta de
+        lo que pide API-06/API-14 para colecciones.
+      parameters:
+        - $ref: '#/components/parameters/Q'
+        - $ref: '#/components/parameters/SchoolIdFilter'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: sort
+          in: query
+          required: false
+          description: >-
+            Campos `code` y `name` separados por comas; prefijo `-` para descendente. Por defecto
+            `name`. Otro campo responde 400 `invalid_parameter`.
+          schema:
+            type: string
+            default: name
+      responses:
+        '200':
+          description: Elementos del catálogo.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    title: Catálogo administrable
+                    required: [data, meta]
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/CatalogItem'
+                      meta:
+                        $ref: '#/components/schemas/PaginationMeta'
+                  - type: object
+                    title: Catálogo fijo
+                    required: [data]
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/FixedCatalogValue'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: '`invalid_parameter` en `page`, `pageSize`, `sort` o `schoolId`.'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: '`not_found`: clave de catálogo desconocida.'
+    post:
+      tags: [catalogs]
+      operationId: createCatalogItem
+      summary: Registra un elemento en un catálogo administrable
+      description: |
+        Los campos aceptados dependen del catálogo (ver `CatalogItemInput`). En `sfia-areas` y
+        `topics` el código es autonumérico y enviarlo responde 422 `read_only_field`. El nombre es
+        único sin distinguir mayúsculas ni tildes; el código, cuando existe, también es único.
+      x-permission: catalogs:manage
+      x-requirements: [RF-010, RF-011, RF-012, RF-013, RN-05, RN-21]
+      x-pending-validation: true
+      x-pending-validation-note: >-
+        Los límites de longitud (`code` 20, `name` 120, `description` 500) son técnicos y propuestos;
+        la ERS no los fija.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CatalogItemInput'
+      responses:
+        '201':
+          description: Elemento creado.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: '`not_found`: clave de catálogo desconocida.'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`duplicate_value` en `code` o `name`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /catalogs/{catalogKey}/imports:
+    parameters:
+      - $ref: '#/components/parameters/CatalogKey'
+    post:
+      tags: [catalogs]
+      operationId: importCatalogItems
+      summary: Carga masiva CSV de un catálogo
+      description: |
+        Solo `sfia-areas`, `topics` y `certifying-bodies`. El archivo se lee con Python (PV-06) y
+        cada fila se revalida en el servidor. Todo o nada (RF-017 CA2): si hay un error de
+        estructura o de validación responde 422 `csv_invalid` con `errors[].row` y no guarda nada.
+        Las filas cuyo nombre (o código en `certifying-bodies`) ya existe o se repite en el archivo
+        no se importan y se devuelven en `duplicates` (RF-017 CA3).
+
+        Encabezados exactos (CA1): `nombre,descripcion` para `sfia-areas` y `topics` (descripción
+        opcional); `codigo,nombre` para `certifying-bodies`.
+      x-permission: catalogs:manage
+      x-requirements: [RF-017, RN-05, RNF-018]
+      x-pending-validation: true
+      x-pending-validation-note: 'PV-23: tamaño máximo del CSV propuesto en 1 MB (1 048 576 bytes).'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  contentMediaType: text/csv
+                  description: Archivo `.csv` en UTF-8 de hasta 1 048 576 bytes.
+            encoding:
+              file:
+                contentType: text/csv, application/csv, application/vnd.ms-excel, text/plain
+      responses:
+        '200':
+          description: Importación completada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CatalogImportResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: >-
+            `import_not_supported` (catálogo administrable sin importación) o `not_found` (clave
+            desconocida).
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+          description: '`file_too_large`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+          description: >-
+            `file_type_not_allowed` (extensión distinta de `.csv` o tipo declarado no admitido) o
+            `unsupported_media_type`.
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: |
+            - `csv_invalid`: `errors[]` con `row`, `field` (columna o `file`), `code` y `params`.
+              Errores de estructura: `invalid_format` con `params.format` `utf-8`, `csv`,
+              `csv_header` o `csv_columns`; `required` en una columna obligatoria. Errores de
+              contenido: los de `CatalogItemInput`.
+            - `validation_failed`: falta el archivo (`file` `required`) o llega en otro campo
+              (`unknown_field`).
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+          description: '`csv_processor_failed`: el proceso de Python falló o devolvió otra forma.'
+
+  /catalogs/{catalogKey}/{itemId}:
+    parameters:
+      - $ref: '#/components/parameters/CatalogKey'
+      - $ref: '#/components/parameters/CatalogItemId'
+    get:
+      tags: [catalogs]
+      operationId: getCatalogItem
+      summary: Devuelve un elemento de catálogo
+      description: >-
+        En un catálogo fijo, `itemId` es el valor (`draft`, `CRC`…) y la respuesta es
+        `FixedCatalogValue`.
+      x-permission: authenticated
+      x-requirements: [RF-010, RF-014]
+      responses:
+        '200':
+          description: Elemento.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    oneOf:
+                      - $ref: '#/components/schemas/CatalogItem'
+                      - $ref: '#/components/schemas/FixedCatalogValue'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [catalogs]
+      operationId: updateCatalogItem
+      summary: Modifica un elemento de catálogo
+      description: >-
+        Solo valida los campos presentes, con las reglas del registro. Los cursos ven el cambio
+        porque guardan la referencia. El elemento de sistema "No tiene" de `certifications`
+        (`systemKey: none`) no se modifica (405, RN-25).
+      x-permission: catalogs:manage
+      x-requirements: [RF-010, RF-013, RN-05, RN-25, RN-27]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CatalogItemInput'
+      responses:
+        '200':
+          description: Elemento actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+          description: '`method_not_allowed`: catálogo fijo o elemento de sistema.'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`duplicate_value` en `code` o `name`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+    delete:
+      tags: [catalogs]
+      operationId: deleteCatalogItem
+      summary: Elimina un elemento de catálogo que no está en uso
+      description: >-
+        Eliminación física solo si ningún curso (de cualquier estado) lo referencia; para
+        `schools` también cuentan los usuarios y las carreras de la escuela (RN-27). El elemento de
+        sistema "No tiene" de `certifications` no se elimina.
+      x-permission: catalogs:manage
+      x-requirements: [RF-015, RN-05, RN-25, RN-27]
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+          description: '`method_not_allowed`: catálogo fijo o elemento de sistema.'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: >-
+            `catalog_item_in_use`: `errors[0].field` es el campo de referencia del curso (p. ej.
+            `topicId`) y `params.count` la cantidad de registros que lo usan.
+
+  /courses:
+    get:
+      tags: [courses]
+      operationId: listCourses
+      summary: Lista cursos con búsqueda, filtros y paginación
+      description: |
+        `q` busca por código o nombre sin distinguir mayúsculas ni tildes (RF-041 CA1). Los cursos
+        `inactive` se excluyen salvo que se pida `status=inactive` (RF-035 CA1). Para el Director
+        de Escuela el filtro de escuela se fuerza a la suya aunque envíe otro `schoolId` (API-16).
+      x-permission: courses:read
+      x-requirements: [RF-035, RF-039, RF-041, RN-06]
+      parameters:
+        - $ref: '#/components/parameters/Q'
+        - $ref: '#/components/parameters/SchoolIdFilter'
+        - name: status
+          in: query
+          required: false
+          description: Filtra por estado; otro valor responde 400 `invalid_parameter`.
+          schema:
+            $ref: '#/components/schemas/CourseStatus'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: sort
+          in: query
+          required: false
+          description: >-
+            Campos `code`, `name`, `updatedAt`, `createdAt` separados por comas; prefijo `-` para
+            descendente. Por defecto `-updatedAt`. Otro campo responde 400 `invalid_parameter`.
+          schema:
+            type: string
+            default: -updatedAt
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseListOk'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: '`invalid_parameter` en `page`, `pageSize`, `sort`, `schoolId` o `status`.'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [courses]
+      operationId: createCourse
+      summary: Crea un curso en borrador
+      description: |
+        Valida formatos y límites, no los obligatorios del envío (RF-019 CA1). Exige `name` y
+        `code`, salvo que `codeRequested` sea `true` (RN-07). Cada referencia debe existir en su
+        catálogo (`invalid_reference`). La escuela no se envía: se toma del perfil del Director
+        (RF-009 CA2); enviar `schoolId`, `status` u otro campo de sistema responde 422
+        `read_only_field`.
+      x-permission: courses:create
+      x-requirements:
+        [
+          RF-009,
+          RF-018,
+          RF-020,
+          RF-021,
+          RF-022,
+          RF-023,
+          RF-025,
+          RF-026,
+          RN-07,
+          RN-14,
+          RN-15,
+          RN-16,
+          RN-17,
+          RN-18,
+          RN-19,
+        ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '201':
+          description: Curso creado en `draft`.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`duplicate_value` en `code`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /courses/{courseId}:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    get:
+      tags: [courses]
+      operationId: getCourse
+      summary: Devuelve el detalle completo de un curso
+      description: >-
+        Para el Director, un curso de otra escuela responde 404 (RF-040 CA3). Del autor solo se
+        expone el nombre completo (`createdByName`).
+      x-permission: courses:read
+      x-requirements: [RF-040, RN-06, RNF-014]
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [courses]
+      operationId: updateCourseDraft
+      summary: Guarda cambios parciales de un borrador
+      description: |
+        Solo cursos en `draft` de la escuela del Director. La ausencia de un campo significa "sin
+        cambios" y `null` lo vacía (API-20). RN-07 se evalúa sobre el resultado: código, indicador
+        `codeRequested` y nombre actuales más los cambios; `code` vacío o `null` quita el código.
+        Si cambia `metadata` se actualiza `metadataUpdatedAt` (RF-026 CA2).
+      x-permission: courses:update-draft
+      x-requirements:
+        [
+          RF-019,
+          RF-020,
+          RF-021,
+          RF-022,
+          RF-023,
+          RF-025,
+          RF-026,
+          RN-07,
+          RN-14,
+          RN-15,
+          RN-16,
+          RN-17,
+          RN-18,
+          RN-19,
+        ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: >-
+            `course_not_editable` (el curso no está en `draft`, también si se envió mientras se
+            guardaba) o `duplicate_value` en `code`.
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /courses/{courseId}/submit:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      tags: [courses]
+      operationId: submitCourse
+      summary: Envía el borrador a revisión (draft → in_development)
+      description: |
+        Valida el curso completo y devuelve todos los campos faltantes a la vez (RF-030 CA2).
+        Obligatorios: `name`, `topicId`, `learningMethodologyId`, `powerCampusName`, `credits`,
+        `classHours`, `extraClassHours`, `modality`, `requiredPrerequisites`,
+        `desiredPrerequisites`, `belongsToProgram`, `shortDescription`, `metaDescription`,
+        `longDescription`, `competency`, `specificCapabilities`, `complexityLevel`,
+        `entryProfile`, `exitProfile`, `keywords`, `certificationId`, `metadata` y
+        `ecommerce.isOpen`. Condicionales: `programName` si `belongsToProgram` es `true`
+        (RF-025 CA3); `certifyingBodyId` si la certificación no es "No tiene" (RN-25);
+        `ecommerce.startDate` y `ecommerce.endDate` si `ecommerce.isOpen` es `true` (RF-026 CA1).
+
+        Si el borrador cambió entre la lectura y el envío responde 409 `invalid_transition`. Tras
+        confirmar el cambio avisa por correo y por el canal SSE a Desarrollo Curricular; un fallo
+        del aviso no cambia la respuesta (RNF-024).
+      x-permission: courses:submit
+      x-requirements: [RF-030, RF-036, RF-037, RN-08, RN-09, RN-25, RNF-024, RNF-025]
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`forbidden` u `origin_not_allowed`.'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`invalid_transition`: el curso no está en `draft` o cambió entretanto.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: '`validation_failed` con un error por campo faltante o inválido.'
+
+  /courses/{courseId}/code:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    patch:
+      tags: [courses]
+      operationId: setCourseCode
+      summary: Valida o corrige el código de un curso en revisión
+      description: |
+        Solo cursos `in_development`. Un código igual al actual lo valida; uno distinto lo corrige
+        y agrega una entrada en `codeHistory` (RF-032 CA1, CA2). En ambos casos deja
+        `codeValidated: true`. Desarrollo Curricular es la autoridad final del código (RN-10).
+      x-permission: courses:review
+      x-requirements: [RF-032, RN-10]
+      x-pending-validation: true
+      x-pending-validation-note: 'PV-08: formato oficial `PREFIJO-NÚMERO` del código pendiente.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseCodeInput'
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: >-
+            `invalid_transition` (no está `in_development` o el código cambió entretanto) o
+            `duplicate_value` en `code`.
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: >-
+            `code` con `required` o `invalid_format` (`params.format: course_code`); otros campos
+            con `unknown_field`.
+
+  /courses/{courseId}/code/generate:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      tags: [courses]
+      operationId: generateCourseCode
+      summary: Propone el siguiente código libre sin guardarlo
+      description: >-
+        Solo cursos `in_development`. Usa el código de la escuela como prefijo y el número más alto
+        existente más uno, empezando en 101. No persiste: se confirma con `PATCH
+        /courses/{courseId}/code` (RF-032 CA3).
+      x-permission: courses:review
+      x-requirements: [RF-032]
+      x-pending-validation: true
+      x-pending-validation-note: 'PV-08: algoritmo oficial del código (inicio en 101) pendiente.'
+      responses:
+        '200':
+          description: Código propuesto.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CourseCodeProposal'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`forbidden` u `origin_not_allowed`.'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: '`not_found`: el curso o su escuela no existen.'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`invalid_transition`: el curso no está `in_development`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+
+  /courses/{courseId}/approve:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      tags: [courses]
+      operationId: approveCourse
+      summary: Aprueba un curso en revisión (in_development → approved)
+      description: >-
+        Requiere estado `in_development` y código validado (RN-10). Tras confirmar el cambio avisa
+        por correo al Director de la escuela y a Vicerrectoría (RF-038); un fallo del aviso no
+        cambia la respuesta.
+      x-permission: courses:approve
+      x-requirements: [RF-033, RF-038, RN-10, RNF-024, RNF-025]
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`forbidden` u `origin_not_allowed`.'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`invalid_transition` o `code_not_validated`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+
+  /courses/{courseId}/move-to-production:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      tags: [courses]
+      operationId: moveCourseToProduction
+      summary: Pasa un curso aprobado a producción (approved → in_production)
+      x-permission: courses:move-to-production
+      x-requirements: [RF-034, RN-11, RNF-025]
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`forbidden` u `origin_not_allowed`.'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`invalid_transition`: el curso no está `approved`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+
+  /courses/{courseId}/deactivate:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      tags: [courses]
+      operationId: deactivateCourse
+      summary: Inactiva un curso (eliminación lógica)
+      description: >-
+        Pasa el curso de cualquier estado a `inactive` y lo conserva con su historial. No existe
+        `DELETE` sobre cursos (API-04, RN-12).
+      x-permission: courses:deactivate
+      x-requirements: [RF-035, RN-12, RNF-025]
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseOk'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: '`forbidden` u `origin_not_allowed`.'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`invalid_transition`: ya estaba `inactive` o el estado cambió entretanto.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+
+  /courses/{courseId}/attachments:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    get:
+      tags: [courses]
+      operationId: listCourseAttachments
+      summary: Lista los adjuntos de un curso
+      x-permission: courses:read
+      x-requirements: [RF-027]
+      x-pending-validation: true
+      x-pending-validation-note: >-
+        Colección sin `meta` ni paginación, distinta de lo que pide API-06/API-14. PV-24: sin tope
+        de cantidad de adjuntos por curso.
+      responses:
+        '200':
+          description: Adjuntos del curso.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Attachment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [courses]
+      operationId: addCourseAttachment
+      summary: Adjunta un documento Word o PDF a un borrador
+      description: >-
+        Solo cursos en `draft` de la escuela del Director. Se valida extensión en lista blanca,
+        tipo declarado, firma binaria y tamaño antes de guardar en GridFS (SEC-13); el nombre
+        original se sanea y se guarda como metadato.
+      x-permission: courses:update-draft
+      x-requirements: [RF-027, RN-28]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  contentMediaType: application/octet-stream
+                  description: '`.pdf`, `.doc` o `.docx` de hasta 10 485 760 bytes (10 MB, RN-28).'
+            encoding:
+              file:
+                contentType: >-
+                  application/pdf, application/msword,
+                  application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                  application/octet-stream
+      responses:
+        '201':
+          description: Adjunto agregado.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Attachment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`course_not_editable`: el curso no está en `draft`.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+          description: '`file_too_large`.'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+          description: '`file_type_not_allowed` (`params.allowed`) o `unsupported_media_type`.'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: >-
+            `validation_failed`: `file` con `required`, o `unknown_field` si el archivo llega en otro
+            campo.
+
+  /courses/{courseId}/attachments/{attachmentId}:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - $ref: '#/components/parameters/AttachmentId'
+    get:
+      tags: [courses]
+      operationId: downloadCourseAttachment
+      summary: Descarga un adjunto del curso
+      description: >-
+        Requiere poder ver el curso. Siempre se entrega como descarga (`Content-Disposition:
+        attachment`) con el nombre saneado (SEC-13).
+      x-permission: courses:read
+      x-requirements: [RF-027]
+      responses:
+        '200':
+          description: Contenido binario del adjunto.
+          headers:
+            Content-Disposition:
+              description: '`attachment; filename="<nombre saneado>"`.'
+              schema:
+                type: string
+            Content-Length:
+              schema:
+                type: integer
+          content:
+            application/pdf: {}
+            application/msword: {}
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document: {}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [courses]
+      operationId: deleteCourseAttachment
+      summary: Quita un adjunto de un borrador
+      description: Solo cursos en `draft`; borra también el contenido en GridFS.
+      x-permission: courses:update-draft
+      x-requirements: [RF-027]
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: '`course_not_editable`: el curso no está en `draft`.'
+
+  /review-inbox:
+    get:
+      tags: [courses]
+      operationId: listReviewInbox
+      summary: Bandeja de cursos en revisión de todas las escuelas
+      description: >-
+        Cursos `in_development`, del envío más antiguo al más reciente (`submittedAt` ascendente,
+        fijo); el parámetro `sort` se ignora (RF-031 CA1).
+      x-permission: courses:review
+      x-requirements: [RF-031]
+      parameters:
+        - $ref: '#/components/parameters/Q'
+        - $ref: '#/components/parameters/SchoolIdFilter'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/CourseListOk'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: '`invalid_parameter` en `page`, `pageSize` o `schoolId`.'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /ai/suggestions:
+    post:
+      tags: [courses]
+      operationId: createAiSuggestion
+      summary: Pide a Gemini una propuesta de texto para un campo del curso
+      description: |
+        Solo para cursos visibles por el Director (su escuela). No persiste nada: la propuesta
+        reemplaza el texto solo si el Director la acepta y guarda el borrador (RNF-023). A Gemini
+        solo viajan el nombre del curso y textos del propio curso (SEC-18). La propuesta no se
+        recorta aunque exceda `limit` (RF-029 CA2). `competency` y cualquier otro campo responden
+        422 `field_not_allowed` (RN-22).
+      x-permission: ai:suggest
+      x-requirements: [RF-028, RF-029, RN-22, RN-23, RNF-010, RNF-023]
+      x-pending-validation: true
+      x-pending-validation-note: >-
+        PV-11: `learningMethodology` usa como texto actual la metodología elegida del catálogo,
+        porque el curso no tiene un campo de texto de metodología.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AiSuggestionInput'
+      responses:
+        '200':
+          description: Propuesta generada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/AiSuggestion'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: '`not_found`: el curso no existe o es de otra escuela.'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: >-
+            `field` con `field_not_allowed` (`params.allowed`); `courseId` con `required` o
+            `invalid_reference`; otros campos con `unknown_field`.
+        '502':
+          $ref: '#/components/responses/BadGateway'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+          description: '`integration_not_configured`: falta `GEMINI_API_KEY`.'
+        '504':
+          $ref: '#/components/responses/GatewayTimeout'
+
+  /reports/production:
+    get:
+      tags: [reports]
+      operationId: getProductionReport
+      summary: Cursos por estado agrupados por escuela
+      description: >-
+        Cuenta los cursos de todos los estados por escuela, con totales calculados al consultar.
+        El Director siempre recibe su escuela, pida la que pida (RF-042 CA3); los demás roles
+        pueden filtrar con `schoolId`. Las escuelas se ordenan por nombre.
+      x-permission: reports:production:read
+      x-requirements: [RF-042]
+      parameters:
+        - $ref: '#/components/parameters/SchoolIdFilter'
+        - name: degreeProgramId
+          in: query
+          required: false
+          description: >-
+            Se valida el formato (400 `invalid_parameter`) pero no filtra: los cursos aún no se
+            relacionan con carreras.
+          x-pending-validation: true
+          x-pending-validation-note: 'PV-10: relación curso ↔ carrera pendiente.'
+          schema:
+            $ref: '#/components/schemas/ObjectId'
+      responses:
+        '200':
+          description: Reporte de producción.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ProductionReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: '`invalid_parameter` en `schoolId` o `degreeProgramId`.'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /reports/history:
+    get:
+      tags: [reports]
+      operationId: getHistoryReport
+      summary: Cursos creados, aprobados e inactivados entre dos fechas
+      description: >-
+        Ambos días incluidos, en hora de Costa Rica. Los inactivos siguen contando donde se crearon
+        o aprobaron (RF-043 CA4). `months` incluye todos los meses del rango, con ceros si no hubo
+        eventos.
+      x-permission: reports:history:read
+      x-requirements: [RF-043]
+      x-pending-validation: true
+      x-pending-validation-note: 'Rango de años admitido 2000–2100 (`YEAR_RANGE`), pendiente de validar.'
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: Primer día (`YYYY-MM-DD`).
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: true
+          description: Último día (`YYYY-MM-DD`), no anterior a `from`.
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Reporte histórico.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HistoryReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: >-
+            `invalid_parameter`: `from` o `to` con `required`, `invalid_format`
+            (`params.format: YYYY-MM-DD`, también para días inexistentes) u `out_of_range`
+            (`params.min`/`max` del año).
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+          description: '`validation_failed`: `from` con `date_range_invalid` si `from` > `to`.'
+
+  /reports/history/comparison:
+    get:
+      tags: [reports]
+      operationId: getHistoryComparison
+      summary: Compara el mismo mes en dos años distintos
+      description: >-
+        Conteos de creados, aprobados e inactivados del mes indicado en cada año, y la diferencia
+        (segundo año − primero) (RF-043 CA2).
+      x-permission: reports:history:read
+      x-requirements: [RF-043]
+      x-pending-validation: true
+      x-pending-validation-note: 'Rango de años admitido 2000–2100 (`YEAR_RANGE`), pendiente de validar.'
+      parameters:
+        - name: month
+          in: query
+          required: true
+          description: Mes de 1 a 12.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 12
+        - name: years
+          in: query
+          required: true
+          description: Dos años distintos separados por coma, p. ej. `2025,2026`.
+          schema:
+            type: string
+            pattern: '^\d{4},\d{4}$'
+      responses:
+        '200':
+          description: Comparación.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HistoryComparison'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+          description: >-
+            `invalid_parameter`: `month` con `required`, `not_integer` u `out_of_range`; `years`
+            con `required`, `invalid_format` (`params.format: YYYY,YYYY`), `out_of_range` o
+            `duplicate_value` (años iguales).
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: sgc.sid
+      description: |
+        Cookie de sesión de servidor (`express-session` + `connect-mongo`, colección `sessions`):
+        `HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` en producción. Expira tras 30 minutos de
+        inactividad (`SESSION_MAX_AGE_MS`, renovada en cada respuesta) y a las 8 horas absolutas
+        desde el inicio de sesión. Sin sesión válida la API responde 401 `unauthenticated`.
+      x-pending-validation: true
+      x-pending-validation-note: 'PV-03: duración de la sesión (30 min / 8 h) pendiente de validar.'
+
+  headers:
+    XRequestId:
+      description: Identificador de correlación de la petición; igual a `requestId` en los errores.
+      schema:
+        type: string
+        format: uuid
+    Location:
+      description: Ruta del recurso creado, p. ej. `/api/v1/courses/{courseId}`.
+      schema:
+        type: string
+    SetSessionCookie:
+      description: Cookie de sesión `sgc.sid` (sesión regenerada).
+      schema:
+        type: string
+
+  parameters:
+    CourseId:
+      name: courseId
+      in: path
+      required: true
+      description: Identificador del curso; uno mal formado responde 404.
+      schema:
+        $ref: '#/components/schemas/ObjectId'
+    UserId:
+      name: userId
+      in: path
+      required: true
+      description: Identificador del usuario; uno mal formado responde 404.
+      schema:
+        $ref: '#/components/schemas/ObjectId'
+    AttachmentId:
+      name: attachmentId
+      in: path
+      required: true
+      description: Identificador del adjunto (`id` de `Attachment`); uno mal formado responde 404.
+      schema:
+        $ref: '#/components/schemas/ObjectId'
+    CatalogKey:
+      name: catalogKey
+      in: path
+      required: true
+      description: >-
+        Clave del catálogo. Administrables: `schools`, `degree-programs`, `sfia-areas`, `topics`,
+        `learning-methodologies`, `certifying-bodies`, `certifications`. Fijos (solo lectura; las
+        escrituras responden 405): `course-statuses`, `complexity-levels`, `modalities`,
+        `currencies`. Otra clave responde 404.
+      schema:
+        type: string
+        enum:
+          - schools
+          - degree-programs
+          - sfia-areas
+          - topics
+          - learning-methodologies
+          - certifying-bodies
+          - certifications
+          - course-statuses
+          - complexity-levels
+          - modalities
+          - currencies
+    CatalogItemId:
+      name: itemId
+      in: path
+      required: true
+      description: >-
+        Identificador del elemento (24 hexadecimales) en catálogos administrables, o el valor en
+        catálogos fijos. Uno mal formado o inexistente responde 404.
+      schema:
+        type: string
+    Q:
+      name: q
+      in: query
+      required: false
+      description: Búsqueda textual sin distinguir mayúsculas ni tildes.
+      schema:
+        type: string
+    SchoolIdFilter:
+      name: schoolId
+      in: query
+      required: false
+      description: >-
+        Filtro por escuela; un valor mal formado responde 400 `invalid_parameter`. Para el Director
+        de Escuela se fuerza su propia escuela.
+      schema:
+        $ref: '#/components/schemas/ObjectId'
+    Page:
+      name: page
+      in: query
+      required: false
+      description: >-
+        Página desde 1; una página posterior a la última devuelve `data: []`. Otro valor responde
+        400 `invalid_parameter` (`not_integer`).
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: pageSize
+      in: query
+      required: false
+      description: >-
+        Tamaño de página de 1 a 100. Otro valor responde 400 `invalid_parameter` (`not_integer` u
+        `out_of_range`).
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+
+  responses:
+    NoContent:
+      description: Operación exitosa sin cuerpo.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+    CourseOk:
+      description: Curso (actualizado en las acciones de transición, API-17).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CourseResponse'
+    CourseListOk:
+      description: Página de cursos.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data, meta]
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseListItem'
+              meta:
+                $ref: '#/components/schemas/PaginationMeta'
+    BadRequest:
+      description: '`malformed_json` (cuerpo que no es un objeto JSON) o `invalid_parameter`.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: '`unauthenticated`: sin sesión, sesión vencida o usuario eliminado.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: >-
+        `forbidden` (el rol no tiene el permiso) u `origin_not_allowed` (escritura sin `Origin`
+        permitido).
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: '`not_found`: no existe, está fuera del alcance o el identificador está mal formado.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    MethodNotAllowed:
+      description: '`method_not_allowed`: escritura sobre un catálogo fijo.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: >-
+        Conflicto de estado o de unicidad; `errors[]` indica el campo cuando aplica (p. ej.
+        `{ field: email, code: duplicate_value }`).
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ContentTooLarge:
+      description: >-
+        `payload_too_large` (cuerpo JSON mayor de 100 kB) o `file_too_large` (archivo por encima
+        del límite; con `errors[].params.maxBytes` cuando lo detecta la validación del servicio).
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnsupportedMediaType:
+      description: >-
+        `unsupported_media_type` (cuerpo con `Content-Type` distinto de JSON o multipart) o
+        `file_type_not_allowed`.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnprocessableContent:
+      description: '`validation_failed` con un elemento en `errors[]` por campo inválido (API-11).'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblem'
+    TooManyRequests:
+      description: '`too_many_requests`: límite de intentos de inicio de sesión alcanzado.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InternalServerError:
+      description: '`internal_error` o `csv_processor_failed`; sin `detail`.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    BadGateway:
+      description: '`ai_unavailable`: Gemini respondió con error o con texto vacío.'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ServiceUnavailable:
+      description: '`integration_not_configured`: integración externa sin configurar (NODE-23).'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    GatewayTimeout:
+      description: '`ai_timeout`: Gemini superó el tiempo límite (`GEMINI_TIMEOUT_MS`, 15 s por defecto).'
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+  schemas:
+    ObjectId:
+      type: string
+      pattern: '^[0-9a-fA-F]{24}$'
+      description: Identificador de 24 caracteres hexadecimales; las respuestas lo envían en minúsculas.
+    NullableObjectId:
+      type: [string, 'null']
+      pattern: '^[0-9a-fA-F]{24}$'
+    PaginationMeta:
+      type: object
+      required: [page, pageSize, total, totalPages]
+      properties:
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+        totalPages:
+          type: integer
+          minimum: 0
+
+    ProblemCode:
+      type: string
+      description: Código estable del error (10-REST-API §4.4).
+      enum:
+        - malformed_json
+        - invalid_parameter
+        - unauthenticated
+        - invalid_credentials
+        - invalid_google_token
+        - forbidden
+        - account_not_authorized
+        - origin_not_allowed
+        - not_found
+        - import_not_supported
+        - method_not_allowed
+        - duplicate_value
+        - unique_role_taken
+        - invalid_transition
+        - code_not_validated
+        - course_not_editable
+        - catalog_item_in_use
+        - director_has_courses
+        - self_deletion_forbidden
+        - payload_too_large
+        - file_too_large
+        - unsupported_media_type
+        - file_type_not_allowed
+        - validation_failed
+        - csv_invalid
+        - too_many_requests
+        - internal_error
+        - csv_processor_failed
+        - ai_unavailable
+        - integration_not_configured
+        - ai_timeout
+    FieldError:
+      type: object
+      required: [code]
+      properties:
+        field:
+          type: string
+          description: Campo afectado; los anidados usan punto (`ecommerce.endDate`).
+        row:
+          type: integer
+          description: Fila del CSV (solo en `csv_invalid`).
+        code:
+          type: string
+          description: >-
+            Código del campo, compartido con `shared/`: `required`, `min_length`, `max_length`,
+            `invalid_format`, `not_integer`, `out_of_range`, `invalid_email_domain`,
+            `password_policy`, `age_out_of_range`, `invalid_option`, `invalid_reference`,
+            `date_range_invalid`, `duplicate_value`, `unknown_field`, `read_only_field`,
+            `field_not_allowed`, `file_type_not_allowed`, `file_too_large`, o el código del
+            conflicto (`unique_role_taken`, `self_deletion_forbidden`, `director_has_courses`,
+            `catalog_item_in_use`).
+        params:
+          type: object
+          description: >-
+            Parámetros del código, p. ej. `{ max, actual }`, `{ min, max }`, `{ format }`,
+            `{ allowed }`, `{ domain }`, `{ rule }`, `{ maxBytes }`, `{ count }`.
+    Problem:
+      type: object
+      description: Problem Details (RFC 9457) con las extensiones `code`, `errors` y `requestId`.
+      required: [type, title, status, code, instance, requestId]
+      properties:
+        type:
+          type: string
+          const: about:blank
+        title:
+          type: string
+          description: Frase de Node.js para el status (`http.STATUS_CODES`).
+        status:
+          type: integer
+        code:
+          $ref: '#/components/schemas/ProblemCode'
+        detail:
+          type: string
+          description: >-
+            Texto técnico (en errores 4xx de la aplicación coincide con `code`); se omite en 5xx y
+            en algunos 4xx. La interfaz no lo muestra.
+        instance:
+          type: string
+          description: Ruta de la petición sin la query.
+        requestId:
+          type: string
+          format: uuid
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+    ValidationProblem:
+      description: Problem Details de un 422 con la lista de campos inválidos.
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required: [errors]
+          properties:
+            code:
+              enum: [validation_failed, csv_invalid]
+            errors:
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/components/schemas/FieldError'
+
+    Role:
+      type: string
+      enum: [admin, curriculum_development, school_director, rector, vice_rector]
+    Language:
+      type: string
+      enum: [es, en]
+    Sex:
+      type: string
+      enum: [female, male]
+      x-pending-validation: true
+      x-pending-validation-note: 'PV-12: opciones del campo Sexo propuestas por el wireframe U-02.'
+    Permission:
+      type: string
+      enum:
+        - users:manage
+        - catalogs:manage
+        - courses:read
+        - courses:create
+        - courses:update-draft
+        - courses:submit
+        - ai:suggest
+        - courses:review
+        - courses:approve
+        - courses:move-to-production
+        - courses:deactivate
+        - reports:production:read
+        - reports:history:read
+    CourseStatus:
+      type: string
+      enum: [draft, in_development, approved, in_production, inactive]
+    Modality:
+      type: string
+      enum: [in_person, online_synchronous, online_asynchronous, hybrid]
+    ComplexityLevel:
+      type: string
+      enum: [basic, intermediate, advanced, certification, variable]
+    Currency:
+      type: string
+      enum: [CRC, USD]
+
+    LoginInput:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          description: Correo `@ucenfotec.ac.cr`; se compara sin espacios y en minúsculas.
+        password:
+          type: string
+    GoogleLoginInput:
+      type: object
+      additionalProperties: false
+      required: [credential]
+      properties:
+        credential:
+          type: string
+          description: ID token entregado por Google Identity Services.
+    LoginResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [homePath]
+          properties:
+            homePath:
+              type: string
+              description: >-
+                Vista inicial del rol: `/pages/users.html` (admin), `/pages/my-courses.html`
+                (school_director) o `/pages/courses.html` (demás roles).
+    GoogleConfig:
+      type: object
+      required: [clientId, nonce]
+      properties:
+        clientId:
+          type: string
+        nonce:
+          type: string
+          format: uuid
+    CurrentUser:
+      type: object
+      required:
+        [id, firstName, lastName, email, role, schoolId, preferredLanguage, permissions, homePath]
+      properties:
+        id:
+          $ref: '#/components/schemas/ObjectId'
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        schoolId:
+          $ref: '#/components/schemas/NullableObjectId'
+        preferredLanguage:
+          $ref: '#/components/schemas/Language'
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+        homePath:
+          type: string
+    PreferencesInput:
+      type: object
+      additionalProperties: false
+      required: [preferredLanguage]
+      properties:
+        preferredLanguage:
+          $ref: '#/components/schemas/Language'
+    Preferences:
+      type: object
+      required: [preferredLanguage]
+      properties:
+        preferredLanguage:
+          $ref: '#/components/schemas/Language'
+
+    User:
+      type: object
+      description: Nunca incluye `passwordHash`. La edad se calcula al responder.
+      required:
+        - id
+        - firstName
+        - lastName
+        - nationalId
+        - email
+        - personalEmail
+        - phone
+        - birthDate
+        - age
+        - sex
+        - role
+        - schoolId
+        - preferredLanguage
+        - hasPhoto
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          $ref: '#/components/schemas/ObjectId'
+        firstName:
+          type: string
+        lastName:
+          type: string
+        nationalId:
+          type: string
+        email:
+          type: string
+        personalEmail:
+          type: [string, 'null']
+        phone:
+          type: string
+        birthDate:
+          type: string
+          format: date
+        age:
+          type: [integer, 'null']
+        sex:
+          $ref: '#/components/schemas/Sex'
+        role:
+          $ref: '#/components/schemas/Role'
+        schoolId:
+          $ref: '#/components/schemas/NullableObjectId'
+        preferredLanguage:
+          $ref: '#/components/schemas/Language'
+        hasPhoto:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    UserResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/User'
+    UserInput:
+      type: object
+      additionalProperties: false
+      description: >-
+        Campos editables. Todos los valores son texto o `null`. Campos de sistema (`id`, `age`,
+        `hasPhoto`, `passwordHash`, `createdAt`, `updatedAt`) responden `read_only_field`.
+      properties:
+        firstName:
+          type: string
+          minLength: 2
+        lastName:
+          type: string
+          minLength: 2
+        nationalId:
+          type: string
+          pattern: '^\d{9,12}$'
+        email:
+          type: string
+          description: Correo `@ucenfotec.ac.cr` (`invalid_email_domain`); único.
+        personalEmail:
+          type: [string, 'null']
+          description: Opcional; vacío o `null` lo quita.
+        phone:
+          type: string
+          pattern: '^\d{8}$'
+        birthDate:
+          type: string
+          format: date
+          description: '`YYYY-MM-DD`; edad de 18 a 100 años (`age_out_of_range`).'
+        sex:
+          $ref: '#/components/schemas/Sex'
+        role:
+          $ref: '#/components/schemas/Role'
+        schoolId:
+          type: [string, 'null']
+          description: >-
+            Escuela existente; obligatoria solo para `school_director` (`required` o
+            `invalid_reference`).
+        password:
+          type: string
+          description: >-
+            8 a 15 caracteres con mayúscula, minúscula y número (`password_policy` con
+            `params.rule`: `length`, `uppercase`, `lowercase`, `digit`). En edición, vacía conserva
+            la anterior.
+        preferredLanguage:
+          $ref: '#/components/schemas/Language'
+    UserCreateInput:
+      allOf:
+        - $ref: '#/components/schemas/UserInput'
+        - required: [firstName, lastName, nationalId, email, phone, birthDate, sex, role, password]
+          description: '`preferredLanguage` es `es` si no se envía.'
+
+    CatalogItem:
+      type: object
+      description: |
+        Elemento de un catálogo administrable. Las propiedades presentes dependen del catálogo:
+
+        | `catalogKey` | `code` | `description` | `schoolId` | `systemKey` |
+        |---|---|---|---|---|
+        | `schools` | sí | — | — | — |
+        | `degree-programs` | sí | — | sí | — |
+        | `sfia-areas`, `topics` | sí (autonumérico) | sí | — | — |
+        | `learning-methodologies` | sí | sí | — | — |
+        | `certifying-bodies` | sí | — | — | — |
+        | `certifications` | — | sí | — | sí |
+      required: [id, name, createdAt, updatedAt]
+      properties:
+        id:
+          $ref: '#/components/schemas/ObjectId'
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: [string, 'null']
+        schoolId:
+          $ref: '#/components/schemas/ObjectId'
+        systemKey:
+          type: [string, 'null']
+          description: '`none` identifica el elemento de sistema "No tiene" (RN-25).'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CatalogItemResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/CatalogItem'
+    FixedCatalogValue:
+      type: object
+      description: Valor de un catálogo fijo; la interfaz lo traduce.
+      required: [id, value]
+      properties:
+        id:
+          type: string
+        value:
+          type: string
+    CatalogItemInput:
+      type: object
+      additionalProperties: false
+      description: |
+        Campos editables por catálogo (en el registro todos los obligatorios; en la edición solo
+        se validan los presentes). Los valores deben ser texto o `null` (`invalid_format`). Se
+        recortan espacios, `code` pasa a mayúsculas y `description` vacía queda `null`.
+
+        | `catalogKey` | Campos |
+        |---|---|
+        | `schools` | `code` (2–5 mayúsculas, `invalid_format` `school_code`), `name` |
+        | `degree-programs` | `code`, `name`, `schoolId` (escuela existente, `invalid_reference`) |
+        | `sfia-areas`, `topics` | `name`, `description` opcional |
+        | `learning-methodologies` | `code`, `name`, `description` obligatoria |
+        | `certifying-bodies` | `code`, `name` |
+        | `certifications` | `name`, `description` opcional |
+
+        Un campo que el catálogo no tiene responde `unknown_field`; `id`, `systemKey`,
+        `createdAt`, `updatedAt` y `code` donde es autonumérico responden `read_only_field`.
+      x-pending-validation: true
+      x-pending-validation-note: 'Límites 20/120/500 propuestos; la ERS no fija longitudes para catálogos.'
+      properties:
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: [string, 'null']
+          maxLength: 500
+        schoolId:
+          type: string
+    CatalogImportResult:
+      type: object
+      required: [imported, duplicates]
+      properties:
+        imported:
+          type: integer
+          minimum: 0
+        duplicates:
+          type: array
+          description: Filas no importadas porque el nombre o el código ya existían o se repetían.
+          items:
+            type: object
+            required: [row, value]
+            properties:
+              row:
+                type: integer
+              value:
+                type: string
+
+    CourseListItem:
+      type: object
+      description: Fila de los listados (RF-039 CA3, RF-031 CA1).
+      required:
+        [id, code, codeRequested, codeValidated, name, schoolId, status, updatedAt, submittedAt]
+      properties:
+        id:
+          $ref: '#/components/schemas/ObjectId'
+        code:
+          type: [string, 'null']
+        codeRequested:
+          type: boolean
+        codeValidated:
+          type: boolean
+        name:
+          type: string
+        schoolId:
+          $ref: '#/components/schemas/ObjectId'
+        status:
+          $ref: '#/components/schemas/CourseStatus'
+        updatedAt:
+          type: string
+          format: date-time
+        submittedAt:
+          type: [string, 'null']
+          format: date-time
+    Course:
+      type: object
+      description: >-
+        Curso completo; incluye todos los campos conocidos con `null` si no tienen valor y arreglos
+        vacíos como `[]` (API-20). `totalHours` se calcula al responder (RN-16).
+      required:
+        - id
+        - schoolId
+        - code
+        - codeRequested
+        - codeValidated
+        - name
+        - status
+        - sfiaAreaId
+        - topicId
+        - learningMethodologyId
+        - certificationId
+        - certifyingBodyId
+        - approvedBy
+        - deactivatedBy
+        - complexityLevel
+        - modality
+        - currency
+        - powerCampusName
+        - shortDescription
+        - metaDescription
+        - credits
+        - classHours
+        - extraClassHours
+        - requiredPrerequisites
+        - desiredPrerequisites
+        - belongsToProgram
+        - programName
+        - longDescription
+        - competency
+        - specificCapabilities
+        - entryProfile
+        - exitProfile
+        - metadata
+        - metadataUpdatedAt
+        - submittedAt
+        - approvedAt
+        - productionAt
+        - deactivatedAt
+        - totalHours
+        - keywords
+        - ecommerce
+        - attachments
+        - statusHistory
+        - codeHistory
+        - createdBy
+        - createdByName
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          $ref: '#/components/schemas/ObjectId'
+        schoolId:
+          $ref: '#/components/schemas/ObjectId'
+        code:
+          type: [string, 'null']
+          pattern: '^[A-Z]{2,5}-[0-9]{2,4}$'
+        codeRequested:
+          type: boolean
+        codeValidated:
+          type: boolean
+        name:
+          type: string
+        status:
+          $ref: '#/components/schemas/CourseStatus'
+        sfiaAreaId:
+          $ref: '#/components/schemas/NullableObjectId'
+        topicId:
+          $ref: '#/components/schemas/NullableObjectId'
+        learningMethodologyId:
+          $ref: '#/components/schemas/NullableObjectId'
+        certificationId:
+          $ref: '#/components/schemas/NullableObjectId'
+        certifyingBodyId:
+          $ref: '#/components/schemas/NullableObjectId'
+        approvedBy:
+          $ref: '#/components/schemas/NullableObjectId'
+        deactivatedBy:
+          $ref: '#/components/schemas/NullableObjectId'
+        complexityLevel:
+          anyOf:
+            - $ref: '#/components/schemas/ComplexityLevel'
+            - type: 'null'
+        modality:
+          anyOf:
+            - $ref: '#/components/schemas/Modality'
+            - type: 'null'
+        currency:
+          anyOf:
+            - $ref: '#/components/schemas/Currency'
+            - type: 'null'
+        powerCampusName:
+          type: [string, 'null']
+        shortDescription:
+          type: [string, 'null']
+        metaDescription:
+          type: [string, 'null']
+        credits:
+          type: [integer, 'null']
+        classHours:
+          type: [integer, 'null']
+        extraClassHours:
+          type: [integer, 'null']
+        requiredPrerequisites:
+          type: [string, 'null']
+        desiredPrerequisites:
+          type: [string, 'null']
+        belongsToProgram:
+          type: [boolean, 'null']
+        programName:
+          type: [string, 'null']
+        longDescription:
+          type: [string, 'null']
+        competency:
+          type: [string, 'null']
+        specificCapabilities:
+          type: [string, 'null']
+        entryProfile:
+          type: [string, 'null']
+        exitProfile:
+          type: [string, 'null']
+        metadata:
+          type: [string, 'null']
+        metadataUpdatedAt:
+          type: [string, 'null']
+          format: date-time
+        submittedAt:
+          type: [string, 'null']
+          format: date-time
+        approvedAt:
+          type: [string, 'null']
+          format: date-time
+        productionAt:
+          type: [string, 'null']
+          format: date-time
+        deactivatedAt:
+          type: [string, 'null']
+          format: date-time
+        totalHours:
+          type: [integer, 'null']
+          description: '`classHours + extraClassHours`; `null` mientras falte alguno.'
+        keywords:
+          type: array
+          items:
+            type: string
+        ecommerce:
+          anyOf:
+            - $ref: '#/components/schemas/Ecommerce'
+            - type: 'null'
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attachment'
+        statusHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusHistoryEntry'
+        codeHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/CodeHistoryEntry'
+        createdBy:
+          $ref: '#/components/schemas/ObjectId'
+        createdByName:
+          type: [string, 'null']
+          description: Nombre completo del autor; `null` si el usuario fue eliminado.
+          x-pending-validation: true
+          x-pending-validation-note: 'PV-26: visibilidad del nombre del autor para otros roles.'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CourseResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Course'
+    CourseInput:
+      type: object
+      additionalProperties: false
+      description: |
+        Campos que el Director puede enviar al crear o guardar un borrador (API-13). Los textos
+        con límite no se recortan: responden `max_length` con `params.actual` (RF-022 CA2). Los
+        campos de sistema (`id`, `schoolId`, `status`, `codeValidated`, `totalHours`,
+        `metadataUpdatedAt`, `attachments`, `statusHistory`, `codeHistory`, `createdBy`,
+        `createdByName`, `createdAt`, `updatedAt`, `submittedAt`, `approvedAt`, `approvedBy`,
+        `productionAt`, `deactivatedAt`, `deactivatedBy`, `searchText`) responden
+        `read_only_field`.
+      properties:
+        code:
+          type: [string, 'null']
+          pattern: '^[A-Z]{2,5}-[0-9]{2,4}$'
+          description: >-
+            `PREFIJO-NÚMERO` (`invalid_format` con `params.format: course_code`); obligatorio salvo
+            `codeRequested: true` (RN-07); único. Vacío o `null` quita el código.
+          x-pending-validation: true
+          x-pending-validation-note: 'PV-08: formato oficial del código pendiente.'
+        codeRequested:
+          type: [boolean, 'null']
+          description: '`true` solicita el código a Desarrollo Curricular.'
+        name:
+          type: string
+          minLength: 3
+          maxLength: 150
+        sfiaAreaId:
+          $ref: '#/components/schemas/NullableObjectId'
+        topicId:
+          $ref: '#/components/schemas/NullableObjectId'
+        learningMethodologyId:
+          $ref: '#/components/schemas/NullableObjectId'
+        certificationId:
+          $ref: '#/components/schemas/NullableObjectId'
+        certifyingBodyId:
+          $ref: '#/components/schemas/NullableObjectId'
+        modality:
+          anyOf:
+            - $ref: '#/components/schemas/Modality'
+            - type: 'null'
+        complexityLevel:
+          anyOf:
+            - $ref: '#/components/schemas/ComplexityLevel'
+            - type: 'null'
+        currency:
+          description: Opcional también para el envío.
+          x-pending-validation: true
+          x-pending-validation-note: 'PV-25: obligatoriedad de la moneda pendiente.'
+          anyOf:
+            - $ref: '#/components/schemas/Currency'
+            - type: 'null'
+        powerCampusName:
+          type: [string, 'null']
+          maxLength: 40
+        shortDescription:
+          type: [string, 'null']
+          maxLength: 250
+        metaDescription:
+          type: [string, 'null']
+          maxLength: 155
+        credits:
+          type: [integer, string, 'null']
+          minimum: 1
+          maximum: 12
+          description: Entero de 1 a 12; también acepta una cadena con el entero.
+        classHours:
+          type: [integer, string, 'null']
+          minimum: 0
+          maximum: 300
+          description: Entero de 0 a 300; también acepta una cadena con el entero.
+        extraClassHours:
+          type: [integer, string, 'null']
+          minimum: 0
+          maximum: 300
+          description: Entero de 0 a 300; también acepta una cadena con el entero.
+        belongsToProgram:
+          type: [boolean, 'null']
+        requiredPrerequisites:
+          type: [string, 'null']
+        desiredPrerequisites:
+          type: [string, 'null']
+        programName:
+          type: [string, 'null']
+        longDescription:
+          type: [string, 'null']
+        competency:
+          type: [string, 'null']
+        specificCapabilities:
+          type: [string, 'null']
+        entryProfile:
+          type: [string, 'null']
+        exitProfile:
+          type: [string, 'null']
+        metadata:
+          type: [string, 'null']
+          x-pending-validation: true
+          x-pending-validation-note: 'PV-09: estructura de la metadata (texto libre por ahora).'
+        keywords:
+          type: [array, 'null']
+          description: >-
+            Etiquetas de texto no vacías y sin repetir sin distinguir mayúsculas ni tildes
+            (`duplicate_value`, RF-023 CA3).
+          items:
+            type: string
+            minLength: 1
+        ecommerce:
+          anyOf:
+            - $ref: '#/components/schemas/EcommerceInput'
+            - type: 'null'
+    Ecommerce:
+      type: object
+      required: [isOpen, startDate, endDate]
+      properties:
+        isOpen:
+          type: boolean
+        startDate:
+          type: [string, 'null']
+          format: date
+        endDate:
+          type: [string, 'null']
+          format: date
+    EcommerceInput:
+      type: object
+      additionalProperties: false
+      description: >-
+        Período de e-commerce (RF-026 CA1). Otra propiedad responde `unknown_field` en
+        `ecommerce.<propiedad>`; `endDate` anterior a `startDate` responde `date_range_invalid`.
+      required: [isOpen]
+      properties:
+        isOpen:
+          type: boolean
+        startDate:
+          type: [string, 'null']
+          format: date
+        endDate:
+          type: [string, 'null']
+          format: date
+    StatusHistoryEntry:
+      type: object
+      required: [from, to, by, at]
+      properties:
+        from:
+          anyOf:
+            - $ref: '#/components/schemas/CourseStatus'
+            - type: 'null'
+        to:
+          $ref: '#/components/schemas/CourseStatus'
+        by:
+          $ref: '#/components/schemas/ObjectId'
+        at:
+          type: string
+          format: date-time
+    CodeHistoryEntry:
+      type: object
+      required: [from, to, by, at]
+      properties:
+        from:
+          type: [string, 'null']
+        to:
+          type: string
+        by:
+          $ref: '#/components/schemas/ObjectId'
+        at:
+          type: string
+          format: date-time
+    Attachment:
+      type: object
+      required: [id, fileName, contentType, size, uploadedAt]
+      properties:
+        id:
+          $ref: '#/components/schemas/ObjectId'
+        fileName:
+          type: string
+          maxLength: 255
+          description: Nombre original saneado.
+        contentType:
+          type: string
+          enum:
+            - application/pdf
+            - application/msword
+            - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+        size:
+          type: integer
+          minimum: 1
+          maximum: 10485760
+        uploadedAt:
+          type: string
+          format: date-time
+    CourseCodeInput:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Z]{2,5}-[0-9]{2,4}$'
+    CourseCodeProposal:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          description: Código propuesto, p. ej. `SOFT-102`.
+    CourseSubmittedEvent:
+      type: object
+      description: '`data` del evento SSE `course_submitted`.'
+      required: [courseId, code, name]
+      properties:
+        courseId:
+          $ref: '#/components/schemas/ObjectId'
+        code:
+          type: [string, 'null']
+        name:
+          type: string
+
+    AiSuggestionInput:
+      type: object
+      additionalProperties: false
+      required: [field, courseId]
+      properties:
+        field:
+          type: string
+          enum: [learningMethodology, longDescription, shortDescription, metaDescription]
+        courseId:
+          $ref: '#/components/schemas/ObjectId'
+    AiSuggestion:
+      type: object
+      required: [field, suggestion, length, limit]
+      properties:
+        field:
+          type: string
+          enum: [learningMethodology, longDescription, shortDescription, metaDescription]
+        suggestion:
+          type: string
+        length:
+          type: integer
+          description: Caracteres Unicode de la propuesta.
+        limit:
+          type: [integer, 'null']
+          description: >-
+            Límite del campo (`shortDescription` 250, `metaDescription` 155); `null` para
+            `longDescription` y `learningMethodology`.
+
+    StatusCounts:
+      type: object
+      required: [draft, in_development, approved, in_production, inactive]
+      properties:
+        draft:
+          type: integer
+        in_development:
+          type: integer
+        approved:
+          type: integer
+        in_production:
+          type: integer
+        inactive:
+          type: integer
+    ProductionReport:
+      type: object
+      required: [generatedAt, schoolId, schools, totals]
+      properties:
+        generatedAt:
+          type: string
+          format: date-time
+        schoolId:
+          $ref: '#/components/schemas/NullableObjectId'
+          description: Escuela aplicada como filtro; `null` si el reporte es global.
+        schools:
+          type: array
+          items:
+            type: object
+            required: [schoolId, schoolName, counts, total]
+            properties:
+              schoolId:
+                $ref: '#/components/schemas/ObjectId'
+              schoolName:
+                type: [string, 'null']
+              counts:
+                $ref: '#/components/schemas/StatusCounts'
+              total:
+                type: integer
+        totals:
+          type: object
+          required: [counts, total]
+          properties:
+            counts:
+              $ref: '#/components/schemas/StatusCounts'
+            total:
+              type: integer
+    EventCounts:
+      type: object
+      required: [created, approved, deactivated]
+      properties:
+        created:
+          type: integer
+        approved:
+          type: integer
+        deactivated:
+          type: integer
+    HistoryReport:
+      type: object
+      required: [generatedAt, from, to, totals, months]
+      properties:
+        generatedAt:
+          type: string
+          format: date-time
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        totals:
+          $ref: '#/components/schemas/EventCounts'
+        months:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/EventCounts'
+              - type: object
+                required: [year, month]
+                properties:
+                  year:
+                    type: integer
+                  month:
+                    type: integer
+                    minimum: 1
+                    maximum: 12
+    HistoryComparison:
+      type: object
+      required: [generatedAt, month, periods, difference]
+      properties:
+        generatedAt:
+          type: string
+          format: date-time
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+        periods:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            allOf:
+              - $ref: '#/components/schemas/EventCounts'
+              - type: object
+                required: [year]
+                properties:
+                  year:
+                    type: integer
+        difference:
+          $ref: '#/components/schemas/EventCounts'
+          description: Segundo año menos el primero.

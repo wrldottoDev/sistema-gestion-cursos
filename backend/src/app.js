@@ -1,0 +1,96 @@
+// Composición de la aplicación: middlewares en el orden de 09 §7.1 y módulos con sus dependencias.
+// No conecta ni escucha (NODE-02): las pruebas de integración la levantan en un puerto efímero.
+import express from 'express';
+import { fileURLToPath } from 'node:url';
+import { createFilesStore } from './db/files-store.js';
+import { createGoogleIdentity } from './integrations/google-identity.js';
+import { hashPassword, verifyPassword } from './lib/passwords.js';
+import { apiNotFound, errorHandler } from './middlewares/error-handler.js';
+import { requestId } from './middlewares/request-id.js';
+import { securityHeaders } from './middlewares/security-headers.js';
+import { noStore, verifyOrigin } from './middlewares/verify-origin.js';
+import { createAuthController } from './modules/auth/auth.controller.js';
+import { createAuthRouter, createMeRouter } from './modules/auth/auth.routes.js';
+import { createAuthService } from './modules/auth/auth.service.js';
+import { createGuards } from './modules/auth/guards.js';
+import { createLoginAttempts } from './modules/auth/login-attempts.js';
+import { createSessionMiddleware } from './modules/auth/session.js';
+import { createSessionsRepository } from './modules/auth/sessions.repository.js';
+import { createNotificationStream } from './modules/notifications/notification-stream.js';
+import { createNotificationsRouter } from './modules/notifications/notifications.routes.js';
+import { createUsersController } from './modules/users/users.controller.js';
+import { createUsersRepository } from './modules/users/users.repository.js';
+import { createUsersRouter } from './modules/users/users.routes.js';
+import { createUsersService } from './modules/users/users.service.js';
+// [imports:catalogs] Módulo de catálogos (SGC-221): sus imports van debajo de esta línea.
+
+// [imports:courses] Módulo de cursos (SGC-228): sus imports van debajo de esta línea.
+
+const dir = (relative) => fileURLToPath(new URL(relative, import.meta.url));
+
+/**
+ * @param {object} deps
+ * @param {ReturnType<import('./config/load-env.js').loadEnv>} deps.env
+ * @param {import('mongodb').Db} deps.db
+ * @param {import('mongodb').MongoClient} deps.mongoClient
+ * @param {string} deps.dummyPasswordHash Hash de relleno para el inicio de sesión (AUTH-05).
+ * @param {{ googleIdentity?: object, mailer?: object, gemini?: object }} [deps.integrations]
+ *   Dobles de las integraciones externas para las pruebas (TEST-05).
+ */
+export function createApp({ env, db, mongoClient, dummyPasswordHash, integrations = {} }) {
+  const app = express();
+  if (env.isProduction) app.set('trust proxy', 1);
+
+  app.use(securityHeaders());
+  app.use(requestId);
+  app.use(express.static(dir('../../frontend/'), { extensions: ['html'] }));
+  app.use('/shared', express.static(dir('../../shared/')));
+
+  const api = express.Router();
+  api.use(noStore);
+  api.use(express.json({ limit: '100kb' }));
+  api.use(createSessionMiddleware({ env, mongoClient }));
+  api.use(verifyOrigin(env));
+
+  const googleIdentity = integrations.googleIdentity ?? createGoogleIdentity(env);
+  const filesStore = createFilesStore(db);
+
+  // Los módulos se necesitan entre sí; estas funciones se resuelven al llamarse, no al componer (ARC-06).
+  const services = {};
+  const usersService = createUsersService({
+    usersRepository: createUsersRepository(db),
+    filesStore,
+    hashPassword,
+    revokeSessions: createSessionsRepository(db).deleteByUserId,
+    schoolExists: (schoolId) => services.schoolExists(schoolId),
+    countCoursesCreatedBy: (userId) => services.countCoursesCreatedBy(userId),
+  });
+  const guards = createGuards({ usersService });
+  const notificationStream = createNotificationStream();
+
+  // Valores usados mientras los módulos de catálogos y cursos no estén integrados en la rama.
+  services.schoolExists = async () => true;
+  services.countCoursesCreatedBy = async () => 0;
+
+  const authService = createAuthService({
+    usersService,
+    verifyPassword,
+    dummyPasswordHash,
+    googleIdentity,
+    loginAttempts: createLoginAttempts(),
+  });
+  const authController = createAuthController({ authService, usersService, env });
+  api.use('/auth', createAuthRouter(authController, guards));
+  api.use('/me', createMeRouter(authController, guards));
+  api.use('/users', createUsersRouter(createUsersController(usersService), guards));
+  api.use('/notifications', createNotificationsRouter(notificationStream, guards));
+
+  // [module:catalogs] Composición y rutas del módulo de catálogos (SGC-221) debajo de esta línea.
+
+  // [module:courses] Composición y rutas del módulo de cursos (SGC-228) debajo de esta línea.
+
+  api.use(apiNotFound);
+  app.use('/api/v1', api);
+  app.use(errorHandler);
+  return app;
+}

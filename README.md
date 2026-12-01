@@ -315,23 +315,42 @@ gantt
 
 ## 🚦 Estado actual del proyecto
 
-El proyecto se encuentra en **planificación y especificación**, con la preparación del **Product Backlog** en curso.
+La Iteración 2 está implementada de punta a punta: frontend (HTML, CSS, Bootstrap 5.3 y ES Modules), API REST con Node.js y Express, y persistencia en MongoDB.
 
 | Ámbito | Estado |
 |---|---|
-| Definición de requerimientos | En elaboración |
-| Product Backlog (Epics y User Stories) | En preparación |
-| Estimación y priorización | En preparación |
-| Interfaz visual (HTML, CSS y Bootstrap 5.3, Iteración 2) | Implementada: 59 páginas estáticas con datos ficticios ([matriz de cobertura visual](docs/MATRIZ-COBERTURA-VISUAL.md)) |
-| Lógica JavaScript, API, backend y MongoDB | No iniciados |
+| Autenticación (correo y contraseña, Google), sesiones, roles y cierre de sesión | Implementado |
+| Usuarios, catálogos e importación CSV | Implementado |
+| Cursos (formulario de 8 pasos, adjuntos, Gemini), revisión, aprobación, producción e inactivación | Implementado |
+| Reportes, tableros de inicio por rol, avisos, idiomas español e inglés | Implementado |
+| Contrato de la API | [`docs/api/openapi.yaml`](docs/api/openapi.yaml) |
+| Pruebas | Unitarias e integración (`node:test`) y E2E (Playwright) |
 
-Ninguna de las funcionalidades descritas en este documento funciona todavía: la interfaz se ve, pero no valida, no guarda ni consulta datos.
+Google, Gemini y el correo necesitan sus claves en `.env`. Sin ellas, la aplicación funciona y esas opciones muestran "no disponible".
 
-Para ver la interfaz, sirva la carpeta `frontend/` como raíz y abra `http://localhost:8080/`:
+### Cómo ejecutarlo
+
+Requisitos: Node.js 24 o superior y una base MongoDB (Atlas o local).
 
 ```bash
-python3 -m http.server 8080 --directory frontend
+npm ci
+cp .env.example .env              # complete MONGODB_URI, SESSION_SECRET y SEED_USER_PASSWORD
+npm run db:migrate                # colecciones, validadores e índices
+npm run db:seed                   # usuarios, catálogos y cursos de prueba
+npm run dev                       # http://localhost:3000
 ```
+
+Los usuarios de prueba están en `backend/src/db/seeds/`; todos usan la contraseña `SEED_USER_PASSWORD`.
+
+### Pruebas
+
+```bash
+npm test                          # unitarias e integración; MongoDB en 127.0.0.1:27018 (o TEST_MONGODB_URI)
+npm run test:e2e                  # flujos completos en el navegador (Playwright)
+```
+
+Para MongoDB local de prueba: `docker run -d --name sgc-mongo-test -p 127.0.0.1:27018:27017 mongo:8.2`.
+Las pruebas E2E recrean la base `sgc_e2e` y usan Google Chrome. Con otro navegador basado en Chromium, indique su ruta en `E2E_BROWSER_PATH`.
 
 ---
 
@@ -355,6 +374,8 @@ Los documentos del proyecto se enlazarán en esta sección conforme se elaboren.
 | [Documento de Diseño 1](<docs/Documento Diseno Iteración 1.docx>) | Entregado |
 | [Documento de Diseño 2](<docs/Documento Diseno Iteración 2.pdf>) ([DOCX editable](<docs/Documento Diseno Iteración 2.docx>)) | Versión para entrega (15 nov 2026) |
 | [Matriz de cobertura visual](docs/MATRIZ-COBERTURA-VISUAL.md) | Vigente |
+| [Contrato de la API (OpenAPI 3.1)](docs/api/openapi.yaml) | Vigente |
+| [Integraciones externas](docs/INTEGRACIONES.md) | Vigente |
 | [Casos de prueba de la Iteración 1](<docs/Casos de prueba Iteración 1.pdf>) | Entregado |
 | Otros documentos | Pendiente |
 | [Estándares de ingeniería](docs/standards/README.md) y [guía de contribución](CONTRIBUTING.md) | Vigente (v1.0.0) |
