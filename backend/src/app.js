@@ -46,6 +46,10 @@ import {
 } from './modules/courses/courses.routes.js';
 import { createCoursesService } from './modules/courses/courses.service.js';
 import { createNotificationsService } from './modules/notifications/notifications.service.js';
+import { createReportsController } from './modules/reports/reports.controller.js';
+import { createReportsRepository } from './modules/reports/reports.repository.js';
+import { createReportsRouter } from './modules/reports/reports.routes.js';
+import { createReportsService } from './modules/reports/reports.service.js';
 
 const dir = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 
@@ -144,6 +148,9 @@ export function createApp({ env, db, mongoClient, dummyPasswordHash, integration
   api.use('/courses', createCoursesRouter(coursesController, guards));
   api.use('/review-inbox', createReviewInboxRouter(coursesController, guards));
   api.use('/ai', createAiRouter(coursesController, guards));
+  // Reportes (SGC-145, SGC-146): solo lectura sobre courses y schools.
+  const reportsService = createReportsService({ reportsRepository: createReportsRepository(db) });
+  api.use('/reports', createReportsRouter(createReportsController(reportsService), guards));
 
   api.use(apiNotFound);
   app.use('/api/v1', api);
