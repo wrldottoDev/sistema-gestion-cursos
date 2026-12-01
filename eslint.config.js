@@ -56,6 +56,8 @@ export default [
     files: ['backend/**/*.js', 'e2e/**/*.js', '*.config.js'],
     languageOptions: { globals: globals.node },
   },
+  // Las reglas de inserción de HTML protegen el DOM; en el servidor `res.write` es el flujo SSE (09 §6.7).
+  { files: ['backend/**/*.js'], rules: { 'no-restricted-syntax': 'off' } },
   // shared/ no recibe globales de entorno: debe funcionar igual en navegador y en Node.js.
   // Único punto autorizado para escribir en consola.
   { files: ['backend/src/lib/logger.js'], rules: { 'no-console': 'off' } },
