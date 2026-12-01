@@ -3,19 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Revisión y envío · SOFT-210 · Arquitectura de software · Sistema de Gestión de Cursos
+    <title data-i18n="courseForm.steps.review.documentTitle">
+      Curso · Revisión y envío · Sistema de Gestión de Cursos
     </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/course-form-review.page.js"></script> (F-08, F-12, RF-030) -->
+    <script type="module" src="/js/pages/course-form-review.page.js"></script>
+    <!-- F-08, F-11, F-12 · RF-030 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
-      <header class="app-mobilebar d-md-none" aria-label="Barra superior móvil">
+      <header
+        class="app-mobilebar d-md-none"
+        aria-label="Barra superior móvil"
+        data-i18n-attr="aria-label:shell.mobileBar"
+      >
         <button
           class="icon-button icon-button--on-brand"
           type="button"
@@ -23,25 +30,31 @@
           data-bs-target="#app-sidebar"
           aria-controls="app-sidebar"
           aria-label="Abrir menú"
+          data-i18n-attr="aria-label:shell.openMenu"
         >
           <svg class="icon" aria-hidden="true" focusable="false">
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">SOFT-210</p>
+        <p class="app-mobilebar__title" aria-hidden="true" data-field="courseCode"></p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
-          aria-label="Avisos, 3 sin leer"
+          aria-label="Avisos"
+          data-notifications-toggle
         >
           <svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/img/icons.svg#i-bell"></use></svg
-          ><span class="icon-button__badge" aria-hidden="true">3</span>
+            <use href="/img/icons.svg#i-bell"></use>
+          </svg>
         </a>
       </header>
 
       <!-- Riel de navegación (tablet, 768–1199 px) -->
-      <nav class="app-rail d-none d-md-flex d-xl-none" aria-label="Principal compacta">
+      <nav
+        class="app-rail d-none d-md-flex d-xl-none"
+        aria-label="Principal compacta"
+        data-i18n-attr="aria-label:shell.compactNav"
+      >
         <button
           class="icon-button icon-button--on-brand"
           type="button"
@@ -49,6 +62,7 @@
           data-bs-target="#app-sidebar"
           aria-controls="app-sidebar"
           aria-label="Abrir menú"
+          data-i18n-attr="aria-label:shell.openMenu"
         >
           <svg class="icon" aria-hidden="true" focusable="false">
             <use href="/img/icons.svg#i-menu"></use>
@@ -86,6 +100,7 @@
           id="app-sidebar"
           tabindex="-1"
           aria-label="Menú principal"
+          data-i18n-attr="aria-label:shell.mainMenu"
         >
           <div class="offcanvas-header">
             <button
@@ -94,6 +109,7 @@
               data-bs-dismiss="offcanvas"
               data-bs-target="#app-sidebar"
               aria-label="Cerrar menú"
+              data-i18n-attr="aria-label:shell.closeMenu"
             ></button>
           </div>
           <div class="offcanvas-body app-sidebar__body">
@@ -106,11 +122,13 @@
                 height="95"
               />
             </a>
-            <p class="app-sidebar__product d-none d-xl-block">Sistema de Gestión de Cursos</p>
-            <p class="app-sidebar__user d-xl-none">Ana Mora Quesada · Directora</p>
+            <p class="app-sidebar__product d-none d-xl-block" data-i18n="common.productName">
+              Sistema de Gestión de Cursos
+            </p>
+            <p class="app-sidebar__user d-xl-none"></p>
             <hr class="app-sidebar__divider" />
             <nav aria-labelledby="sidebar-menu-label">
-              <p class="app-sidebar__heading" id="sidebar-menu-label">Menú</p>
+              <p class="app-sidebar__heading" id="sidebar-menu-label" data-i18n="nav.menu">Menú</p>
               <ul class="app-sidebar__list">
                 <li>
                   <a class="app-sidebar__link" href="/pages/home-director.html"
@@ -136,7 +154,12 @@
               </ul>
             </nav>
             <div class="d-xl-none mt-auto pt-4">
-              <div class="lang-switch" role="group" aria-label="Idioma de la interfaz">
+              <div
+                class="lang-switch"
+                role="group"
+                aria-label="Idioma de la interfaz"
+                data-i18n-attr="aria-label:common.interfaceLanguage"
+              >
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-globe"></use>
                 </svg>
@@ -161,7 +184,11 @@
                   EN
                 </button>
               </div>
-              <p class="app-sidebar__user mt-3">Cerrar sesión: fuera de alcance (ERS §1.2).</p>
+              <button class="btn btn-outline-light w-100 mt-3" type="button" data-action="logout">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-log-out"></use></svg
+                ><span data-i18n="session.logout">Cerrar sesión</span>
+              </button>
             </div>
             <p class="app-sidebar__footer d-none d-xl-block">Universidad CENFOTEC</p>
           </div>
@@ -170,17 +197,29 @@
 
       <div class="app-main">
         <!-- Barra superior (≥ 768 px) -->
-        <header class="app-topbar d-none d-md-flex" aria-label="Barra superior">
-          <nav aria-label="Ruta de navegación">
+        <header
+          class="app-topbar d-none d-md-flex"
+          aria-label="Barra superior"
+          data-i18n-attr="aria-label:shell.topBar"
+        >
+          <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/my-courses.html">Mis cursos</a></li>
-              <li class="breadcrumb-item active" aria-current="page">
-                SOFT-210 · Arquitectura de software
+              <li class="breadcrumb-item">
+                <a href="/" data-i18n="nav.home">Inicio</a>
               </li>
+              <li class="breadcrumb-item">
+                <a href="/pages/my-courses.html" data-i18n="nav.myCourses">Mis cursos</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page" data-field="courseTitle"></li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
-            <div class="lang-switch" role="group" aria-label="Idioma de la interfaz">
+            <div
+              class="lang-switch"
+              role="group"
+              aria-label="Idioma de la interfaz"
+              data-i18n-attr="aria-label:common.interfaceLanguage"
+            >
               <svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-globe"></use>
               </svg>
@@ -211,11 +250,12 @@
               data-bs-toggle="offcanvas"
               data-bs-target="#notifications-panel"
               aria-controls="notifications-panel"
-              aria-label="Avisos, 3 sin leer"
+              aria-label="Avisos"
+              data-notifications-toggle
             >
               <svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-bell"></use></svg
-              ><span class="icon-button__badge" aria-hidden="true">3</span>
+                <use href="/img/icons.svg#i-bell"></use>
+              </svg>
             </button>
             <span class="app-topbar__separator" aria-hidden="true"></span>
             <div class="dropdown">
@@ -226,11 +266,11 @@
                 data-bs-auto-close="outside"
                 aria-expanded="false"
               >
-                <span class="visually-hidden">Menú de usuario:</span>
-                <span class="avatar" aria-hidden="true">AM</span>
+                <span class="visually-hidden" data-i18n="shell.userMenu">Menú de usuario:</span>
+                <span class="avatar" aria-hidden="true"></span>
                 <span class="user-menu__identity">
-                  <span class="user-menu__name">Ana Mora Quesada</span>
-                  <span class="user-menu__role">Directora · Ing. del Software</span>
+                  <span class="user-menu__name"></span>
+                  <span class="user-menu__role"></span>
                 </span>
                 <svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chevron-down"></use>
@@ -238,20 +278,20 @@
               </button>
               <div class="dropdown-menu dropdown-menu-end user-menu__panel">
                 <div class="user-menu__header">
-                  <span class="avatar avatar--lg" aria-hidden="true">AM</span>
+                  <span class="avatar avatar--lg" aria-hidden="true"></span>
                   <div>
-                    <p class="user-menu__name mb-0">Ana Mora Quesada</p>
-                    <p class="user-menu__email">amora@ucenfotec.ac.cr</p>
+                    <p class="user-menu__name mb-0"></p>
+                    <p class="user-menu__email"></p>
                   </div>
                 </div>
                 <dl class="user-menu__details">
-                  <dt>Rol</dt>
-                  <dd>Director de Escuela</dd>
-                  <dt>Escuela</dt>
-                  <dd>Ingeniería del Software</dd>
+                  <dt data-i18n="shell.role">Rol</dt>
+                  <dd></dd>
                 </dl>
                 <fieldset>
-                  <legend class="form-legend">Idioma de la interfaz</legend>
+                  <legend class="form-legend" data-i18n="common.interfaceLanguage">
+                    Idioma de la interfaz
+                  </legend>
                   <div class="form-check">
                     <input
                       class="form-check-input"
@@ -273,12 +313,21 @@
                     />
                     <label class="form-check-label" for="user-language-en" lang="en">English</label>
                   </div>
-                  <p class="form-text">Se recuerda su preferencia (RF-044 CA3).</p>
+                  <p class="form-text" data-i18n="shell.languageRemembered">
+                    Se recuerda su preferencia.
+                  </p>
                 </fieldset>
-                <p class="user-menu__note">
-                  Cerrar sesión no está disponible: fuera de alcance de la ERS (§1.2) y pendiente de
-                  validar (Apéndice E).
-                </p>
+                <div class="user-menu__footer">
+                  <button
+                    class="btn btn-outline-secondary w-100"
+                    type="button"
+                    data-action="logout"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-log-out"></use></svg
+                    ><span data-i18n="session.logout">Cerrar sesión</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -290,23 +339,82 @@
               <a class="page-header__back" href="/pages/my-courses.html"
                 ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-arrow-left"></use></svg
-                >Mis cursos</a
+                ><span data-i18n="nav.myCourses">Mis cursos</span></a
               >
-              <h1 class="page-header__title page-header__title--mobile-hidden">
-                SOFT-210 · Arquitectura de software
-              </h1>
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-field="courseTitle"
+              ></h1>
               <p class="page-header__meta">
-                <span class="badge status-badge status-badge--draft"
+                <span class="badge status-badge status-badge--draft" data-saved-only
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-pencil"></use></svg
-                  >Borrador</span
-                ><span>Ingeniería del Software · Último guardado 12/10/2026 10:24</span>
+                  ><span data-i18n="domain.courseStatus.draft">Borrador</span></span
+                ><span data-field="courseMeta"></span>
               </p>
             </div>
           </div>
-          <form class="course-form" id="course-form" data-form="course" novalidate>
+          <div class="alert alert-danger" role="alert" data-blocked-summary hidden>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/icons.svg#i-circle-alert"></use>
+            </svg>
+            <div>
+              <p class="alert-heading" data-field="blockedTitle"></p>
+              <p data-i18n="courseForm.review.blockedText">
+                Corríjalos en las secciones indicadas. Todo lo digitado se conservó.
+              </p>
+              <ul class="error-summary__list" data-blocked-list></ul>
+              <template data-template="blocked-item"
+                ><li><a></a></li
+              ></template>
+            </div>
+          </div>
+          <div class="card" data-state-panel="loading">
+            <div class="empty-state" role="status">
+              <div class="spinner-border text-primary" aria-hidden="true"></div>
+              <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+            </div>
+          </div>
+          <section
+            class="card"
+            aria-labelledby="course-load-error-title"
+            data-state-panel="error"
+            hidden
+          >
+            <div class="empty-state" role="alert">
+              <span class="icon-circle icon-circle--lg icon-circle--error"
+                ><svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-circle-alert"></use></svg
+              ></span>
+              <h2
+                class="empty-state__title"
+                id="course-load-error-title"
+                data-i18n="courseForm.loadErrorTitle"
+              >
+                No pudimos cargar el curso
+              </h2>
+              <p class="empty-state__description" data-i18n="courseForm.loadErrorDescription">
+                Puede que ya no exista o que no haya conexión con el servidor.
+              </p>
+              <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                ><span data-i18n="common.retry">Reintentar</span>
+              </button>
+            </div>
+          </section>
+          <form
+            class="course-form"
+            id="course-form"
+            data-form="course"
+            novalidate
+            data-state-panel="ready"
+            hidden
+          >
             <nav class="stepper" aria-labelledby="stepper-title">
-              <h2 class="stepper__title" id="stepper-title">Secciones del curso</h2>
+              <h2 class="stepper__title" id="stepper-title" data-i18n="courseForm.stepper.title">
+                Secciones del curso
+              </h2>
               <button
                 class="stepper__toggle d-md-none"
                 type="button"
@@ -315,139 +423,198 @@
                 aria-expanded="false"
                 aria-controls="stepper-list"
               >
-                <span>Paso 8 de 8 · Revisión y envío</span>
+                <span data-field="stepPosition"></span>
                 <svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chevron-down"></use>
                 </svg>
               </button>
-              <p class="stepper__summary d-none d-md-block d-xl-none">
-                Paso 8 de 8 · 100 % de obligatorios
-              </p>
+              <p class="stepper__summary d-none d-md-block d-xl-none" data-field="stepSummary"></p>
               <div class="stepper__progress">
                 <p class="stepper__progress-label" id="required-progress-label">
-                  <span>Obligatorios completos</span><span>100 %</span>
+                  <span data-i18n="courseForm.stepper.requiredComplete">Obligatorios completos</span
+                  ><span data-field="requiredPercent"></span>
                 </p>
                 <progress
-                  class="stepper__meter stepper__meter--complete"
+                  class="stepper__meter"
                   max="100"
-                  value="100"
+                  value="0"
                   aria-labelledby="required-progress-label"
-                >
-                  100 %
-                </progress>
+                  data-required-meter
+                ></progress>
               </div>
               <ol class="stepper__list collapse" id="stepper-list">
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-identification.html">
+                <li class="stepper__item" data-step="identification">
+                  <a
+                    class="stepper__link"
+                    href="/pages/course-form-identification.html"
+                    data-step-link
+                  >
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>1</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">1. </span>Identificación</span
+                        ><span class="stepper__index">1. </span
+                        ><span data-i18n="courseForm.steps.identification.title"
+                          >Identificación</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status>Escuela, código y nombre</span>
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-classification.html">
+                <li class="stepper__item" data-step="classification">
+                  <a
+                    class="stepper__link"
+                    href="/pages/course-form-classification.html"
+                    data-step-link
+                  >
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>2</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">2. </span>Clasificación académica</span
+                        ><span class="stepper__index">2. </span
+                        ><span data-i18n="courseForm.steps.classification.title"
+                          >Clasificación académica</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Catálogos institucionales</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-workload.html">
+                <li class="stepper__item" data-step="workload">
+                  <a class="stepper__link" href="/pages/course-form-workload.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>3</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">3. </span>Carga académica</span
+                        ><span class="stepper__index">3. </span
+                        ><span data-i18n="courseForm.steps.workload.title"
+                          >Carga académica</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Créditos, horas y modalidad</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-texts.html">
+                <li class="stepper__item" data-step="texts">
+                  <a class="stepper__link" href="/pages/course-form-texts.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>4</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">4. </span>Textos y descripciones</span
+                        ><span class="stepper__index">4. </span
+                        ><span data-i18n="courseForm.steps.texts.title"
+                          >Textos y descripciones</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status>Límites 40 / 250 / 155</span>
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-competency.html">
+                <li class="stepper__item" data-step="competency">
+                  <a class="stepper__link" href="/pages/course-form-competency.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>5</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">5. </span>Competencia y perfiles</span
+                        ><span class="stepper__index">5. </span
+                        ><span data-i18n="courseForm.steps.competency.title"
+                          >Competencia y perfiles</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Competencia, requisitos, perfiles</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-program.html">
+                <li class="stepper__item" data-step="program">
+                  <a class="stepper__link" href="/pages/course-form-program.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>6</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">6. </span>Programa, e-commerce y
-                        metadata</span
+                        ><span class="stepper__index">6. </span
+                        ><span data-i18n="courseForm.steps.program.title"
+                          >Programa, e-commerce y metadata</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Programa, e-commerce, metadata</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-attachments.html">
+                <li class="stepper__item" data-step="attachments">
+                  <a
+                    class="stepper__link"
+                    href="/pages/course-form-attachments.html"
+                    data-step-link
+                  >
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>7</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">7. </span>Adjuntos</span
+                        ><span class="stepper__index">7. </span
+                        ><span data-i18n="courseForm.steps.attachments.title">Adjuntos</span></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status>Word o PDF · opcional</span>
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--current">
+                <li class="stepper__item stepper__item--current" data-step="review">
                   <a
                     class="stepper__link"
                     href="/pages/course-form-review.html"
                     aria-current="step"
+                    data-step-link
                   >
-                    <span class="stepper__marker" aria-hidden="true">8</span>
+                    <span class="stepper__marker" aria-hidden="true"
+                      ><span data-step-number>8</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
+                    ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">8. </span>Revisión y envío</span
+                        ><span class="stepper__index">8. </span
+                        ><span data-i18n="courseForm.steps.review.title"
+                          >Revisión y envío</span
+                        ></span
                       >
-                      <span class="stepper__status">Validación completa</span>
+                      <span class="stepper__status" data-step-status>Validación completa</span>
                     </span>
                   </a>
                 </li>
@@ -457,106 +624,165 @@
               <section class="card" aria-labelledby="section-review-title">
                 <div class="card-body">
                   <div class="course-form__section-header">
-                    <h2 class="course-form__section-title" id="section-review-title">
+                    <h2
+                      class="course-form__section-title"
+                      id="section-review-title"
+                      data-i18n="courseForm.steps.review.sectionTitle"
+                    >
                       Resumen antes de enviar
                     </h2>
-                    <p class="course-form__section-subtitle">
-                      Todas las secciones obligatorias están completas
-                    </p>
+                    <p class="course-form__section-subtitle" data-field="reviewSubtitle"></p>
                   </div>
+
                   <ul class="review-checklist">
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="identification">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">1. Identificación</p>
-                        <p class="review-checklist__detail">Completo</p>
+                        <p class="review-checklist__name" id="review-step-identification">
+                          1.
+                          <span data-i18n="courseForm.steps.identification.title"
+                            >Identificación</span
+                          >
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-identification.html"
-                        >Ir a la sección<span class="visually-hidden"> Identificación</span></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-identification.html"
+                        aria-describedby="review-step-identification"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="classification">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">2. Clasificación académica</p>
-                        <p class="review-checklist__detail">Completo</p>
+                        <p class="review-checklist__name" id="review-step-classification">
+                          2.
+                          <span data-i18n="courseForm.steps.classification.title"
+                            >Clasificación académica</span
+                          >
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-classification.html"
-                        >Ir a la sección<span class="visually-hidden">
-                          Clasificación académica</span
-                        ></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-classification.html"
+                        aria-describedby="review-step-classification"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="workload">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">3. Carga académica y modalidad</p>
-                        <p class="review-checklist__detail">Completo</p>
+                        <p class="review-checklist__name" id="review-step-workload">
+                          3.
+                          <span data-i18n="courseForm.steps.workload.title">Carga académica</span>
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-workload.html"
-                        >Ir a la sección<span class="visually-hidden">
-                          Carga académica y modalidad</span
-                        ></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-workload.html"
+                        aria-describedby="review-step-workload"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="texts">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">4. Textos y descripciones</p>
-                        <p class="review-checklist__detail">Completo</p>
+                        <p class="review-checklist__name" id="review-step-texts">
+                          4.
+                          <span data-i18n="courseForm.steps.texts.title"
+                            >Textos y descripciones</span
+                          >
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-texts.html"
-                        >Ir a la sección<span class="visually-hidden">
-                          Textos y descripciones</span
-                        ></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-texts.html"
+                        aria-describedby="review-step-texts"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="competency">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">5. Competencia y perfiles</p>
-                        <p class="review-checklist__detail">Completo</p>
+                        <p class="review-checklist__name" id="review-step-competency">
+                          5.
+                          <span data-i18n="courseForm.steps.competency.title"
+                            >Competencia y perfiles</span
+                          >
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-competency.html"
-                        >Ir a la sección<span class="visually-hidden">
-                          Competencia y perfiles</span
-                        ></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-competency.html"
+                        aria-describedby="review-step-competency"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="program">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">6. Programa, e-commerce y metadata</p>
-                        <p class="review-checklist__detail">Completo</p>
+                        <p class="review-checklist__name" id="review-step-program">
+                          6.
+                          <span data-i18n="courseForm.steps.program.title"
+                            >Programa, e-commerce y metadata</span
+                          >
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-program.html"
-                        >Ir a la sección<span class="visually-hidden">
-                          Programa, e-commerce y metadata</span
-                        ></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-program.html"
+                        aria-describedby="review-step-program"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
-                    <li class="review-checklist__item">
+                    <li class="review-checklist__item" data-review-step="attachments">
                       <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-check"></use>
+                        <use href="/img/icons.svg#i-circle-check" data-review-icon></use>
                       </svg>
                       <div class="review-checklist__text">
-                        <p class="review-checklist__name">7. Adjuntos</p>
-                        <p class="review-checklist__detail">2 adjuntos (opcional)</p>
+                        <p class="review-checklist__name" id="review-step-attachments">
+                          7.
+                          <span data-i18n="courseForm.steps.attachments.title">Adjuntos</span>
+                        </p>
+                        <p class="review-checklist__detail" data-field="reviewDetail"></p>
                       </div>
-                      <a class="btn btn-link btn-sm" href="/pages/course-form-attachments.html"
-                        >Ir a la sección<span class="visually-hidden"> Adjuntos</span></a
+                      <a
+                        class="btn btn-link btn-sm"
+                        href="/pages/course-form-attachments.html"
+                        aria-describedby="review-step-attachments"
+                        data-review-link
+                        data-i18n="courseForm.review.goToSection"
+                        >Ir a la sección</a
                       >
                     </li>
                   </ul>
@@ -565,27 +791,49 @@
               <section class="card" aria-labelledby="section-key-data-title">
                 <div class="card-body">
                   <div class="course-form__section-header">
-                    <h2 class="course-form__section-title" id="section-key-data-title">
+                    <h2
+                      class="course-form__section-title"
+                      id="section-key-data-title"
+                      data-i18n="courseForm.review.keyDataTitle"
+                    >
                       Datos clave del curso
                     </h2>
-                    <p class="course-form__section-subtitle">Verifique antes de enviar</p>
+                    <p
+                      class="course-form__section-subtitle"
+                      data-i18n="courseForm.review.keyDataSubtitle"
+                    >
+                      Verifique antes de enviar
+                    </p>
                   </div>
+
                   <dl class="detail-list detail-list--2-cols">
                     <div>
-                      <dt>Código</dt>
-                      <dd>SOFT-210</dd>
+                      <dt data-i18n="courseForm.fields.code">Código del curso</dt>
+                      <dd data-field="summaryCode"></dd>
                     </div>
                     <div>
-                      <dt>Nombre</dt>
-                      <dd>Arquitectura de software</dd>
+                      <dt data-i18n="courseForm.fields.name">Nombre del curso</dt>
+                      <dd data-field="summaryName"></dd>
                     </div>
                     <div>
-                      <dt>Créditos · Total de horas</dt>
-                      <dd>4 · 144</dd>
+                      <dt data-i18n="courseForm.fields.schoolId">Escuela</dt>
+                      <dd data-field="summarySchool"></dd>
                     </div>
                     <div>
-                      <dt>Modalidad · Nivel</dt>
-                      <dd>Presencial · Intermedio</dd>
+                      <dt data-i18n="courseForm.fields.credits">Créditos</dt>
+                      <dd data-field="summaryCredits"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.totalHours">Total de horas</dt>
+                      <dd data-field="summaryTotalHours"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.modality">Modalidad</dt>
+                      <dd data-field="summaryModality"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.complexityLevel">Nivel de complejidad</dt>
+                      <dd data-field="summaryComplexityLevel"></dd>
                     </div>
                   </dl>
                 </div>
@@ -595,54 +843,45 @@
                   <use href="/img/icons.svg#i-info"></use>
                 </svg>
                 <div>
-                  <p class="alert-heading">Qué ocurre al enviar</p>
-                  <p>
+                  <p class="alert-heading" data-i18n="courseForm.review.infoTitle">
+                    Qué ocurre al enviar
+                  </p>
+                  <p data-i18n="courseForm.review.infoText">
                     El curso pasa a En desarrollo, Desarrollo Curricular recibe un correo y una
-                    notificación de escritorio, y usted ya no podrá editarlo (RN-09).
+                    notificación de escritorio, y usted ya no podrá editarlo.
                   </p>
                 </div>
               </div>
             </div>
             <div class="form-action-bar">
-              <p class="form-action-bar__status" role="status">
+              <p class="form-action-bar__status" role="status" data-save-status>
                 <svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-check"></use></svg
-                ><span class="d-xl-none">Guardado 10:24</span
-                ><span class="d-none d-xl-inline">Borrador guardado · 12/10/2026 10:24</span>
+                  <use href="/img/icons.svg#i-circle-check" data-save-status-icon></use></svg
+                ><span class="d-xl-none" data-field="saveStatusShort"></span
+                ><span class="d-none d-xl-inline" data-field="saveStatusLong"></span>
               </p>
-              <a class="btn btn-link form-action-bar__cancel" href="/pages/my-courses.html"
+              <a
+                class="btn btn-link form-action-bar__cancel"
+                href="/pages/my-courses.html"
+                data-i18n="common.cancel"
                 >Cancelar</a
               >
               <button
-                class="btn btn-outline-primary"
-                type="submit"
-                name="intent"
-                value="save-draft"
-                data-action="save-draft"
+                class="btn btn-outline-secondary"
+                type="button"
+                data-action="previous-step"
+                data-step-action="previous"
               >
                 <svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-save"></use></svg
-                >Guardar borrador
-              </button>
-              <button
-                class="btn btn-primary"
-                type="button"
-                data-bs-toggle="modal"
-                data-bs-target="#confirm-submit-modal"
-              >
+                  <use href="/img/icons.svg#i-arrow-left"></use></svg
+                ><span data-i18n="common.previous">Anterior</span></button
+              ><button class="btn btn-primary" type="button" data-action="ready-to-submit">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-send"></use></svg
-                >Listo para enviar
+                ><span data-i18n="courseForm.actions.readyToSubmit">Listo para enviar</span>
               </button>
             </div>
           </form>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
         </main>
       </div>
     </div>
@@ -655,11 +894,18 @@
       aria-labelledby="notifications-panel-title"
     >
       <div class="offcanvas-header">
-        <h2 class="offcanvas-title h3" id="notifications-panel-title">Avisos</h2>
+        <h2
+          class="offcanvas-title h3"
+          id="notifications-panel-title"
+          data-i18n="notifications.panel.title"
+        >
+          Avisos
+        </h2>
         <button
           class="btn btn-link btn-sm ms-auto"
           type="button"
           data-action="mark-all-notifications-read"
+          data-i18n="notifications.page.markAllRead"
         >
           Marcar todo como leído
         </button>
@@ -668,55 +914,11 @@
           type="button"
           data-bs-dismiss="offcanvas"
           aria-label="Cerrar avisos"
+          data-i18n-attr="aria-label:notifications.panel.close"
         ></button>
       </div>
       <div class="offcanvas-body">
-        <ul class="notification-list">
-          <li class="notification-item notification-item--unread">
-            <span class="icon-circle icon-circle--success"
-              ><svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-circle-check"></use></svg
-            ></span>
-            <div>
-              <p class="notification-item__title">
-                Curso aprobado<span class="visually-hidden"> (no leído)</span>
-              </p>
-              <p class="notification-item__meta">SOFT-101 · Fundamentos de programación</p>
-              <p class="notification-item__time">Hace 2 h</p>
-            </div>
-          </li>
-          <li class="notification-item notification-item--unread">
-            <span class="icon-circle icon-circle--success"
-              ><svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-circle-check"></use></svg
-            ></span>
-            <div>
-              <p class="notification-item__title">
-                Curso aprobado<span class="visually-hidden"> (no leído)</span>
-              </p>
-              <p class="notification-item__meta">SOFT-118 · Desarrollo web I</p>
-              <p class="notification-item__time">11/10/2026</p>
-            </div>
-          </li>
-          <li class="notification-item notification-item--unread">
-            <span class="icon-circle icon-circle--success"
-              ><svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-circle-check"></use></svg
-            ></span>
-            <div>
-              <p class="notification-item__title">
-                Curso aprobado<span class="visually-hidden"> (no leído)</span>
-              </p>
-              <p class="notification-item__meta">SOFT-220 · Ingeniería de requerimientos</p>
-              <p class="notification-item__time">20/09/2026</p>
-            </div>
-          </li>
-        </ul>
-        <p class="notification-panel__note">
-          <span class="tag tag--outline">Propuesta UX</span> La ERS define avisos por correo
-          (RF-036, RF-038) y notificación de escritorio (RF-037). Este panel solo los reúne dentro
-          de la aplicación; requiere validación.
-        </p>
+        <ul class="notification-list" data-notification-list hidden></ul>
       </div>
     </div>
 
@@ -727,6 +929,7 @@
       tabindex="-1"
       aria-labelledby="confirm-submit-title"
       aria-describedby="confirm-submit-description"
+      data-modal="confirm-submit"
     >
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -736,8 +939,12 @@
                 <use href="/img/icons.svg#i-info"></use></svg
             ></span>
             <div class="flex-grow-1">
-              <h2 class="modal-title" id="confirm-submit-title">¿Enviar SOFT-210 a revisión?</h2>
-              <p class="modal-description" id="confirm-submit-description">
+              <h2 class="modal-title" id="confirm-submit-title" data-field="confirmTitle"></h2>
+              <p
+                class="modal-description"
+                id="confirm-submit-description"
+                data-i18n="courseForm.review.confirmDescription"
+              >
                 El curso pasará a En desarrollo y ya no podrá editarlo. Desarrollo Curricular
                 recibirá un correo y una notificación de escritorio.
               </p>
@@ -747,31 +954,28 @@
               type="button"
               data-bs-dismiss="modal"
               aria-label="Cerrar"
+              data-i18n-attr="aria-label:courseForm.review.closeDialog"
             ></button>
           </div>
           <div class="modal-body">
             <div class="rounded-3 bg-body-tertiary p-3">
-              <p class="fw-semibold mb-0">SOFT-210 · Arquitectura de software</p>
-              <p class="text-body-secondary small mb-0">
-                Ingeniería del Software · 8 de 8 secciones completas
-              </p>
+              <p class="fw-semibold mb-0" data-field="courseTitle"></p>
+              <p class="text-body-secondary small mb-0" data-field="summarySchool"></p>
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-outline-primary" type="button" data-bs-dismiss="modal">
+            <button
+              class="btn btn-outline-primary"
+              type="button"
+              data-bs-dismiss="modal"
+              data-i18n="common.cancel"
+            >
               Cancelar
             </button>
-            <button
-              class="btn btn-primary"
-              type="submit"
-              form="course-form"
-              name="intent"
-              value="submit"
-              data-action="confirm-submit-for-review"
-            >
+            <button class="btn btn-primary" type="button" data-action="confirm-submit">
               <svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-send"></use></svg
-              >Enviar a revisión
+              ><span data-i18n="courseForm.review.confirm">Enviar a revisión</span>
             </button>
           </div>
         </div>
