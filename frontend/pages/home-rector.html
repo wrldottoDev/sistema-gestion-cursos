@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Producción institucional · Sistema de Gestión de Cursos</title>
+    <title data-i18n="home.rector.documentTitle">
+      Producción institucional · Sistema de Gestión de Cursos
+    </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
     <script type="module" src="/js/pages/home.page.js"></script>
@@ -199,7 +201,9 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/home-rector.html">Inicio</a></li>
+              <li class="breadcrumb-item">
+                <a href="/pages/home-rector.html">Inicio</a>
+              </li>
               <li class="breadcrumb-item active" aria-current="page">Inicio</li>
             </ol>
           </nav>
@@ -326,668 +330,317 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-i18n="home.rector.title"
+              >
                 Producción institucional
               </h1>
               <div class="page-header__meta">
                 <span class="tag"
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-lock"></use></svg
-                  >Solo lectura</span
-                ><span>Calculado al momento de la consulta · 12/10/2026 15:30</span>
+                  ><span data-i18n="reports.readOnly">Solo lectura</span></span
+                >
+                <span
+                  ><span data-i18n="reports.calculatedAt">Calculado al momento de la consulta</span
+                  ><span data-field="generatedAt"></span
+                ></span>
               </div>
             </div>
             <div class="page-header__actions">
               <a class="btn btn-outline-primary" href="/pages/report-production.html"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chart-column"></use></svg
-                >Ver reportes</a
+                ><span data-i18n="home.rector.viewReports">Ver reportes</span></a
               >
             </div>
           </div>
-          <ul class="kpi-grid">
-            <li class="kpi-card">
-              <p class="kpi-card__label">Cursos registrados</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-book-open"></use></svg
-              ></span>
-              <p class="kpi-card__value">312</p>
-              <p class="kpi-card__meta">7 escuelas</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">En producción</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-play"></use></svg
-              ></span>
-              <p class="kpi-card__value">198</p>
-              <p class="kpi-card__meta">63 % del total</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">Aprobados 2026</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-check"></use></svg
-              ></span>
-              <p class="kpi-card__value">126</p>
-              <p class="kpi-card__meta">Ene – Oct</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">Inactivos</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-archive"></use></svg
-              ></span>
-              <p class="kpi-card__value">17</p>
-              <p class="kpi-card__meta">Conservan su historial</p>
-            </li>
-          </ul>
-          <div class="row g-4">
-            <div class="col-12 col-xl-6">
-              <section class="card h-100" aria-labelledby="production-title">
-                <div class="card-body">
-                  <div
-                    class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3"
+          <p class="visually-hidden" role="status" data-home-status></p>
+          <div data-home aria-busy="true">
+            <section class="card" data-state-panel="loading">
+              <div class="empty-state" role="status">
+                <div class="spinner-border text-primary" aria-hidden="true"></div>
+                <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+              </div>
+            </section>
+            <!-- Error de carga con reintento -->
+            <section class="card" data-state-panel="error" hidden>
+              <div class="empty-state" role="alert">
+                <span class="icon-circle icon-circle--lg icon-circle--error"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-wifi-off"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="home.errorTitle">
+                  No pudimos cargar el resumen
+                </h2>
+                <p class="empty-state__description" data-i18n="home.errorDescription">
+                  Revise su conexión e intente de nuevo.
+                </p>
+                <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                  ><span data-i18n="common.retry">Reintentar</span>
+                </button>
+              </div>
+            </section>
+
+            <div data-state-panel="ready" hidden>
+              <ul class="kpi-grid">
+                <li class="kpi-card" data-kpi="courses">
+                  <p class="kpi-card__label" data-i18n="home.coursesRegistered">
+                    Cursos registrados
+                  </p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-book-open"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-field="meta"></p>
+                </li>
+                <li class="kpi-card" data-kpi="inProduction">
+                  <p class="kpi-card__label" data-i18n="domain.courseStatus.in_production">
+                    En producción
+                  </p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-play"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-field="meta"></p>
+                </li>
+                <li class="kpi-card" data-kpi="approvedYear">
+                  <p class="kpi-card__label" data-field="label"></p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-check"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-field="meta"></p>
+                </li>
+                <li class="kpi-card" data-kpi="inactive">
+                  <p class="kpi-card__label" data-i18n="home.rector.inactive">Inactivos</p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-archive"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-i18n="home.rector.inactiveMeta">
+                    Conservan su historial
+                  </p>
+                </li>
+              </ul>
+              <div class="row g-4">
+                <div class="col-12 col-xl-6">
+                  <section
+                    class="card h-100"
+                    aria-labelledby="schools-chart-title"
+                    data-section="schools"
                   >
-                    <div>
-                      <h2 class="card-title" id="production-title">Producción por escuela</h2>
-                      <p class="card-subtitle mb-0">Cursos por estado</p>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <h2
+                          class="card-title"
+                          id="schools-chart-title"
+                          data-i18n="home.rector.productionTitle"
+                        >
+                          Producción por escuela
+                        </h2>
+                        <p class="card-subtitle mb-0" data-i18n="home.rector.productionSubtitle">
+                          Cursos por estado
+                        </p>
+                      </div>
+                      <div class="empty-state" data-section-empty hidden>
+                        <span class="icon-circle icon-circle--lg"
+                          ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-chart-column"></use></svg
+                        ></span>
+                        <p class="empty-state__title" data-i18n="reports.production.emptyTitle">
+                          No hay cursos para mostrar
+                        </p>
+                      </div>
+                      <div data-section-content>
+                        <figure class="chart" tabindex="0">
+                          <ul class="chart-legend" aria-hidden="true">
+                            <li
+                              class="chart-legend__item chart-series--draft"
+                              data-i18n="domain.courseStatus.draft"
+                            >
+                              Borrador
+                            </li>
+                            <li
+                              class="chart-legend__item chart-series--in-development"
+                              data-i18n="domain.courseStatus.in_development"
+                            >
+                              En desarrollo
+                            </li>
+                            <li
+                              class="chart-legend__item chart-series--approved"
+                              data-i18n="domain.courseStatus.approved"
+                            >
+                              Aprobado
+                            </li>
+                            <li
+                              class="chart-legend__item chart-series--in-production"
+                              data-i18n="domain.courseStatus.in_production"
+                            >
+                              En producción
+                            </li>
+                            <li
+                              class="chart-legend__item chart-series--inactive"
+                              data-i18n="domain.courseStatus.inactive"
+                            >
+                              Inactivo
+                            </li>
+                          </ul>
+                          <svg
+                            class="chart__svg"
+                            viewBox="0 0 600 260"
+                            role="img"
+                            aria-labelledby="schools-chart-svg-title schools-chart-desc"
+                            data-chart
+                          >
+                            <title
+                              id="schools-chart-svg-title"
+                              data-i18n="home.rector.productionTitle"
+                            >
+                              Producción por escuela
+                            </title>
+                            <desc id="schools-chart-desc"></desc>
+                          </svg>
+                          <figcaption class="chart__caption" data-i18n="home.chart.caption">
+                            Gráfico con valores rotulados; la tabla de datos presenta la misma
+                            información.
+                          </figcaption>
+                        </figure>
+                        <details class="chart-data">
+                          <summary data-i18n="home.chart.showTable">Ver tabla de datos</summary>
+                          <div class="table-responsive" tabindex="0">
+                            <table class="table table-sm">
+                              <caption
+                                class="visually-hidden"
+                                data-i18n="home.rector.productionTitle"
+                              >
+                                Producción por escuela
+                              </caption>
+                              <thead>
+                                <tr>
+                                  <th scope="col" data-i18n="reports.production.school">Escuela</th>
+                                  <th scope="col" data-i18n="domain.courseStatus.draft">
+                                    Borrador
+                                  </th>
+                                  <th scope="col" data-i18n="domain.courseStatus.in_development">
+                                    En desarrollo
+                                  </th>
+                                  <th scope="col" data-i18n="domain.courseStatus.approved">
+                                    Aprobado
+                                  </th>
+                                  <th scope="col" data-i18n="domain.courseStatus.in_production">
+                                    En producción
+                                  </th>
+                                  <th scope="col" data-i18n="domain.courseStatus.inactive">
+                                    Inactivo
+                                  </th>
+                                  <th scope="col" data-i18n="reports.production.total">Total</th>
+                                </tr>
+                              </thead>
+                              <tbody data-school-rows></tbody>
+                            </table>
+                          </div>
+                        </details>
+                      </div>
                     </div>
-                  </div>
-                  <figure class="chart" tabindex="0">
-                    <ul class="chart-legend" aria-hidden="true">
-                      <li class="chart-legend__item chart-series--draft">Borrador</li>
-                      <li class="chart-legend__item chart-series--in-development">En desarrollo</li>
-                      <li class="chart-legend__item chart-series--approved">Aprobado</li>
-                      <li class="chart-legend__item chart-series--in-production">En producción</li>
-                      <li class="chart-legend__item chart-series--inactive">Inactivo</li>
-                    </ul>
-                    <svg
-                      class="chart__svg"
-                      viewBox="0 0 600 260"
-                      role="img"
-                      aria-labelledby="rector-production-chart-title rector-production-chart-desc"
-                    >
-                      <title id="rector-production-chart-title">Producción por escuela</title>
-                      <desc id="rector-production-chart-desc">
-                        Ingeniería del Software: 39 cursos; Ciberseguridad: 33 cursos; Sistemas
-                        Inteligentes: 32 cursos; Tecnologías de Información: 57 cursos; Sistemas de
-                        Información: 56 cursos; Fundamentos de Computación: 50 cursos;
-                        Administración de Negocios: 45 cursos. Detalle por estado en la tabla de
-                        datos.
-                      </desc>
-                      <line class="chart__axis" x1="44" y1="220" x2="592" y2="220" />
-                      <line class="chart__axis" x1="44" y1="28" x2="44" y2="220" />
-                      <text class="chart__tick" x="36" y="224.0" text-anchor="end">0</text>
-                      <text class="chart__tick" x="36" y="126.3" text-anchor="end">29</text>
-                      <line class="chart__grid" x1="44" y1="122.3" x2="592" y2="122.3" />
-                      <text class="chart__tick" x="36" y="32.0" text-anchor="end">57</text>
-                      <line class="chart__grid" x1="44" y1="28.0" x2="592" y2="28.0" />
-                      <rect
-                        class="chart-series--draft"
-                        x="65.1"
-                        y="206.5"
-                        width="36"
-                        height="13.5"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="65.1"
-                        y="199.8"
-                        width="36"
-                        height="6.7"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="65.1"
-                        y="169.5"
-                        width="36"
-                        height="30.3"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="65.1"
-                        y="98.7"
-                        width="36"
-                        height="70.7"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="65.1"
-                        y="88.6"
-                        width="36"
-                        height="10.1"
-                      />
-                      <text class="chart__value" x="83.1" y="82.6" text-anchor="middle">39</text>
-                      <text class="chart__label" x="83.1" y="238" text-anchor="middle">SOFT</text>
-                      <rect
-                        class="chart-series--draft"
-                        x="143.4"
-                        y="199.8"
-                        width="36"
-                        height="20.2"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="143.4"
-                        y="189.7"
-                        width="36"
-                        height="10.1"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="143.4"
-                        y="172.8"
-                        width="36"
-                        height="16.8"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="143.4"
-                        y="112.2"
-                        width="36"
-                        height="60.6"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="143.4"
-                        y="108.8"
-                        width="36"
-                        height="3.4"
-                      />
-                      <text class="chart__value" x="161.4" y="102.8" text-anchor="middle">33</text>
-                      <text class="chart__label" x="161.4" y="238" text-anchor="middle">CIBER</text>
-                      <rect
-                        class="chart-series--draft"
-                        x="221.7"
-                        y="193.1"
-                        width="36"
-                        height="26.9"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="221.7"
-                        y="186.3"
-                        width="36"
-                        height="6.7"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="221.7"
-                        y="166.1"
-                        width="36"
-                        height="20.2"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="221.7"
-                        y="118.9"
-                        width="36"
-                        height="47.2"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="221.7"
-                        y="112.2"
-                        width="36"
-                        height="6.7"
-                      />
-                      <text class="chart__value" x="239.7" y="106.2" text-anchor="middle">32</text>
-                      <text class="chart__label" x="239.7" y="238" text-anchor="middle">SINT</text>
-                      <rect
-                        class="chart-series--draft"
-                        x="300.0"
-                        y="203.2"
-                        width="36"
-                        height="16.8"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="300.0"
-                        y="199.8"
-                        width="36"
-                        height="3.4"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="300.0"
-                        y="176.2"
-                        width="36"
-                        height="23.6"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="300.0"
-                        y="41.5"
-                        width="36"
-                        height="134.7"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="300.0"
-                        y="28.0"
-                        width="36"
-                        height="13.5"
-                      />
-                      <text class="chart__value" x="318.0" y="22.0" text-anchor="middle">57</text>
-                      <text class="chart__label" x="318.0" y="238" text-anchor="middle">TI</text>
-                      <rect
-                        class="chart-series--draft"
-                        x="378.3"
-                        y="196.4"
-                        width="36"
-                        height="23.6"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="378.3"
-                        y="189.7"
-                        width="36"
-                        height="6.7"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="378.3"
-                        y="169.5"
-                        width="36"
-                        height="20.2"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="378.3"
-                        y="41.5"
-                        width="36"
-                        height="128.0"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="378.3"
-                        y="31.4"
-                        width="36"
-                        height="10.1"
-                      />
-                      <text class="chart__value" x="396.3" y="25.4" text-anchor="middle">56</text>
-                      <text class="chart__label" x="396.3" y="238" text-anchor="middle">SI</text>
-                      <rect
-                        class="chart-series--draft"
-                        x="456.6"
-                        y="199.8"
-                        width="36"
-                        height="20.2"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="456.6"
-                        y="196.4"
-                        width="36"
-                        height="3.4"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="456.6"
-                        y="179.6"
-                        width="36"
-                        height="16.8"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="456.6"
-                        y="61.7"
-                        width="36"
-                        height="117.9"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="456.6"
-                        y="51.6"
-                        width="36"
-                        height="10.1"
-                      />
-                      <text class="chart__value" x="474.6" y="45.6" text-anchor="middle">50</text>
-                      <text class="chart__label" x="474.6" y="238" text-anchor="middle">FCOMP</text>
-                      <rect
-                        class="chart-series--draft"
-                        x="534.9"
-                        y="203.2"
-                        width="36"
-                        height="16.8"
-                      />
-                      <rect
-                        class="chart-series--in-development"
-                        x="534.9"
-                        y="199.8"
-                        width="36"
-                        height="3.4"
-                      />
-                      <rect
-                        class="chart-series--approved"
-                        x="534.9"
-                        y="179.6"
-                        width="36"
-                        height="20.2"
-                      />
-                      <rect
-                        class="chart-series--in-production"
-                        x="534.9"
-                        y="71.8"
-                        width="36"
-                        height="107.8"
-                      />
-                      <rect
-                        class="chart-series--inactive"
-                        x="534.9"
-                        y="68.4"
-                        width="36"
-                        height="3.4"
-                      />
-                      <text class="chart__value" x="552.9" y="62.4" text-anchor="middle">45</text>
-                      <text class="chart__label" x="552.9" y="238" text-anchor="middle">ADM</text>
-                    </svg>
-                    <figcaption class="chart__caption">
-                      Gráfico con valores rotulados; la tabla equivalente presenta los mismos datos
-                      (no depende solo del color).
-                    </figcaption>
-                  </figure>
-                  <details class="chart-data">
-                    <summary>Ver tabla de datos</summary>
-                    <div class="table-responsive" tabindex="0">
-                      <table class="table table-sm">
-                        <caption class="visually-hidden">
-                          Producción por escuela y estado
-                        </caption>
-                        <thead>
-                          <tr>
-                            <th scope="col">Escuela</th>
-                            <th scope="col">Borrador</th>
-                            <th scope="col">En desarrollo</th>
-                            <th scope="col">Aprobado</th>
-                            <th scope="col">En producción</th>
-                            <th scope="col">Inactivo</th>
-                            <th scope="col">Total</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <th scope="row">Ingeniería del Software</th>
-                            <td class="text-tabular">4</td>
-                            <td class="text-tabular">2</td>
-                            <td class="text-tabular">9</td>
-                            <td class="text-tabular">21</td>
-                            <td class="text-tabular">3</td>
-                            <td class="text-tabular fw-semibold">39</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Ciberseguridad</th>
-                            <td class="text-tabular">6</td>
-                            <td class="text-tabular">3</td>
-                            <td class="text-tabular">5</td>
-                            <td class="text-tabular">18</td>
-                            <td class="text-tabular">1</td>
-                            <td class="text-tabular fw-semibold">33</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Sistemas Inteligentes</th>
-                            <td class="text-tabular">8</td>
-                            <td class="text-tabular">2</td>
-                            <td class="text-tabular">6</td>
-                            <td class="text-tabular">14</td>
-                            <td class="text-tabular">2</td>
-                            <td class="text-tabular fw-semibold">32</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Tecnologías de Información</th>
-                            <td class="text-tabular">5</td>
-                            <td class="text-tabular">1</td>
-                            <td class="text-tabular">7</td>
-                            <td class="text-tabular">40</td>
-                            <td class="text-tabular">4</td>
-                            <td class="text-tabular fw-semibold">57</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Sistemas de Información</th>
-                            <td class="text-tabular">7</td>
-                            <td class="text-tabular">2</td>
-                            <td class="text-tabular">6</td>
-                            <td class="text-tabular">38</td>
-                            <td class="text-tabular">3</td>
-                            <td class="text-tabular fw-semibold">56</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Fundamentos de Computación</th>
-                            <td class="text-tabular">6</td>
-                            <td class="text-tabular">1</td>
-                            <td class="text-tabular">5</td>
-                            <td class="text-tabular">35</td>
-                            <td class="text-tabular">3</td>
-                            <td class="text-tabular fw-semibold">50</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Administración de Negocios</th>
-                            <td class="text-tabular">5</td>
-                            <td class="text-tabular">1</td>
-                            <td class="text-tabular">6</td>
-                            <td class="text-tabular">32</td>
-                            <td class="text-tabular">1</td>
-                            <td class="text-tabular fw-semibold">45</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </details>
+                  </section>
                 </div>
-              </section>
-            </div>
-            <div class="col-12 col-xl-6">
-              <section class="card h-100" aria-labelledby="approved-title">
-                <div class="card-body">
-                  <div
-                    class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3"
+                <div class="col-12 col-xl-6">
+                  <section
+                    class="card h-100"
+                    aria-labelledby="approved-title"
+                    data-section="months"
                   >
-                    <div>
-                      <h2 class="card-title" id="approved-title">Aprobados por mes · 2026</h2>
-                      <p class="card-subtitle mb-0">Cursos que pasaron a Aprobado</p>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <h2 class="card-title" id="approved-title" data-field="approvedTitle"></h2>
+                        <p class="card-subtitle mb-0" data-i18n="home.rector.approvedSubtitle">
+                          Cursos que pasaron a Aprobado
+                        </p>
+                      </div>
+                      <div class="empty-state" data-section-empty hidden>
+                        <span class="icon-circle icon-circle--lg"
+                          ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-circle-check"></use></svg
+                        ></span>
+                        <p class="empty-state__title" data-i18n="home.rector.noApproved">
+                          Aún no hay cursos aprobados este año
+                        </p>
+                      </div>
+                      <div data-section-content>
+                        <figure class="chart" tabindex="0">
+                          <ul class="chart-legend" aria-hidden="true">
+                            <li
+                              class="chart-legend__item chart-series--approved"
+                              data-i18n="home.rector.approvedColumn"
+                            >
+                              Aprobados
+                            </li>
+                          </ul>
+                          <svg
+                            class="chart__svg"
+                            viewBox="0 0 600 260"
+                            role="img"
+                            aria-labelledby="approved-title approved-chart-desc"
+                            data-chart
+                          >
+                            <title data-field="approvedTitle"></title>
+                            <desc id="approved-chart-desc"></desc>
+                          </svg>
+                          <figcaption class="chart__caption" data-i18n="home.chart.caption">
+                            Gráfico con valores rotulados; la tabla de datos presenta la misma
+                            información.
+                          </figcaption>
+                        </figure>
+                        <details class="chart-data">
+                          <summary data-i18n="home.chart.showTable">Ver tabla de datos</summary>
+                          <div class="table-responsive" tabindex="0">
+                            <table class="table table-sm">
+                              <caption class="visually-hidden" data-field="approvedTitle"></caption>
+                              <thead>
+                                <tr>
+                                  <th scope="col" data-i18n="home.rector.month">Mes</th>
+                                  <th scope="col" data-i18n="home.rector.approvedColumn">
+                                    Aprobados
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody data-month-rows></tbody>
+                            </table>
+                          </div>
+                        </details>
+                      </div>
                     </div>
-                  </div>
-                  <figure class="chart" tabindex="0">
-                    <ul class="chart-legend" aria-hidden="true">
-                      <li class="chart-legend__item chart-series--approved">Aprobados</li>
-                    </ul>
-                    <svg
-                      class="chart__svg"
-                      viewBox="0 0 600 260"
-                      role="img"
-                      aria-labelledby="rector-approved-chart-title rector-approved-chart-desc"
-                    >
-                      <title id="rector-approved-chart-title">Aprobados por mes · 2026</title>
-                      <desc id="rector-approved-chart-desc">
-                        Enero: 9; Febrero: 11; Marzo: 13; Abril: 12; Mayo: 14; Junio: 15; Julio: 13;
-                        Agosto: 10; Setiembre: 15; Octubre: 14.
-                      </desc>
-                      <line class="chart__axis" x1="44" y1="220" x2="592" y2="220" />
-                      <line class="chart__axis" x1="44" y1="28" x2="44" y2="220" />
-                      <text class="chart__tick" x="36" y="224.0" text-anchor="end">0</text>
-                      <text class="chart__tick" x="36" y="121.6" text-anchor="end">8</text>
-                      <line class="chart__grid" x1="44" y1="117.6" x2="592" y2="117.6" />
-                      <text class="chart__tick" x="36" y="32.0" text-anchor="end">15</text>
-                      <line class="chart__grid" x1="44" y1="28.0" x2="592" y2="28.0" />
-                      <rect
-                        class="chart-series--approved"
-                        x="58.4"
-                        y="104.8"
-                        width="26"
-                        height="115.2"
-                      />
-                      <text class="chart__value" x="71.4" y="98.8" text-anchor="middle">9</text>
-                      <text class="chart__label" x="71.4" y="238" text-anchor="middle">Ene</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="113.2"
-                        y="79.2"
-                        width="26"
-                        height="140.8"
-                      />
-                      <text class="chart__value" x="126.2" y="73.2" text-anchor="middle">11</text>
-                      <text class="chart__label" x="126.2" y="238" text-anchor="middle">Feb</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="168.0"
-                        y="53.6"
-                        width="26"
-                        height="166.4"
-                      />
-                      <text class="chart__value" x="181.0" y="47.6" text-anchor="middle">13</text>
-                      <text class="chart__label" x="181.0" y="238" text-anchor="middle">Mar</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="222.8"
-                        y="66.4"
-                        width="26"
-                        height="153.6"
-                      />
-                      <text class="chart__value" x="235.8" y="60.4" text-anchor="middle">12</text>
-                      <text class="chart__label" x="235.8" y="238" text-anchor="middle">Abr</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="277.6"
-                        y="40.8"
-                        width="26"
-                        height="179.2"
-                      />
-                      <text class="chart__value" x="290.6" y="34.8" text-anchor="middle">14</text>
-                      <text class="chart__label" x="290.6" y="238" text-anchor="middle">May</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="332.4"
-                        y="28.0"
-                        width="26"
-                        height="192.0"
-                      />
-                      <text class="chart__value" x="345.4" y="22.0" text-anchor="middle">15</text>
-                      <text class="chart__label" x="345.4" y="238" text-anchor="middle">Jun</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="387.2"
-                        y="53.6"
-                        width="26"
-                        height="166.4"
-                      />
-                      <text class="chart__value" x="400.2" y="47.6" text-anchor="middle">13</text>
-                      <text class="chart__label" x="400.2" y="238" text-anchor="middle">Jul</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="442.0"
-                        y="92.0"
-                        width="26"
-                        height="128.0"
-                      />
-                      <text class="chart__value" x="455.0" y="86.0" text-anchor="middle">10</text>
-                      <text class="chart__label" x="455.0" y="238" text-anchor="middle">Ago</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="496.8"
-                        y="28.0"
-                        width="26"
-                        height="192.0"
-                      />
-                      <text class="chart__value" x="509.8" y="22.0" text-anchor="middle">15</text>
-                      <text class="chart__label" x="509.8" y="238" text-anchor="middle">Set</text>
-                      <rect
-                        class="chart-series--approved"
-                        x="551.6"
-                        y="40.8"
-                        width="26"
-                        height="179.2"
-                      />
-                      <text class="chart__value" x="564.6" y="34.8" text-anchor="middle">14</text>
-                      <text class="chart__label" x="564.6" y="238" text-anchor="middle">Oct</text>
-                    </svg>
-                    <figcaption class="chart__caption">
-                      Cursos que pasaron a Aprobado cada mes de 2026, con valores rotulados.
-                    </figcaption>
-                  </figure>
-                  <details class="chart-data">
-                    <summary>Ver tabla de datos</summary>
-                    <div class="table-responsive" tabindex="0">
-                      <table class="table table-sm">
-                        <caption class="visually-hidden">
-                          Cursos aprobados por mes en 2026
-                        </caption>
-                        <thead>
-                          <tr>
-                            <th scope="col">Mes</th>
-                            <th scope="col">Aprobados</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <th scope="row">Enero</th>
-                            <td class="text-tabular">9</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Febrero</th>
-                            <td class="text-tabular">11</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Marzo</th>
-                            <td class="text-tabular">13</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Abril</th>
-                            <td class="text-tabular">12</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Mayo</th>
-                            <td class="text-tabular">14</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Junio</th>
-                            <td class="text-tabular">15</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Julio</th>
-                            <td class="text-tabular">13</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Agosto</th>
-                            <td class="text-tabular">10</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Setiembre</th>
-                            <td class="text-tabular">15</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Octubre</th>
-                            <td class="text-tabular">14</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </details>
+                  </section>
                 </div>
-              </section>
+              </div>
             </div>
           </div>
-          <div class="alert alert-info mt-4">
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            <div>
-              <p class="alert-heading">Propuesta UX pendiente de validación</p>
-              <p>
-                La ERS (RF-002 CA1) define Usuarios (Administrador) y Cursos (demás roles) como
-                vista inicial. "Inicio" solo resume datos que el sistema ya calcula; no agrega
-                funciones.
-              </p>
-            </div>
-          </div>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
+          <template data-template="school-row">
+            <tr>
+              <th scope="row" data-field="schoolName"></th>
+              <td class="text-tabular" data-field="draft"></td>
+              <td class="text-tabular" data-field="in_development"></td>
+              <td class="text-tabular" data-field="approved"></td>
+              <td class="text-tabular" data-field="in_production"></td>
+              <td class="text-tabular" data-field="inactive"></td>
+              <td class="text-tabular fw-semibold" data-field="total"></td>
+            </tr>
+          </template>
+
+          <template data-template="month-row">
+            <tr>
+              <th scope="row" data-field="month"></th>
+              <td class="text-tabular" data-field="approved"></td>
+            </tr>
+          </template>
         </main>
       </div>
 
