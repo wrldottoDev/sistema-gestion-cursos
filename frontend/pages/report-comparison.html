@@ -3,13 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Comparativo mismo mes en dos años · Sistema de Gestión de Cursos</title>
+    <title data-i18n="reports.comparison.documentTitle">
+      Reporte comparativo · Sistema de Gestión de Cursos
+    </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/report-history.page.js"></script> (RP-04, RF-043 CA2) -->
+    <script type="module" src="/js/pages/report-comparison.page.js"></script>
+    <!-- RP-04 · RF-043 CA2 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
@@ -31,7 +36,7 @@
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">Reportes</p>
+        <p class="app-mobilebar__title" aria-hidden="true" data-i18n="nav.reports">Reportes</p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
@@ -188,7 +193,7 @@
                 ><span data-i18n="session.logout">Cerrar sesión</span>
               </button>
             </div>
-            <p class="app-sidebar__footer d-none d-xl-block">Acceso de solo lectura</p>
+            <p class="app-sidebar__footer d-none d-xl-block">Universidad CENFOTEC</p>
           </div>
         </div>
       </div>
@@ -202,8 +207,19 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/report-production.html">Reportes</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Histórico y comparativo</li>
+              <li class="breadcrumb-item">
+                <a href="/" data-i18n="nav.home">Inicio</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="/pages/report-production.html" data-i18n="nav.reports">Reportes</a>
+              </li>
+              <li
+                class="breadcrumb-item active"
+                aria-current="page"
+                data-i18n="reports.tabs.comparison"
+              >
+                Comparativo
+              </li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
@@ -329,267 +345,296 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-i18n="reports.comparison.title"
+              >
                 Histórico y comparativo
               </h1>
               <div class="page-header__meta">
                 <span class="tag"
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-lock"></use></svg
-                  >Solo lectura</span
-                ><span>Calculado al momento de la consulta · 12/10/2026 15:30</span>
+                  ><span data-i18n="reports.readOnly">Solo lectura</span></span
+                >
+                <span
+                  ><span data-i18n="reports.calculatedAt">Calculado al momento de la consulta</span
+                  ><span data-field="generatedAt"></span
+                ></span>
               </div>
             </div>
             <div class="page-header__actions">
-              <p class="view-note m-0">Sin exportación (fuera de alcance, ERS §1.2)</p>
+              <p class="view-note m-0" data-i18n="reports.noExport">Sin exportación</p>
             </div>
           </div>
 
-          <nav class="mb-4" aria-label="Tipos de reporte">
+          <nav
+            class="mb-4"
+            aria-label="Tipos de reporte"
+            data-i18n-attr="aria-label:reports.tabs.label"
+          >
             <ul class="nav nav-tabs">
               <li class="nav-item">
-                <a class="nav-link" href="/pages/report-production.html">Producción</a>
+                <a
+                  class="nav-link"
+                  href="/pages/report-production.html"
+                  data-i18n="reports.tabs.production"
+                  >Producción</a
+                >
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/pages/report-history.html" aria-current="page"
+              <li class="nav-item" data-requires-permission="reports:history:read">
+                <a
+                  class="nav-link"
+                  href="/pages/report-history.html"
+                  aria-current="page"
+                  data-i18n="reports.tabs.history"
                   >Histórico y comparativo</a
                 >
               </li>
             </ul>
           </nav>
-
+          <p class="visually-hidden" role="status" data-report-status></p>
           <section class="card mb-4" aria-labelledby="comparison-filters-title">
             <div class="card-body">
-              <h2 class="visually-hidden" id="comparison-filters-title">Meses a comparar</h2>
-              <nav class="mb-4" aria-label="Tipo de reporte histórico">
+              <h2
+                class="visually-hidden"
+                id="comparison-filters-title"
+                data-i18n="reports.comparison.filtersTitle"
+              >
+                Meses a comparar
+              </h2>
+              <nav
+                class="mb-4"
+                aria-label="Tipo de reporte histórico"
+                data-i18n-attr="aria-label:reports.tabs.historyLabel"
+              >
                 <ul class="nav nav-tabs">
                   <li class="nav-item">
-                    <a class="nav-link" href="/pages/report-history.html">Por período</a>
+                    <a
+                      class="nav-link"
+                      href="/pages/report-history.html"
+                      data-i18n="reports.tabs.period"
+                      >Por período</a
+                    >
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/pages/report-comparison.html" aria-current="page"
+                    <a
+                      class="nav-link"
+                      href="/pages/report-comparison.html"
+                      aria-current="page"
+                      data-i18n="reports.tabs.comparison"
                       >Comparativo</a
                     >
                   </li>
                 </ul>
               </nav>
               <form class="row g-3 align-items-start" data-form="comparison-report" novalidate>
-                <p class="required-note col-12 mb-0">
-                  Los campos marcados con * son obligatorios. Se usan listas de mes y año en lugar
-                  de type="month" por compatibilidad (HTML-26).
+                <p class="required-note col-12 mb-0" data-i18n="reports.requiredNote">
+                  Los campos marcados con * son obligatorios.
                 </p>
                 <div class="col-md">
                   <label class="form-label" for="comparison-month"
-                    >Mes <span class="required-mark" aria-hidden="true">*</span
-                    ><span class="visually-hidden">(obligatorio)</span></label
+                    ><span data-i18n="reports.comparison.month">Mes</span>
+                    <span class="required-mark" aria-hidden="true">*</span
+                    ><span class="visually-hidden" data-i18n="common.requiredHint"
+                      >(obligatorio)</span
+                    ></label
                   >
-                  <select class="form-select" id="comparison-month" name="month" required>
-                    <option value="1">Enero</option>
-                    <option value="2">Febrero</option>
-                    <option value="3">Marzo</option>
-                    <option value="4">Abril</option>
-                    <option value="5">Mayo</option>
-                    <option value="6">Junio</option>
-                    <option value="7">Julio</option>
-                    <option value="8">Agosto</option>
-                    <option value="9">Setiembre</option>
-                    <option value="10" selected>Octubre</option>
-                    <option value="11">Noviembre</option>
-                    <option value="12">Diciembre</option>
-                  </select>
+                  <select class="form-select" id="comparison-month" name="month" required></select>
                 </div>
                 <div class="col-md">
                   <label class="form-label" for="comparison-year-a"
-                    >Año A <span class="required-mark" aria-hidden="true">*</span
-                    ><span class="visually-hidden">(obligatorio)</span></label
+                    ><span data-i18n="reports.comparison.yearA">Año A</span>
+                    <span class="required-mark" aria-hidden="true">*</span
+                    ><span class="visually-hidden" data-i18n="common.requiredHint"
+                      >(obligatorio)</span
+                    ></label
                   >
-                  <select class="form-select" id="comparison-year-a" name="yearA" required>
-                    <option value="2024">2024</option>
-                    <option value="2025" selected>2025</option>
-                    <option value="2026">2026</option>
-                  </select>
+                  <select class="form-select" id="comparison-year-a" name="yearA" required></select>
                 </div>
                 <div class="col-md">
                   <label class="form-label" for="comparison-year-b"
-                    >Año B <span class="required-mark" aria-hidden="true">*</span
-                    ><span class="visually-hidden">(obligatorio)</span></label
+                    ><span data-i18n="reports.comparison.yearB">Año B</span>
+                    <span class="required-mark" aria-hidden="true">*</span
+                    ><span class="visually-hidden" data-i18n="common.requiredHint"
+                      >(obligatorio)</span
+                    ></label
                   >
-                  <select class="form-select" id="comparison-year-b" name="yearB" required>
-                    <option value="2024">2024</option>
-                    <option value="2025">2025</option>
-                    <option value="2026" selected>2026</option>
-                  </select>
+                  <select class="form-select" id="comparison-year-b" name="yearB" required></select>
+                  <p
+                    class="invalid-feedback"
+                    id="comparison-years-error"
+                    data-years-error
+                    data-i18n="reports.comparison.sameYear"
+                    hidden
+                  >
+                    Elija dos años distintos.
+                  </p>
                 </div>
                 <div class="col-md-auto report-range__action">
-                  <button class="btn btn-primary" type="submit">Comparar</button>
+                  <button
+                    class="btn btn-primary"
+                    type="submit"
+                    data-i18n="reports.comparison.compare"
+                  >
+                    Comparar
+                  </button>
                 </div>
               </form>
             </div>
           </section>
 
-          <div class="row g-4">
-            <div class="col-xl-6">
-              <section class="card h-100" aria-labelledby="comparison-table-title">
-                <div class="card-body">
-                  <h2 class="card-title" id="comparison-table-title">
-                    Octubre 2025 vs. Octubre 2026
-                  </h2>
-                  <p class="card-subtitle mb-3">Valores lado a lado con su diferencia</p>
-                  <div class="table-responsive" tabindex="0">
-                    <table class="table">
-                      <caption class="visually-hidden">
-                        Comparativo de octubre 2025 y octubre 2026
-                      </caption>
-                      <thead>
-                        <tr>
-                          <th scope="col">Métrica</th>
-                          <th class="text-end" scope="col">Oct 2025</th>
-                          <th class="text-end" scope="col">Oct 2026</th>
-                          <th scope="col">Diferencia</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <th scope="row">Creados</th>
-                          <td class="text-end text-tabular">12</td>
-                          <td class="text-end text-tabular">18</td>
-                          <td>
-                            <span class="diff-value diff-value--up"
-                              ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-chevron-up"></use></svg
-                              >+6 (+50 %)</span
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Aprobados</th>
-                          <td class="text-end text-tabular">10</td>
-                          <td class="text-end text-tabular">14</td>
-                          <td>
-                            <span class="diff-value diff-value--up"
-                              ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-chevron-up"></use></svg
-                              >+4 (+40 %)</span
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Inactivados</th>
-                          <td class="text-end text-tabular">2</td>
-                          <td class="text-end text-tabular">1</td>
-                          <td>
-                            <span class="diff-value diff-value--down"
-                              ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-chevron-down"></use></svg
-                              >−1 (−50 %)</span
-                            >
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
+          <div data-report aria-busy="true">
+            <section class="card" data-state-panel="loading">
+              <div class="empty-state" role="status">
+                <div class="spinner-border text-primary" aria-hidden="true"></div>
+                <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+              </div>
+            </section>
+            <section class="card" data-state-panel="empty" hidden>
+              <div class="empty-state" role="status">
+                <span class="icon-circle icon-circle--lg"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-search"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="reports.comparison.emptyTitle">
+                  Sin movimientos en los meses comparados
+                </h2>
+                <p class="empty-state__description" data-i18n="reports.comparison.emptyDescription">
+                  No se crearon, aprobaron ni inactivaron cursos en ninguno de los dos meses.
+                </p>
+              </div>
+            </section>
+            <!-- Error de carga con reintento; los filtros se conservan -->
+            <section class="card" data-state-panel="error" hidden>
+              <div class="empty-state" role="alert">
+                <span class="icon-circle icon-circle--lg icon-circle--error"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-wifi-off"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="reports.errorTitle">
+                  No pudimos cargar el reporte
+                </h2>
+                <p class="empty-state__description" data-i18n="reports.errorDescription">
+                  Revise su conexión. Los filtros se conservaron.
+                </p>
+                <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                  ><span data-i18n="common.retry">Reintentar</span>
+                </button>
+              </div>
+            </section>
+            <!-- RP-05 · RF-043 CA3: con un período inválido la consulta no se ejecuta -->
+            <section class="card" data-state-panel="invalid" hidden>
+              <div class="empty-state" role="status">
+                <span class="icon-circle icon-circle--lg"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-search"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="reports.notRunTitle">
+                  Consulta no ejecutada
+                </h2>
+                <p
+                  class="empty-state__description"
+                  data-i18n="reports.comparison.notRunDescription"
+                >
+                  Elija dos años distintos para comparar.
+                </p>
+              </div>
+            </section>
+            <div class="row g-4" data-state-panel="ready" hidden>
+              <div class="col-xl-6">
+                <section class="card h-100" aria-labelledby="comparison-table-title">
+                  <div class="card-body">
+                    <h2
+                      class="card-title"
+                      id="comparison-table-title"
+                      data-field="comparisonTitle"
+                    ></h2>
+                    <p class="card-subtitle mb-3" data-i18n="reports.comparison.tableSubtitle">
+                      Valores lado a lado con su diferencia
+                    </p>
+                    <div class="table-responsive" tabindex="0">
+                      <table class="table">
+                        <caption class="visually-hidden" data-field="comparisonCaption"></caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-i18n="reports.comparison.metric">Métrica</th>
+                            <th class="text-end" scope="col" data-field="periodA"></th>
+                            <th class="text-end" scope="col" data-field="periodB"></th>
+                            <th scope="col" data-i18n="reports.comparison.difference">
+                              Diferencia
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody data-metric-rows></tbody>
+                      </table>
+                    </div>
                   </div>
-                </div>
-              </section>
-            </div>
-            <div class="col-xl-6">
-              <section class="card h-100" aria-labelledby="comparison-chart-title">
-                <div class="card-body">
-                  <h2 class="card-title" id="comparison-chart-title">Comparación visual</h2>
-                  <p class="card-subtitle mb-3">Año A vs. Año B</p>
-                  <ul class="chart-legend" aria-hidden="true">
-                    <li class="chart-legend__item chart-series--year-a">Octubre 2025</li>
-                    <li class="chart-legend__item chart-series--year-b">Octubre 2026</li>
-                  </ul>
-                  <figure class="chart" tabindex="0">
-                    <svg
-                      class="chart__svg report-chart"
-                      viewBox="0 0 480 240"
-                      role="img"
-                      aria-labelledby="comparison-chart-svg-title comparison-chart-desc"
+                </section>
+              </div>
+              <div class="col-xl-6">
+                <section class="card h-100" aria-labelledby="comparison-chart-title">
+                  <div class="card-body">
+                    <h2
+                      class="card-title"
+                      id="comparison-chart-title"
+                      data-i18n="reports.comparison.chartTitle"
                     >
-                      <title id="comparison-chart-svg-title">
-                        Comparación de octubre 2025 y octubre 2026
-                      </title>
-                      <desc id="comparison-chart-desc">
-                        Barras agrupadas por métrica; los valores están en la tabla de la izquierda.
-                      </desc>
-                      <line class="chart__grid" x1="40" x2="472" y1="208.0" y2="208.0" />
-                      <text class="chart__tick" x="32" y="212.0" text-anchor="end">0</text>
-                      <line class="chart__grid" x1="40" x2="472" y1="114.0" y2="114.0" />
-                      <text class="chart__tick" x="32" y="118.0" text-anchor="end">9</text>
-                      <line class="chart__grid" x1="40" x2="472" y1="20.0" y2="20.0" />
-                      <text class="chart__tick" x="32" y="24.0" text-anchor="end">18</text>
-                      <line class="chart__axis" x1="40" x2="472" y1="208" y2="208" />
-                      <rect
-                        class="chart-series--year-a"
-                        x="81.0"
-                        y="82.7"
-                        width="28"
-                        height="125.3"
-                        rx="2"
-                      />
-                      <rect
-                        class="chart-series--year-b"
-                        x="115.0"
-                        y="20.0"
-                        width="28"
-                        height="188.0"
-                        rx="2"
-                      />
-                      <text class="chart__label" x="112.0" y="228" text-anchor="middle">
-                        Creados
-                      </text>
-                      <rect
-                        class="chart-series--year-a"
-                        x="225.0"
-                        y="103.6"
-                        width="28"
-                        height="104.4"
-                        rx="2"
-                      />
-                      <rect
-                        class="chart-series--year-b"
-                        x="259.0"
-                        y="61.8"
-                        width="28"
-                        height="146.2"
-                        rx="2"
-                      />
-                      <text class="chart__label" x="256.0" y="228" text-anchor="middle">
-                        Aprobados
-                      </text>
-                      <rect
-                        class="chart-series--year-a"
-                        x="369.0"
-                        y="187.1"
-                        width="28"
-                        height="20.9"
-                        rx="2"
-                      />
-                      <rect
-                        class="chart-series--year-b"
-                        x="403.0"
-                        y="197.6"
-                        width="28"
-                        height="10.4"
-                        rx="2"
-                      />
-                      <text class="chart__label" x="400.0" y="228" text-anchor="middle">
-                        Inactivados
-                      </text>
-                    </svg>
-                  </figure>
-                </div>
-              </section>
+                      Comparación visual
+                    </h2>
+                    <p class="card-subtitle mb-3" data-i18n="reports.comparison.chartSubtitle">
+                      Año A vs. Año B
+                    </p>
+                    <ul class="state-bars" data-state-bars></ul>
+                  </div>
+                </section>
+              </div>
             </div>
+            <template data-template="metric-row">
+              <tr>
+                <th scope="row" data-field="metric"></th>
+                <td class="text-end text-tabular" data-field="periodA"></td>
+                <td class="text-end text-tabular" data-field="periodB"></td>
+                <td>
+                  <span class="diff-value" data-diff
+                    ><svg
+                      class="icon icon--sm"
+                      aria-hidden="true"
+                      focusable="false"
+                      data-diff-icon="up"
+                    >
+                      <use href="/img/icons.svg#i-chevron-up"></use></svg
+                    ><svg
+                      class="icon icon--sm"
+                      aria-hidden="true"
+                      focusable="false"
+                      data-diff-icon="down"
+                    >
+                      <use href="/img/icons.svg#i-chevron-down"></use></svg
+                    ><span data-field="difference"></span
+                  ></span>
+                </td>
+              </tr>
+            </template>
+            <template data-template="state-bar">
+              <li class="state-bars__item">
+                <span class="state-bars__label" data-field="label"></span>
+                <svg
+                  class="state-bars__bar"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect class="state-bars__track" width="100" height="10" />
+                  <rect width="0" height="10" data-bar />
+                </svg>
+                <span class="state-bars__value" data-field="value"></span>
+              </li>
+            </template>
           </div>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
         </main>
       </div>
 
@@ -597,11 +642,11 @@
       <nav class="app-bottomnav d-md-none" aria-label="Principal inferior">
         <ul class="app-bottomnav__list">
           <li>
-            <a class="app-bottomnav__link" href="/pages/home-rector.html"
+            <a class="app-bottomnav__link" href="/" data-home-link
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-layout-dashboard"></use></svg></span
-              >Inicio</a
+              ><span data-i18n="nav.home">Inicio</span></a
             >
           </li>
           <li>
@@ -609,7 +654,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-book-open"></use></svg></span
-              >Cursos</a
+              ><span data-i18n="nav.courses">Cursos</span></a
             >
           </li>
           <li>
@@ -617,7 +662,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chart-column"></use></svg></span
-              >Reportes</a
+              ><span data-i18n="nav.reports">Reportes</span></a
             >
           </li>
           <li>
@@ -625,7 +670,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-bell"></use></svg></span
-              >Avisos</a
+              ><span data-i18n="nav.notices">Avisos</span></a
             >
           </li>
         </ul>
