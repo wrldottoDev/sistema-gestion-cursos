@@ -1,0 +1,339 @@
+{
+  "common": {
+    "productName": "Sistema de Gestión de Cursos",
+    "skipToContent": "Saltar al contenido principal",
+    "interfaceLanguage": "Idioma de la interfaz",
+    "requiredHint": "(obligatorio)",
+    "closeNotice": "Cerrar aviso",
+    "selectOption": "Seleccione una opción",
+    "all": "Todos",
+    "save": "Guardar",
+    "saveChanges": "Guardar cambios",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "back": "Volver",
+    "search": "Buscar",
+    "clearSearch": "Limpiar búsqueda",
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "yes": "Sí",
+    "no": "No",
+    "none": "Sin dato",
+    "understood": "Entendido",
+    "actions": "Acciones",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pagination": "Página {page} de {totalPages}",
+    "deletedUser": "Usuario eliminado",
+    "loadError": "No se pudo cargar la información.",
+    "results": {
+      "one": "{count} resultado",
+      "other": "{count} resultados"
+    }
+  },
+  "nav": {
+    "menu": "Menú",
+    "users": "Usuarios",
+    "catalogs": "Catálogos",
+    "csvImport": "Importar CSV",
+    "reviewInbox": "Bandeja de revisión",
+    "myCourses": "Mis cursos",
+    "courses": "Cursos",
+    "reports": "Reportes",
+    "home": "Inicio",
+    "notices": "Avisos",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "userMenu": "Menú de usuario:",
+    "role": "Rol",
+    "languageRemembered": "Se recuerda su preferencia."
+  },
+  "domain": {
+    "role": {
+      "admin": "Administrador",
+      "curriculum_development": "Desarrollo Curricular",
+      "school_director": "Director de Escuela",
+      "rector": "Rectoría",
+      "vice_rector": "Vicerrectoría"
+    },
+    "courseStatus": {
+      "draft": "Borrador",
+      "in_development": "En desarrollo",
+      "approved": "Aprobado",
+      "in_production": "En producción",
+      "inactive": "Inactivo"
+    },
+    "modality": {
+      "in_person": "Presencial",
+      "online_synchronous": "Virtual sincrónica",
+      "online_asynchronous": "Virtual asincrónica",
+      "hybrid": "Híbrida"
+    },
+    "complexityLevel": {
+      "basic": "Básico",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado",
+      "certification": "Certificación",
+      "variable": "Nivel variable"
+    },
+    "currency": {
+      "CRC": "Colones",
+      "USD": "Dólares"
+    },
+    "sex": {
+      "female": "Femenino",
+      "male": "Masculino"
+    },
+    "certification": {
+      "none": "No tiene"
+    }
+  },
+  "errors": {
+    "unknown_error": "Ocurrió un error inesperado. Intente de nuevo.",
+    "network_error": "No hay conexión con el servidor. Revise su red e intente de nuevo.",
+    "internal_error": "Ocurrió un error en el servidor. Intente de nuevo más tarde.",
+    "malformed_json": "La solicitud no se pudo procesar.",
+    "invalid_parameter": "Un filtro de la consulta no es válido.",
+    "unauthenticated": "Su sesión terminó. Inicie sesión de nuevo.",
+    "invalid_credentials": "Correo o contraseña incorrectos",
+    "invalid_google_token": "No se pudo verificar la cuenta de Google.",
+    "forbidden": "Su rol no permite realizar esta acción.",
+    "account_not_authorized": "Su cuenta no está autorizada",
+    "origin_not_allowed": "La solicitud no proviene de este sitio.",
+    "not_found": "No se encontró lo solicitado.",
+    "import_not_supported": "Este catálogo no admite carga por CSV.",
+    "method_not_allowed": "Este catálogo es fijo y no se puede modificar.",
+    "unique_role_taken": "Ese cargo ya está asignado a otro usuario.",
+    "invalid_transition": "El curso ya cambió de estado. Actualice la página.",
+    "code_not_validated": "Valide el código del curso antes de aprobarlo.",
+    "course_not_editable": "El curso ya no se puede editar porque dejó de estar en borrador.",
+    "catalog_item_in_use": "No se puede eliminar: está en uso por {count} registro(s).",
+    "director_has_courses": "No se puede eliminar: el Director tiene {count} curso(s) registrados.",
+    "self_deletion_forbidden": "No puede eliminar su propia cuenta ni quitarse el rol de Administrador.",
+    "payload_too_large": "La información enviada es demasiado grande.",
+    "file_too_large": "El archivo supera el tamaño máximo permitido.",
+    "unsupported_media_type": "El formato de la solicitud no es válido.",
+    "file_type_not_allowed": "El tipo de archivo no está permitido.",
+    "validation_failed": "Revise los campos marcados.",
+    "csv_invalid": "El archivo CSV tiene errores y no se cargó ningún registro.",
+    "too_many_requests": "Demasiados intentos. Espere unos minutos e intente de nuevo.",
+    "csv_processor_failed": "No se pudo procesar el archivo CSV.",
+    "ai_unavailable": "Gemini no está disponible en este momento. Su texto se conservó.",
+    "integration_not_configured": "Esta función no está configurada en este ambiente.",
+    "ai_timeout": "Gemini tardó demasiado en responder. Su texto se conservó.",
+    "required": "Este campo es obligatorio.",
+    "min_length": "Debe tener al menos {min} caracteres.",
+    "max_length": "Máximo {max} caracteres (tiene {actual}).",
+    "invalid_format": "El formato no es válido.",
+    "not_integer": "Debe ser un número entero.",
+    "out_of_range": "Debe estar entre {min} y {max}.",
+    "invalid_email_domain": "El correo debe terminar en @{domain}.",
+    "password_policy": "La contraseña debe tener entre {min} y {max} caracteres, con al menos una mayúscula, una minúscula y un número.",
+    "age_out_of_range": "La edad debe estar entre {min} y {max} años.",
+    "invalid_option": "Seleccione una opción válida.",
+    "invalid_reference": "El elemento seleccionado ya no existe.",
+    "date_range_invalid": "La fecha final no puede ser anterior a la inicial.",
+    "duplicate_value": "Este valor ya está registrado.",
+    "unknown_field": "Se envió un campo que no existe.",
+    "read_only_field": "Este campo lo asigna el sistema y no se puede modificar.",
+    "field_not_allowed": "Este campo no admite esta acción."
+  },
+  "auth": {
+    "login": {
+      "documentTitle": "Iniciar sesión · Sistema de Gestión de Cursos",
+      "title": "Iniciar sesión",
+      "lead": "Use su cuenta institucional @ucenfotec.ac.cr",
+      "intro": "Registre, revise y consulte la oferta de cursos de la universidad en un solo lugar, con reglas claras por rol y escuela.",
+      "feature1": "Registro progresivo con las validaciones del estándar institucional",
+      "feature2": "Revisión y aprobación por Desarrollo Curricular",
+      "feature3": "Consulta y reportes por escuela, estado y período",
+      "divider": "o con su correo institucional",
+      "email": "Correo institucional",
+      "password": "Contraseña",
+      "passwordPlaceholder": "Ingrese su contraseña",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "submit": "Iniciar sesión",
+      "help": "¿Problemas para ingresar? Contacte al Administrador del sistema.",
+      "googleUnavailable": "El inicio de sesión con Google no está disponible en este momento. Use su correo y contraseña."
+    },
+    "alerts": {
+      "invalid_credentials": {
+        "title": "Correo o contraseña incorrectos",
+        "description": "Verifique sus datos e intente de nuevo."
+      },
+      "account_not_authorized": {
+        "title": "Su cuenta no está autorizada",
+        "description": "La cuenta de Google no está registrada en el sistema. Solicite acceso al Administrador. Si usó otro dominio, ingrese con una cuenta @ucenfotec.ac.cr."
+      },
+      "invalid_google_token": {
+        "title": "No se pudo iniciar sesión con Google",
+        "description": "Google no confirmó su cuenta. Intente de nuevo."
+      },
+      "too_many_requests": {
+        "title": "Demasiados intentos",
+        "description": "Espere unos minutos antes de intentar de nuevo."
+      },
+      "unavailable": {
+        "title": "No se pudo iniciar sesión",
+        "description": "El servicio no respondió. Intente de nuevo; sus datos se conservaron."
+      }
+    }
+  },
+  "session": {
+    "expiryWarning": "Por inactividad, su sesión se cerrará en un minuto. ¿Desea seguir trabajando?",
+    "logout": "Cerrar sesión",
+    "loggedOut": "Cerró sesión correctamente.",
+    "expired": "Su sesión terminó por inactividad. Inicie sesión de nuevo.",
+    "expiryTitle": "Su sesión está por terminar",
+    "extend": "Seguir conectado"
+  },
+  "accessDenied": {
+    "title": "No tiene acceso a esta vista",
+    "description": "Su rol no permite abrir esta página o el curso pertenece a otra escuela. Lo llevamos a su vista inicial.",
+    "goHome": "Ir a mi inicio",
+    "breadcrumb": "Acceso denegado",
+    "documentTitle": "Acceso denegado · Sistema de Gestión de Cursos"
+  },
+  "notifications": {
+    "courseSubmitted": {
+      "title": "Nuevo curso para revisión",
+      "body": "{code} · {name}"
+    },
+    "panel": {
+      "title": "Avisos",
+      "close": "Cerrar avisos",
+      "emptyTitle": "No tiene avisos nuevos",
+      "emptyDescription": "Los avisos de cursos enviados aparecerán aquí.",
+      "bell": {
+        "one": "Avisos, {count} nuevo",
+        "other": "Avisos, {count} nuevos"
+      },
+      "bellNone": "Avisos, sin avisos nuevos",
+      "unread": "No leído: "
+    },
+    "page": {
+      "documentTitle": "Avisos · Sistema de Gestión de Cursos",
+      "title": "Avisos",
+      "subtitle": "Avisos recibidos durante esta sesión",
+      "listLabel": "Lista de avisos",
+      "markAllRead": "Marcar todo como leído"
+    }
+  },
+  "courses": {
+    "codePending": "Por asignar"
+  },
+  "users": {
+    "created": "Usuario registrado correctamente",
+    "updated": "Cambios guardados correctamente",
+    "deleted": "Usuario eliminado",
+    "list": {
+      "documentTitle": "Usuarios · Sistema de Gestión de Cursos",
+      "title": "Usuarios",
+      "subtitle": "Personal con acceso al sistema",
+      "count": {
+        "one": "{count} usuario",
+        "other": "{count} usuarios"
+      },
+      "register": "Registrar usuario",
+      "filtersLabel": "Buscar y filtrar usuarios",
+      "search": "Buscar por nombre, identificación o correo",
+      "roleFilter": "Rol:",
+      "applyFilters": "Aplicar filtros",
+      "caption": "Usuarios del sistema",
+      "columns": {
+        "name": "Nombre",
+        "nationalId": "Identificación",
+        "email": "Correo institucional",
+        "role": "Rol",
+        "school": "Escuela",
+        "age": "Edad"
+      },
+      "summary": "Mostrando {from}–{to} de {total}",
+      "paginationLabel": "Paginación de usuarios",
+      "previousPage": "Página anterior",
+      "nextPage": "Página siguiente",
+      "editUser": "Editar usuario {name}",
+      "deleteUser": "Eliminar usuario {name}",
+      "emptyTitle": "No hay usuarios que coincidan",
+      "emptyDescription": "La búsqueda no distingue mayúsculas ni tildes y se combina con el rol seleccionado.",
+      "errorTitle": "No pudimos cargar los usuarios",
+      "errorDescription": "Revise su conexión. Su búsqueda y el filtro de rol se conservaron."
+    },
+    "delete": {
+      "title": "¿Eliminar a {name}?",
+      "description": "Se eliminarán sus datos personales y ya no podrá iniciar sesión. Esta acción no se puede deshacer.",
+      "confirm": "Eliminar usuario",
+      "blockedTitle": "No se puede eliminar a {name}",
+      "close": "Cerrar"
+    },
+    "form": {
+      "newDocumentTitle": "Registrar usuario · Sistema de Gestión de Cursos",
+      "editDocumentTitle": "Editar usuario · Sistema de Gestión de Cursos",
+      "newTitle": "Registrar usuario",
+      "editTitle": "Editar usuario",
+      "editBreadcrumb": "Editar",
+      "requiredNote": "Los campos con * son obligatorios",
+      "optional": "(opcional)",
+      "personalData": "Datos personales",
+      "personalDataHint": "Solo los datos necesarios para identificar, contactar y autenticar al usuario.",
+      "firstName": "Nombre",
+      "lastName": "Apellidos",
+      "nationalId": "Identificación",
+      "nationalIdPlaceholder": "9 a 12 dígitos, sin guiones",
+      "nationalIdHelp": "Solo números, sin guiones.",
+      "birthDate": "Fecha de nacimiento",
+      "age": "Edad",
+      "ageYears": {
+        "one": "{count} año",
+        "other": "{count} años"
+      },
+      "ageHelp": "Se calcula automáticamente (18 a 100 años).",
+      "sex": "Sexo",
+      "phone": "Celular",
+      "phoneHelp": "8 dígitos.",
+      "personalEmail": "Correo personal",
+      "personalEmailPlaceholder": "usuario@dominio.com",
+      "photo": "Fotografía",
+      "photoHelp": "PNG, JPG o WEBP · máximo 500 KB.",
+      "removePhoto": "Quitar fotografía",
+      "photoRemoved": "Fotografía eliminada",
+      "photoNotSaved": "El usuario se registró, pero la fotografía no se pudo guardar. Adjúntela de nuevo.",
+      "account": "Cuenta y acceso",
+      "accountHint": "Un único rol por usuario.",
+      "email": "Correo institucional",
+      "emailPlaceholder": "usuario@ucenfotec.ac.cr",
+      "emailHelp": "Debe terminar en @ucenfotec.ac.cr.",
+      "role": "Rol",
+      "roleHelp": "Administrador, Rectoría y Vicerrectoría admiten un solo usuario.",
+      "school": "Escuela",
+      "schoolHelp": "Obligatoria solo para Director de Escuela.",
+      "password": "Contraseña",
+      "passwordPlaceholder": "8 a 15 caracteres",
+      "passwordHelp": "Mayúscula, minúscula y número. Se guarda solo como hash.",
+      "passwordKeepPlaceholder": "Déjela vacía para conservarla",
+      "passwordKeepHelp": "Si la deja vacía se conserva la contraseña actual.",
+      "passwordConfirmation": "Confirmar contraseña",
+      "passwordConfirmationPlaceholder": "Repita la contraseña",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "submitNew": "Registrar usuario",
+      "loadErrorTitle": "No pudimos cargar el usuario",
+      "loadErrorDescription": "Puede que ya no exista o que no haya conexión con el servidor.",
+      "backToList": "Volver a Usuarios"
+    }
+  },
+  "shell": {
+    "languageRemembered": "Se recuerda su preferencia.",
+    "role": "Rol",
+    "userMenu": "Menú de usuario:",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainMenu": "Menú principal",
+    "mobileBar": "Barra superior móvil",
+    "compactNav": "Principal compacta",
+    "topBar": "Barra superior",
+    "breadcrumb": "Ruta de navegación"
+  }
+}
