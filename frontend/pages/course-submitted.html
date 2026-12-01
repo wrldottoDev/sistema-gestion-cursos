@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Curso enviado · SOFT-210 · Arquitectura de software · Sistema de Gestión de Cursos
+    <title data-i18n="courseForm.submitted.documentTitle">
+      Curso enviado · Sistema de Gestión de Cursos
     </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/course-submitted.page.js"></script> (F-13, RF-019 CA4, RF-030, RF-040) -->
+    <script type="module" src="/js/pages/course-submitted.page.js"></script>
+    <!-- F-13 · RF-019 CA4, RF-030 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
@@ -33,7 +36,7 @@
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">SOFT-210</p>
+        <p class="app-mobilebar__title" aria-hidden="true" data-field="courseCode"></p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
@@ -201,8 +204,13 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/my-courses.html">Mis cursos</a></li>
-              <li class="breadcrumb-item active" aria-current="page">SOFT-210</li>
+              <li class="breadcrumb-item">
+                <a href="/" data-i18n="nav.home">Inicio</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="/pages/my-courses.html" data-i18n="nav.myCourses">Mis cursos</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page" data-field="courseTitle"></li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
@@ -279,8 +287,6 @@
                 <dl class="user-menu__details">
                   <dt data-i18n="shell.role">Rol</dt>
                   <dd></dd>
-                  <dt>Escuela</dt>
-                  <dd>Ingeniería del Software</dd>
                 </dl>
                 <fieldset>
                   <legend class="form-legend" data-i18n="common.interfaceLanguage">
@@ -333,588 +339,131 @@
               <a class="page-header__back" href="/pages/my-courses.html"
                 ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-arrow-left"></use></svg
-                >Mis cursos</a
+                ><span data-i18n="nav.myCourses">Mis cursos</span></a
               >
-              <h1 class="page-header__title page-header__title--mobile-hidden">
-                SOFT-210 · Arquitectura de software
-              </h1>
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-field="courseTitle"
+              ></h1>
               <p class="page-header__meta">
                 <span class="badge status-badge status-badge--in-development"
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-clock"></use></svg
-                  >En desarrollo</span
+                  ><span data-i18n="domain.courseStatus.in_development">En desarrollo</span></span
                 ><span class="tag"
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-lock"></use></svg
-                  >Solo lectura</span
-                ><span>Enviado 12/10/2026 10:30 · Ingeniería del Software</span>
+                  ><span data-i18n="courseForm.submitted.readOnly">Solo lectura</span></span
+                ><span data-field="courseMeta"></span>
               </p>
             </div>
           </div>
-          <div class="alert alert-success" role="status">
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-circle-check"></use>
-            </svg>
-            <div>
-              <p class="alert-heading">Curso enviado a revisión</p>
-              <p>
-                Desarrollo Curricular fue notificado. Le avisaremos por correo cuando sea aprobado.
-                El curso ya no es editable (RF-019 CA4).
-              </p>
+          <div class="card" data-state-panel="loading">
+            <div class="empty-state" role="status">
+              <div class="spinner-border text-primary" aria-hidden="true"></div>
+              <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
             </div>
           </div>
-          <div class="row g-4">
-            <div class="col-xl-8 min-w-0">
-              <ul class="nav nav-tabs" role="tablist" aria-label="Información del curso">
-                <li class="nav-item" role="presentation">
-                  <button
-                    class="nav-link active"
-                    id="tab-summary"
-                    type="button"
-                    role="tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#panel-summary"
-                    aria-controls="panel-summary"
-                    aria-selected="true"
-                  >
-                    Resumen
-                  </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button
-                    class="nav-link"
-                    id="tab-competency"
-                    type="button"
-                    role="tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#panel-competency"
-                    aria-controls="panel-competency"
-                    aria-selected="false"
-                    tabindex="-1"
-                  >
-                    Competencia y perfiles
-                  </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button
-                    class="nav-link"
-                    id="tab-program"
-                    type="button"
-                    role="tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#panel-program"
-                    aria-controls="panel-program"
-                    aria-selected="false"
-                    tabindex="-1"
-                  >
-                    Programa y metadata
-                  </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button
-                    class="nav-link"
-                    id="tab-attachments"
-                    type="button"
-                    role="tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#panel-attachments"
-                    aria-controls="panel-attachments"
-                    aria-selected="false"
-                    tabindex="-1"
-                  >
-                    Adjuntos
-                    <span class="badge rounded-pill bg-body-secondary text-body-secondary">2</span>
-                  </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button
-                    class="nav-link"
-                    id="tab-history"
-                    type="button"
-                    role="tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#panel-history"
-                    aria-controls="panel-history"
-                    aria-selected="false"
-                    tabindex="-1"
-                  >
-                    Historial
-                  </button>
-                </li>
-              </ul>
-              <div class="tab-content">
-                <div
-                  class="tab-pane fade show active"
-                  id="panel-summary"
-                  role="tabpanel"
-                  aria-labelledby="tab-summary"
-                  tabindex="0"
-                >
-                  <div class="d-grid gap-4 pt-4">
-                    <section class="card" aria-labelledby="detail-identificacion">
-                      <div class="card-body">
-                        <h2 class="card-title mb-4" id="detail-identificacion">Identificación</h2>
-                        <dl class="detail-list detail-list--2-cols">
-                          <div>
-                            <dt>Código</dt>
-                            <dd>SOFT-210</dd>
-                          </div>
-                          <div>
-                            <dt>Escuela</dt>
-                            <dd>Ingeniería del Software</dd>
-                          </div>
-                          <div>
-                            <dt>Nombre del curso</dt>
-                            <dd>Arquitectura de software</dd>
-                          </div>
-                          <div>
-                            <dt>Solicitó código a Desarrollo Curricular</dt>
-                            <dd>No</dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </section>
-                    <section class="card" aria-labelledby="detail-clasificacion-academica">
-                      <div class="card-body">
-                        <h2 class="card-title mb-4" id="detail-clasificacion-academica">
-                          Clasificación académica
-                        </h2>
-                        <dl class="detail-list detail-list--2-cols">
-                          <div>
-                            <dt>Área SFIA</dt>
-                            <dd>Desarrollo de software</dd>
-                          </div>
-                          <div>
-                            <dt>Temática</dt>
-                            <dd>Ingeniería de software</dd>
-                          </div>
-                          <div>
-                            <dt>Metodología de aprendizaje</dt>
-                            <dd>Aprendizaje basado en proyectos</dd>
-                          </div>
-                          <div>
-                            <dt>Nivel de complejidad</dt>
-                            <dd>Intermedio</dd>
-                          </div>
-                          <div>
-                            <dt>Certificación</dt>
-                            <dd>No tiene</dd>
-                          </div>
-                          <div>
-                            <dt>Casa certificadora</dt>
-                            <dd>—</dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </section>
-                    <section class="card" aria-labelledby="detail-carga-academica-y-modalidad">
-                      <div class="card-body">
-                        <h2 class="card-title mb-4" id="detail-carga-academica-y-modalidad">
-                          Carga académica y modalidad
-                        </h2>
-                        <dl class="detail-list detail-list--2-cols">
-                          <div>
-                            <dt>Créditos</dt>
-                            <dd>4</dd>
-                          </div>
-                          <div>
-                            <dt>Modalidad</dt>
-                            <dd>Presencial</dd>
-                          </div>
-                          <div>
-                            <dt>Horas clase</dt>
-                            <dd>48</dd>
-                          </div>
-                          <div>
-                            <dt>Horas extra clase</dt>
-                            <dd>96</dd>
-                          </div>
-                          <div>
-                            <dt>Total de horas</dt>
-                            <dd>144 (calculado)</dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </section>
-                    <section class="card" aria-labelledby="detail-textos-y-descripciones">
-                      <div class="card-body">
-                        <h2 class="card-title mb-4" id="detail-textos-y-descripciones">
-                          Textos y descripciones
-                        </h2>
-                        <dl class="detail-list detail-list--2-cols">
-                          <div>
-                            <dt>Nombre en Power Campus</dt>
-                            <dd>Arquitectura de Software · 24/40</dd>
-                          </div>
-                          <div>
-                            <dt>Meta descripción</dt>
-                            <dd>
-                              Aprenda a diseñar arquitecturas de software con patrones, estilos y
-                              decisiones documentadas. Curso intermedio de Ingeniería del Software.
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Descripción corta</dt>
-                            <dd>
-                              Curso que introduce los principios, estilos y patrones de arquitectura
-                              para diseñar sistemas de software mantenibles, escalables y seguros.
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Descripción larga</dt>
-                            <dd>
-                              El curso aborda los fundamentos de la arquitectura de software:
-                              atributos de calidad, estilos arquitectónicos (capas, microservicios,
-                              eventos), patrones, documentación con vistas y registro de decisiones.
-                              Incluye un proyecto integrador por equipos.
-                            </dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </section>
-                  </div>
-                </div>
-                <div
-                  class="tab-pane fade"
-                  id="panel-competency"
-                  role="tabpanel"
-                  aria-labelledby="tab-competency"
-                  tabindex="0"
-                >
-                  <div class="d-grid gap-4 pt-4">
-                    <section class="card" aria-labelledby="detail-competency">
-                      <div class="card-body">
-                        <h2 class="card-title mb-4" id="detail-competency">
-                          Competencia, requisitos y perfiles
-                        </h2>
-                        <dl class="detail-list detail-list--2-cols">
-                          <div>
-                            <dt>Competencia</dt>
-                            <dd>
-                              Diseña arquitecturas de software que satisfacen atributos de calidad
-                              definidos, justificando sus decisiones técnicas.
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Capacidades específicas</dt>
-                            <dd>
-                              Evalúa estilos arquitectónicos; modela vistas; documenta decisiones
-                              (ADR); valida la arquitectura con escenarios de calidad.
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Requisitos indispensables</dt>
-                            <dd>Programación orientada a objetos; Bases de datos I.</dd>
-                          </div>
-                          <div>
-                            <dt>Requisitos deseables</dt>
-                            <dd>Experiencia básica con servicios web y control de versiones.</dd>
-                          </div>
-                          <div>
-                            <dt>Perfil de ingreso</dt>
-                            <dd>
-                              Estudiante con fundamentos de programación y diseño orientado a
-                              objetos.
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Perfil de salida</dt>
-                            <dd>
-                              Profesional capaz de proponer, comunicar y evaluar la arquitectura de
-                              un sistema.
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Palabras clave</dt>
-                            <dd>arquitectura, patrones, microservicios, ADR</dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </section>
-                  </div>
-                </div>
-                <div
-                  class="tab-pane fade"
-                  id="panel-program"
-                  role="tabpanel"
-                  aria-labelledby="tab-program"
-                  tabindex="0"
-                >
-                  <div class="d-grid gap-4 pt-4">
-                    <section class="card" aria-labelledby="detail-program">
-                      <div class="card-body">
-                        <h2 class="card-title mb-4" id="detail-program">
-                          Programa, e-commerce y metadata
-                        </h2>
-                        <dl class="detail-list detail-list--2-cols">
-                          <div>
-                            <dt>Pertenece a un programa</dt>
-                            <dd>Sí · Técnico en Desarrollo de Software</dd>
-                          </div>
-                          <div>
-                            <dt>E-commerce abierto</dt>
-                            <dd>Sí · 15/01/2027 – 30/04/2027</dd>
-                          </div>
-                          <div>
-                            <dt>Metadata</dt>
-                            <dd>Área: Software · Público: estudiantes de bachillerato</dd>
-                          </div>
-                          <div>
-                            <dt>Última modificación de la metadata</dt>
-                            <dd>12/10/2026 10:20</dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </section>
-                  </div>
-                </div>
-                <div
-                  class="tab-pane fade"
-                  id="panel-attachments"
-                  role="tabpanel"
-                  aria-labelledby="tab-attachments"
-                  tabindex="0"
-                >
-                  <div class="d-grid gap-4 pt-4">
-                    <ul class="file-list">
-                      <li class="file-item">
-                        <span class="file-item__icon"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-file-text"></use></svg
-                        ></span>
-                        <div class="file-item__text">
-                          <p class="file-item__name">Sílabo_SOFT-210.pdf</p>
-                          <p class="file-item__meta">1,2 MB · 12/10/2026 10:15</p>
-                        </div>
-                        <div class="file-item__actions">
-                          <button
-                            class="icon-button"
-                            type="button"
-                            data-action="download-attachment"
-                            aria-label="Descargar Sílabo_SOFT-210.pdf"
-                          >
-                            <svg class="icon" aria-hidden="true" focusable="false">
-                              <use href="/img/icons.svg#i-download"></use>
-                            </svg>
-                          </button>
-                        </div>
-                      </li>
-                      <li class="file-item">
-                        <span class="file-item__icon"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-file-text"></use></svg
-                        ></span>
-                        <div class="file-item__text">
-                          <p class="file-item__name">Programa_detallado.docx</p>
-                          <p class="file-item__meta">840 KB · 12/10/2026 10:18</p>
-                        </div>
-                        <div class="file-item__actions">
-                          <button
-                            class="icon-button"
-                            type="button"
-                            data-action="download-attachment"
-                            aria-label="Descargar Programa_detallado.docx"
-                          >
-                            <svg class="icon" aria-hidden="true" focusable="false">
-                              <use href="/img/icons.svg#i-download"></use>
-                            </svg>
-                          </button>
-                        </div>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <div
-                  class="tab-pane fade"
-                  id="panel-history"
-                  role="tabpanel"
-                  aria-labelledby="tab-history"
-                  tabindex="0"
-                >
-                  <div class="d-grid gap-4 pt-4">
-                    <ol class="timeline">
-                      <li class="timeline__item timeline__item--done">
-                        <span class="timeline__marker" aria-hidden="true"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-check"></use></svg
-                        ></span>
-                        <div>
-                          <p class="timeline__title">
-                            Creado como borrador<span class="visually-hidden"> (completado)</span>
-                          </p>
-                          <p class="timeline__meta">Ana Mora Quesada · 01/10/2026 08:40</p>
-                        </div>
-                      </li>
-                      <li class="timeline__item timeline__item--done">
-                        <span class="timeline__marker" aria-hidden="true"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-check"></use></svg
-                        ></span>
-                        <div>
-                          <p class="timeline__title">
-                            Último guardado<span class="visually-hidden"> (completado)</span>
-                          </p>
-                          <p class="timeline__meta">Ana Mora Quesada · 12/10/2026 10:24</p>
-                        </div>
-                      </li>
-                      <li class="timeline__item timeline__item--current">
-                        <span class="timeline__marker" aria-hidden="true"></span>
-                        <div>
-                          <p class="timeline__title">
-                            Enviado a revisión<span class="visually-hidden"> (estado actual)</span>
-                          </p>
-                          <p class="timeline__meta">Ana Mora Quesada · 12/10/2026 10:30</p>
-                        </div>
-                      </li>
-                      <li class="timeline__item timeline__item--pending">
-                        <span class="timeline__marker" aria-hidden="true"></span>
-                        <div>
-                          <p class="timeline__title">
-                            Revisión y aprobación<span class="visually-hidden"> (pendiente)</span>
-                          </p>
-                          <p class="timeline__meta">Pendiente</p>
-                        </div>
-                      </li>
-                    </ol>
-                  </div>
+          <section
+            class="card"
+            aria-labelledby="course-load-error-title"
+            data-state-panel="error"
+            hidden
+          >
+            <div class="empty-state" role="alert">
+              <span class="icon-circle icon-circle--lg icon-circle--error"
+                ><svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-circle-alert"></use></svg
+              ></span>
+              <h2
+                class="empty-state__title"
+                id="course-load-error-title"
+                data-i18n="courseForm.loadErrorTitle"
+              >
+                No pudimos cargar el curso
+              </h2>
+              <p class="empty-state__description" data-i18n="courseForm.loadErrorDescription">
+                Puede que ya no exista o que no haya conexión con el servidor.
+              </p>
+              <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                ><span data-i18n="common.retry">Reintentar</span>
+              </button>
+            </div>
+          </section>
+          <div data-state-panel="ready" hidden>
+            <div class="d-grid gap-4">
+              <div class="alert alert-success" role="status">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-circle-check"></use>
+                </svg>
+                <div>
+                  <p class="alert-heading" data-i18n="courseForm.submitted.alertTitle">
+                    Curso enviado a revisión
+                  </p>
+                  <p data-i18n="courseForm.submitted.alertText">
+                    Desarrollo Curricular fue notificado. Le avisaremos por correo cuando sea
+                    aprobado. El curso ya no es editable.
+                  </p>
                 </div>
               </div>
-            </div>
-            <aside
-              class="col-xl-4 d-grid gap-4 align-content-start"
-              aria-label="Estado e historial del curso"
-            >
-              <section class="card" aria-labelledby="status-card-title">
+              <section class="card" aria-labelledby="section-key-data-title">
                 <div class="card-body">
-                  <h2 class="card-title" id="status-card-title">Estado</h2>
-                  <p class="mb-3">
-                    <span class="badge status-badge status-badge--in-development"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-clock"></use></svg
-                      >En desarrollo</span
-                    >
-                  </p>
-                  <dl class="detail-list">
+                  <h2
+                    class="card-title mb-4"
+                    id="section-key-data-title"
+                    data-i18n="courseForm.review.keyDataTitle"
+                  >
+                    Datos clave del curso
+                  </h2>
+                  <dl class="detail-list detail-list--2-cols">
                     <div>
-                      <dt>En revisión por</dt>
-                      <dd>Desarrollo Curricular</dd>
+                      <dt data-i18n="courseForm.fields.code">Código del curso</dt>
+                      <dd data-field="summaryCode"></dd>
                     </div>
                     <div>
-                      <dt>Enviado</dt>
-                      <dd>12/10/2026 10:30</dd>
+                      <dt data-i18n="courseForm.fields.name">Nombre del curso</dt>
+                      <dd data-field="summaryName"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.schoolId">Escuela</dt>
+                      <dd data-field="summarySchool"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.credits">Créditos</dt>
+                      <dd data-field="summaryCredits"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.totalHours">Total de horas</dt>
+                      <dd data-field="summaryTotalHours"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.modality">Modalidad</dt>
+                      <dd data-field="summaryModality"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="courseForm.fields.complexityLevel">Nivel de complejidad</dt>
+                      <dd data-field="summaryComplexityLevel"></dd>
                     </div>
                   </dl>
                 </div>
               </section>
-              <section class="card" aria-labelledby="history-card-title">
-                <div class="card-body">
-                  <h2 class="card-title mb-4" id="history-card-title">Historial del curso</h2>
-                  <ol class="timeline">
-                    <li class="timeline__item timeline__item--done">
-                      <span class="timeline__marker" aria-hidden="true"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-check"></use></svg
-                      ></span>
-                      <div>
-                        <p class="timeline__title">
-                          Creado como borrador<span class="visually-hidden"> (completado)</span>
-                        </p>
-                        <p class="timeline__meta">Ana Mora Quesada · 01/10/2026 08:40</p>
-                      </div>
-                    </li>
-                    <li class="timeline__item timeline__item--done">
-                      <span class="timeline__marker" aria-hidden="true"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-check"></use></svg
-                      ></span>
-                      <div>
-                        <p class="timeline__title">
-                          Último guardado<span class="visually-hidden"> (completado)</span>
-                        </p>
-                        <p class="timeline__meta">Ana Mora Quesada · 12/10/2026 10:24</p>
-                      </div>
-                    </li>
-                    <li class="timeline__item timeline__item--current">
-                      <span class="timeline__marker" aria-hidden="true"></span>
-                      <div>
-                        <p class="timeline__title">
-                          Enviado a revisión<span class="visually-hidden"> (estado actual)</span>
-                        </p>
-                        <p class="timeline__meta">Ana Mora Quesada · 12/10/2026 10:30</p>
-                      </div>
-                    </li>
-                    <li class="timeline__item timeline__item--pending">
-                      <span class="timeline__marker" aria-hidden="true"></span>
-                      <div>
-                        <p class="timeline__title">
-                          Revisión y aprobación<span class="visually-hidden"> (pendiente)</span>
-                        </p>
-                        <p class="timeline__meta">Pendiente</p>
-                      </div>
-                    </li>
-                  </ol>
-                </div>
-              </section>
-              <section class="card" aria-labelledby="files-card-title">
-                <div class="card-body">
-                  <h2 class="card-title mb-4" id="files-card-title">Adjuntos</h2>
-                  <ul class="file-list">
-                    <li class="file-item">
-                      <span class="file-item__icon"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-file-text"></use></svg
-                      ></span>
-                      <div class="file-item__text">
-                        <p class="file-item__name">Sílabo_SOFT-210.pdf</p>
-                        <p class="file-item__meta">1,2 MB · 12/10/2026 10:15</p>
-                      </div>
-                      <div class="file-item__actions">
-                        <button
-                          class="icon-button"
-                          type="button"
-                          data-action="download-attachment"
-                          aria-label="Descargar Sílabo_SOFT-210.pdf"
-                        >
-                          <svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-download"></use>
-                          </svg>
-                        </button>
-                      </div>
-                    </li>
-                    <li class="file-item">
-                      <span class="file-item__icon"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-file-text"></use></svg
-                      ></span>
-                      <div class="file-item__text">
-                        <p class="file-item__name">Programa_detallado.docx</p>
-                        <p class="file-item__meta">840 KB · 12/10/2026 10:18</p>
-                      </div>
-                      <div class="file-item__actions">
-                        <button
-                          class="icon-button"
-                          type="button"
-                          data-action="download-attachment"
-                          aria-label="Descargar Programa_detallado.docx"
-                        >
-                          <svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-download"></use>
-                          </svg>
-                        </button>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </section>
-            </aside>
+              <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-primary" href="/pages/course-detail.html" data-detail-link
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-eye"></use></svg
+                  ><span data-i18n="courseForm.submitted.viewDetail">Ver detalle del curso</span></a
+                >
+                <a
+                  class="btn btn-outline-primary"
+                  href="/pages/my-courses.html"
+                  data-i18n="courseForm.submitted.backToCourses"
+                  >Volver a Mis cursos</a
+                >
+              </div>
+            </div>
           </div>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
         </main>
       </div>
       <!-- Barra inferior (< 768 px) -->
@@ -975,6 +524,7 @@
           class="btn btn-link btn-sm ms-auto"
           type="button"
           data-action="mark-all-notifications-read"
+          data-i18n="notifications.page.markAllRead"
         >
           Marcar todo como leído
         </button>
@@ -987,18 +537,6 @@
         ></button>
       </div>
       <div class="offcanvas-body">
-        <div class="empty-state" data-notifications-empty>
-          <span class="icon-circle icon-circle--lg"
-            ><svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-bell"></use></svg
-          ></span>
-          <p class="empty-state__title" data-i18n="notifications.panel.emptyTitle">
-            No tiene avisos nuevos
-          </p>
-          <p class="empty-state__description" data-i18n="notifications.panel.emptyDescription">
-            Los avisos de cursos enviados aparecerán aquí.
-          </p>
-        </div>
         <ul class="notification-list" data-notification-list hidden></ul>
       </div>
     </div>
