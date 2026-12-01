@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cursos aprobados recientes · Sistema de Gestión de Cursos</title>
+    <title data-i18n="home.viceRector.documentTitle">
+      Cursos aprobados recientes · Sistema de Gestión de Cursos
+    </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
     <script type="module" src="/js/pages/home.page.js"></script>
@@ -216,7 +218,9 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/home-vice-rector.html">Inicio</a></li>
+              <li class="breadcrumb-item">
+                <a href="/pages/home-vice-rector.html">Inicio</a>
+              </li>
               <li class="breadcrumb-item active" aria-current="page">Inicio</li>
             </ol>
           </nav>
@@ -343,159 +347,183 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-i18n="home.viceRector.title"
+              >
                 Cursos aprobados recientes
               </h1>
               <div class="page-header__meta">
                 <span class="tag"
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-lock"></use></svg
-                  >Solo lectura</span
-                ><span>Para transcripción manual a Power Campus</span>
+                  ><span data-i18n="reports.readOnly">Solo lectura</span></span
+                ><span data-i18n="home.viceRector.transcription"
+                  >Para transcripción manual a Power Campus</span
+                >
               </div>
             </div>
           </div>
-          <ul class="kpi-grid">
-            <li class="kpi-card">
-              <p class="kpi-card__label">Aprobados (7 días)</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-check"></use></svg
-              ></span>
-              <p class="kpi-card__value">6</p>
-              <p class="kpi-card__meta">Desde el 05/10/2026</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">Aprobados este mes</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-calendar"></use></svg
-              ></span>
-              <p class="kpi-card__value">14</p>
-              <p class="kpi-card__meta">Octubre 2026</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">En producción</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-play"></use></svg
-              ></span>
-              <p class="kpi-card__value">198</p>
-              <p class="kpi-card__meta">Ofertándose</p>
-            </li>
-          </ul>
-          <section class="card h-100" aria-labelledby="recent-approved-title">
-            <div class="card-body">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+          <p class="visually-hidden" role="status" data-home-status></p>
+          <div data-home aria-busy="true">
+            <section class="card" data-state-panel="loading">
+              <div class="empty-state" role="status">
+                <div class="spinner-border text-primary" aria-hidden="true"></div>
+                <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+              </div>
+            </section>
+            <!-- Error de carga con reintento -->
+            <section class="card" data-state-panel="error" hidden>
+              <div class="empty-state" role="alert">
+                <span class="icon-circle icon-circle--lg icon-circle--error"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-wifi-off"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="home.errorTitle">
+                  No pudimos cargar el resumen
+                </h2>
+                <p class="empty-state__description" data-i18n="home.errorDescription">
+                  Revise su conexión e intente de nuevo.
+                </p>
+                <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                  ><span data-i18n="common.retry">Reintentar</span>
+                </button>
+              </div>
+            </section>
+
+            <div data-state-panel="ready" hidden>
+              <ul class="kpi-grid">
+                <li class="kpi-card" data-kpi="week">
+                  <p class="kpi-card__label" data-i18n="home.viceRector.week">Aprobados (7 días)</p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-check"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-field="meta"></p>
+                </li>
+                <li class="kpi-card" data-kpi="month">
+                  <p class="kpi-card__label" data-i18n="home.viceRector.month">
+                    Aprobados este mes
+                  </p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-calendar"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-field="meta"></p>
+                </li>
+                <li class="kpi-card" data-kpi="inProduction">
+                  <p class="kpi-card__label" data-i18n="domain.courseStatus.in_production">
+                    En producción
+                  </p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-play"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-i18n="home.offered">Ofertándose</p>
+                </li>
+              </ul>
+              <section class="card" aria-labelledby="recent-approved-title" data-section="approved">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <h2
+                      class="card-title"
+                      id="recent-approved-title"
+                      data-i18n="home.viceRector.recentTitle"
+                    >
+                      Aprobados recientes
+                    </h2>
+                    <p class="card-subtitle mb-0" data-i18n="home.viceRector.recentSubtitle">
+                      Cursos en estado Aprobado, del más reciente al más antiguo
+                    </p>
+                  </div>
+                  <div class="empty-state" data-section-empty hidden>
+                    <span class="icon-circle icon-circle--lg"
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-circle-check"></use></svg
+                    ></span>
+                    <p class="empty-state__title" data-i18n="home.viceRector.noApprovedTitle">
+                      No hay cursos en estado Aprobado
+                    </p>
+                    <p
+                      class="empty-state__description"
+                      data-i18n="home.viceRector.noApprovedDescription"
+                    >
+                      Los cursos que apruebe Desarrollo Curricular aparecerán aquí.
+                    </p>
+                  </div>
+                  <div class="data-card shadow-none" data-section-content>
+                    <div class="table-responsive" tabindex="0">
+                      <table class="table table-hover">
+                        <caption class="visually-hidden" data-i18n="home.viceRector.caption">
+                          Cursos aprobados recientes con su Nombre en Power Campus
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-i18n="courses.list.columns.code">Código</th>
+                            <th scope="col" data-i18n="courses.detail.fields.powerCampusName">
+                              Nombre en Power Campus
+                            </th>
+                            <th scope="col" data-i18n="courses.list.columns.school">Escuela</th>
+                            <th scope="col" data-i18n="domain.courseStatus.approved">Aprobado</th>
+                            <th scope="col">
+                              <span class="visually-hidden" data-i18n="common.actions"
+                                >Acciones</span
+                              >
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody data-approved-rows></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="alert alert-info mt-4">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-info"></use>
+                </svg>
                 <div>
-                  <h2 class="card-title" id="recent-approved-title">Aprobados recientes</h2>
-                  <p class="card-subtitle mb-0">
-                    Incluye el Nombre en Power Campus (máx. 40 caracteres)
+                  <p class="alert-heading" data-i18n="home.viceRector.manualTitle">
+                    Sin integración con Power Campus
+                  </p>
+                  <p data-i18n="home.viceRector.manualDescription">
+                    La transcripción es manual y se realiza fuera del sistema.
                   </p>
                 </div>
               </div>
-              <div class="data-card shadow-none">
-                <div class="table-responsive" tabindex="0">
-                  <table class="table table-hover">
-                    <caption class="visually-hidden">
-                      Cursos aprobados recientes con su Nombre en Power Campus
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Código</th>
-                        <th scope="col">Nombre en Power Campus</th>
-                        <th scope="col">Escuela</th>
-                        <th scope="col">Aprobado</th>
-                        <th scope="col"><span class="visually-hidden">Acción</span></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th class="data-table__code" scope="row">SOFT-210</th>
-                        <td>Arquitectura de Software</td>
-                        <td>
-                          <span class="school-marker school-marker--software-engineering"
-                            >Ingeniería del Software</span
-                          >
-                        </td>
-                        <td class="text-tabular">12/10/2026</td>
-                        <td class="text-end">
-                          <a
-                            class="btn btn-outline-primary btn-sm"
-                            href="/pages/course-detail-power-campus.html"
-                            >Ver detalle<span class="visually-hidden"> de SOFT-210</span></a
-                          >
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="data-table__code" scope="row">SOFT-101</th>
-                        <td>Fundamentos de Programación</td>
-                        <td>
-                          <span class="school-marker school-marker--software-engineering"
-                            >Ingeniería del Software</span
-                          >
-                        </td>
-                        <td class="text-tabular">12/10/2026</td>
-                        <td class="text-end">
-                          <a
-                            class="btn btn-outline-primary btn-sm"
-                            href="/pages/course-detail-power-campus.html"
-                            >Ver detalle<span class="visually-hidden"> de SOFT-101</span></a
-                          >
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="data-table__code" scope="row">ADM-140</th>
-                        <td>Gestión de Proyectos de TI</td>
-                        <td>
-                          <span class="school-marker school-marker--business-administration"
-                            >Administración de Negocios</span
-                          >
-                        </td>
-                        <td class="text-tabular">03/10/2026</td>
-                        <td class="text-end">
-                          <a
-                            class="btn btn-outline-primary btn-sm"
-                            href="/pages/course-detail-power-campus.html"
-                            >Ver detalle<span class="visually-hidden"> de ADM-140</span></a
-                          >
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </section>
-          <div class="alert alert-info mt-4">
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            <div>
-              <p class="alert-heading">Sin integración con Power Campus</p>
-              <p>La transcripción es manual y fuera del sistema (ERS §1.2, RN-24).</p>
             </div>
           </div>
-          <div class="alert alert-info mt-4">
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            <div>
-              <p class="alert-heading">Propuesta UX pendiente de validación</p>
-              <p>
-                La ERS (RF-002 CA1) define Usuarios (Administrador) y Cursos (demás roles) como
-                vista inicial. "Inicio" solo resume datos que el sistema ya calcula; no agrega
-                funciones.
-              </p>
-            </div>
-          </div>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
+          <template data-template="approved-row">
+            <tr>
+              <th class="data-table__code" scope="row">
+                <span data-field="code"></span
+                ><span class="tag tag--warning" data-code-pending hidden
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-hash"></use></svg
+                  ><span data-i18n="courses.codePending">Por asignar</span></span
+                >
+              </th>
+
+              <td data-field="powerCampusName"></td>
+              <td><span class="school-marker" data-field="school"></span></td>
+              <td class="text-tabular" data-field="approvedAt"></td>
+              <td class="text-end">
+                <a
+                  class="btn btn-outline-primary btn-sm"
+                  href="/pages/course-detail.html"
+                  data-link
+                  data-label-key="courses.list.viewCourse"
+                  data-i18n="home.viceRector.viewDetail"
+                  >Ver detalle</a
+                >
+              </td>
+            </tr>
+          </template>
         </main>
       </div>
 

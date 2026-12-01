@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Inicio · Sistema de Gestión de Cursos</title>
+    <title data-i18n="home.documentTitle">Inicio · Sistema de Gestión de Cursos</title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
     <script type="module" src="/js/pages/home.page.js"></script>
@@ -199,7 +199,9 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/home-director.html">Inicio</a></li>
+              <li class="breadcrumb-item">
+                <a href="/pages/home-director.html">Inicio</a>
+              </li>
               <li class="breadcrumb-item active" aria-current="page">Inicio</li>
             </ol>
           </nav>
@@ -328,321 +330,240 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">Hola, Ana</h1>
-              <p class="page-header__subtitle">
-                Escuela de Ingeniería del Software · solo cursos de su escuela
-              </p>
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-field="greeting"
+              ></h1>
+              <p class="page-header__subtitle" data-field="schoolScope"></p>
             </div>
             <div class="page-header__actions">
-              <a class="btn btn-primary" href="/pages/course-form-identification.html"
+              <a
+                class="btn btn-primary"
+                href="/pages/course-form-identification.html"
+                data-requires-permission="courses:create"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-plus"></use></svg
-                >Nuevo curso</a
+                ><span data-i18n="courses.mine.newCourse">Nuevo curso</span></a
               >
             </div>
           </div>
-          <ul class="kpi-grid">
-            <li class="kpi-card">
-              <p class="kpi-card__label">Borrador</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-pencil"></use></svg
-              ></span>
-              <p class="kpi-card__value">4</p>
-              <p class="kpi-card__meta">2 con más de 7 días</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">En desarrollo</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-clock"></use></svg
-              ></span>
-              <p class="kpi-card__value">2</p>
-              <p class="kpi-card__meta">En revisión por DC</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">Aprobado</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-check"></use></svg
-              ></span>
-              <p class="kpi-card__value">9</p>
-              <p class="kpi-card__meta">Pendientes de ofertarse</p>
-            </li>
-            <li class="kpi-card">
-              <p class="kpi-card__label">En producción</p>
-              <span class="icon-circle"
-                ><svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-play"></use></svg
-              ></span>
-              <p class="kpi-card__value">21</p>
-              <p class="kpi-card__meta">Ofertándose</p>
-            </li>
-          </ul>
-          <div class="row g-4">
-            <div class="col-12 col-xl-8">
-              <section class="card h-100" aria-labelledby="drafts-title">
+          <p class="visually-hidden" role="status" data-home-status></p>
+          <div data-home aria-busy="true">
+            <section class="card" data-state-panel="loading">
+              <div class="empty-state" role="status">
+                <div class="spinner-border text-primary" aria-hidden="true"></div>
+                <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+              </div>
+            </section>
+            <!-- Error de carga con reintento -->
+            <section class="card" data-state-panel="error" hidden>
+              <div class="empty-state" role="alert">
+                <span class="icon-circle icon-circle--lg icon-circle--error"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-wifi-off"></use></svg
+                ></span>
+                <h2 class="empty-state__title" data-i18n="home.errorTitle">
+                  No pudimos cargar el resumen
+                </h2>
+                <p class="empty-state__description" data-i18n="home.errorDescription">
+                  Revise su conexión e intente de nuevo.
+                </p>
+                <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                  ><span data-i18n="common.retry">Reintentar</span>
+                </button>
+              </div>
+            </section>
+
+            <div data-state-panel="ready" hidden>
+              <ul class="kpi-grid">
+                <li class="kpi-card" data-kpi="draft">
+                  <p class="kpi-card__label" data-i18n="domain.courseStatus.draft">Borrador</p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-pencil"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-i18n="home.director.draftMeta">
+                    Pendientes de enviar a revisión
+                  </p>
+                </li>
+                <li class="kpi-card" data-kpi="in_development">
+                  <p class="kpi-card__label" data-i18n="domain.courseStatus.in_development">
+                    En desarrollo
+                  </p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-clock"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-i18n="home.director.inDevelopmentMeta">
+                    En revisión por Desarrollo Curricular
+                  </p>
+                </li>
+                <li class="kpi-card" data-kpi="approved">
+                  <p class="kpi-card__label" data-i18n="domain.courseStatus.approved">Aprobado</p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-check"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-i18n="home.approvedMeta">
+                    Pendientes de pasar a producción
+                  </p>
+                </li>
+                <li class="kpi-card" data-kpi="in_production">
+                  <p class="kpi-card__label" data-i18n="domain.courseStatus.in_production">
+                    En producción
+                  </p>
+                  <span class="icon-circle"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-play"></use></svg
+                  ></span>
+                  <p class="kpi-card__value" data-field="value"></p>
+                  <p class="kpi-card__meta" data-i18n="home.offered">Ofertándose</p>
+                </li>
+              </ul>
+              <section class="card" aria-labelledby="drafts-title" data-section="drafts">
                 <div class="card-body">
                   <div
                     class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3"
                   >
                     <div>
-                      <h2 class="card-title" id="drafts-title">Continuar donde lo dejó</h2>
-                      <p class="card-subtitle mb-0">Borradores ordenados por último guardado</p>
-                    </div>
-                    <a class="btn btn-link" href="/pages/my-courses.html">Ver todos</a>
-                  </div>
-                  <div class="data-card shadow-none d-none d-xl-block">
-                    <div class="table-responsive" tabindex="0">
-                      <table class="table table-hover">
-                        <caption class="visually-hidden">
-                          Borradores ordenados por último guardado
-                        </caption>
-                        <thead>
-                          <tr>
-                            <th scope="col">Código</th>
-                            <th scope="col">Nombre del curso</th>
-                            <th scope="col">Progreso</th>
-                            <th scope="col">Último guardado</th>
-                            <th scope="col"><span class="visually-hidden">Acción</span></th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <th class="data-table__code" scope="row">SOFT-210</th>
-                            <td>Arquitectura de software</td>
-                            <td>
-                              <span class="progress-meter"
-                                ><progress
-                                  class="progress-meter__bar"
-                                  max="100"
-                                  value="70"
-                                  aria-label="Obligatorios completos de Arquitectura de software"
-                                >
-                                  70 %</progress
-                                ><span class="progress-meter__value" aria-hidden="true"
-                                  >70 %</span
-                                ></span
-                              >
-                            </td>
-                            <td class="text-tabular text-nowrap">12/10/2026 10:24</td>
-                            <td class="text-end">
-                              <a
-                                class="btn btn-outline-primary btn-sm"
-                                href="/pages/course-form-classification.html"
-                                >Continuar<span class="visually-hidden">
-                                  Arquitectura de software</span
-                                ></a
-                              >
-                            </td>
-                          </tr>
-                          <tr>
-                            <th class="data-table__code" scope="row">
-                              <span class="tag tag--warning"
-                                ><svg class="icon" aria-hidden="true" focusable="false">
-                                  <use href="/img/icons.svg#i-hash"></use></svg
-                                >Código pendiente</span
-                              >
-                            </th>
-                            <td>Pruebas de software</td>
-                            <td>
-                              <span class="progress-meter"
-                                ><progress
-                                  class="progress-meter__bar"
-                                  max="100"
-                                  value="30"
-                                  aria-label="Obligatorios completos de Pruebas de software"
-                                >
-                                  30 %</progress
-                                ><span class="progress-meter__value" aria-hidden="true"
-                                  >30 %</span
-                                ></span
-                              >
-                            </td>
-                            <td class="text-tabular text-nowrap">10/10/2026 16:02</td>
-                            <td class="text-end">
-                              <a
-                                class="btn btn-outline-primary btn-sm"
-                                href="/pages/course-form-identification.html"
-                                >Continuar<span class="visually-hidden">
-                                  Pruebas de software</span
-                                ></a
-                              >
-                            </td>
-                          </tr>
-                          <tr>
-                            <th class="data-table__code" scope="row">SOFT-305</th>
-                            <td>Patrones de diseño</td>
-                            <td>
-                              <span class="progress-meter"
-                                ><progress
-                                  class="progress-meter__bar"
-                                  max="100"
-                                  value="15"
-                                  aria-label="Obligatorios completos de Patrones de diseño"
-                                >
-                                  15 %</progress
-                                ><span class="progress-meter__value" aria-hidden="true"
-                                  >15 %</span
-                                ></span
-                              >
-                            </td>
-                            <td class="text-tabular text-nowrap">02/10/2026 09:40</td>
-                            <td class="text-end">
-                              <a
-                                class="btn btn-outline-primary btn-sm"
-                                href="/pages/course-form-identification.html"
-                                >Continuar<span class="visually-hidden">
-                                  Patrones de diseño</span
-                                ></a
-                              >
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <ul class="record-list d-xl-none">
-                    <li class="record-card">
-                      <div class="record-card__header">
-                        <span class="record-card__code">SOFT-210</span>
-                      </div>
-                      <h3 class="record-card__title">
-                        <a class="record-card__link" href="/pages/course-form-classification.html"
-                          >Arquitectura de software</a
-                        >
-                      </h3>
-                      <p
-                        class="record-card__meta d-flex align-items-center justify-content-between gap-3"
+                      <h2
+                        class="card-title"
+                        id="drafts-title"
+                        data-i18n="home.director.draftsTitle"
                       >
-                        Obligatorios completos
-                        <span class="progress-meter"
-                          ><progress
-                            class="progress-meter__bar"
-                            max="100"
-                            value="70"
-                            aria-label="Obligatorios completos de Arquitectura de software"
-                          >
-                            70 %</progress
-                          ><span class="progress-meter__value" aria-hidden="true">70 %</span></span
-                        >
+                        Continuar donde lo dejó
+                      </h2>
+                      <p class="card-subtitle mb-0" data-i18n="home.director.draftsSubtitle">
+                        Borradores ordenados por último guardado
                       </p>
-                      <svg class="icon record-card__chevron" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-chevron-right"></use>
-                      </svg>
-                    </li>
-                    <li class="record-card">
-                      <div class="record-card__header">
-                        <span class="tag tag--warning"
-                          ><svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-hash"></use></svg
-                          >Código pendiente</span
-                        >
-                      </div>
-                      <h3 class="record-card__title">
-                        <a class="record-card__link" href="/pages/course-form-identification.html"
-                          >Pruebas de software</a
-                        >
-                      </h3>
-                      <p
-                        class="record-card__meta d-flex align-items-center justify-content-between gap-3"
-                      >
-                        Obligatorios completos
-                        <span class="progress-meter"
-                          ><progress
-                            class="progress-meter__bar"
-                            max="100"
-                            value="30"
-                            aria-label="Obligatorios completos de Pruebas de software"
-                          >
-                            30 %</progress
-                          ><span class="progress-meter__value" aria-hidden="true">30 %</span></span
-                        >
-                      </p>
-                      <svg class="icon record-card__chevron" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-chevron-right"></use>
-                      </svg>
-                    </li>
-                  </ul>
-                </div>
-              </section>
-            </div>
-            <div class="col-12 col-xl-4 d-none d-xl-block">
-              <section class="card h-100" aria-labelledby="recent-notices-title">
-                <div class="card-body">
-                  <div
-                    class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3"
-                  >
-                    <div>
-                      <h2 class="card-title" id="recent-notices-title">Avisos recientes</h2>
                     </div>
+                    <a class="btn btn-link" href="/pages/my-courses.html" data-i18n="home.viewAll"
+                      >Ver todos</a
+                    >
                   </div>
-                  <ul class="notification-list">
-                    <li class="notification-item notification-item--unread">
-                      <span class="icon-circle icon-circle--success"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-circle-check"></use></svg
-                      ></span>
-                      <div class="min-w-0">
-                        <p class="notification-item__title">
-                          <a
-                            class="stretched-link text-reset text-decoration-none"
-                            href="/pages/course-submitted.html"
-                            ><span class="visually-hidden">No leído: </span>Curso aprobado</a
-                          >
-                        </p>
-                        <p class="notification-item__meta">
-                          SOFT-101 · Fundamentos de programación fue aprobado por Desarrollo
-                          Curricular.
-                        </p>
-                        <p class="notification-item__time">Hace 2 h</p>
+                  <div class="empty-state" data-section-empty hidden>
+                    <span class="icon-circle icon-circle--lg"
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-pencil"></use></svg
+                    ></span>
+                    <p class="empty-state__title" data-i18n="home.director.noDraftsTitle">
+                      No tiene borradores pendientes
+                    </p>
+                    <p
+                      class="empty-state__description"
+                      data-i18n="home.director.noDraftsDescription"
+                    >
+                      Los cursos que guarde como borrador aparecerán aquí.
+                    </p>
+                  </div>
+                  <div data-section-content>
+                    <div class="data-card shadow-none d-none d-xl-block">
+                      <div class="table-responsive" tabindex="0">
+                        <table class="table table-hover">
+                          <caption class="visually-hidden" data-i18n="home.director.draftsSubtitle">
+                            Borradores ordenados por último guardado
+                          </caption>
+                          <thead>
+                            <tr>
+                              <th scope="col" data-i18n="courses.list.columns.code">Código</th>
+                              <th scope="col" data-i18n="courses.list.columns.name">
+                                Nombre del curso
+                              </th>
+                              <th scope="col" data-i18n="home.director.progress">Progreso</th>
+                              <th scope="col" data-i18n="home.director.lastSaved">
+                                Último guardado
+                              </th>
+                              <th scope="col">
+                                <span class="visually-hidden" data-i18n="common.actions"
+                                  >Acciones</span
+                                >
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody data-draft-rows></tbody>
+                        </table>
                       </div>
-                    </li>
-                    <li class="notification-item notification-item--unread">
-                      <span class="icon-circle"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-send"></use></svg
-                      ></span>
-                      <div class="min-w-0">
-                        <p class="notification-item__title">
-                          <a
-                            class="stretched-link text-reset text-decoration-none"
-                            href="/pages/course-submitted.html"
-                            ><span class="visually-hidden">No leído: </span>Curso enviado a
-                            revisión</a
-                          >
-                        </p>
-                        <p class="notification-item__meta">
-                          SOFT-118 · Desarrollo web I pasó a En desarrollo.
-                        </p>
-                        <p class="notification-item__time">Ayer</p>
-                      </div>
-                    </li>
-                  </ul>
+                    </div>
+                    <ul class="record-list d-xl-none" data-draft-cards></ul>
+                  </div>
                 </div>
               </section>
             </div>
           </div>
-          <div class="alert alert-info mt-4">
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            <div>
-              <p class="alert-heading">Propuesta UX pendiente de validación</p>
-              <p>
-                La ERS (RF-002 CA1) define Usuarios (Administrador) y Cursos (demás roles) como
-                vista inicial. "Inicio" solo resume datos que el sistema ya calcula; no agrega
-                funciones.
+          <template data-template="draft-row">
+            <tr>
+              <th class="data-table__code" scope="row">
+                <span data-field="code"></span
+                ><span class="tag tag--warning" data-code-pending hidden
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-hash"></use></svg
+                  ><span data-i18n="courses.codePending">Por asignar</span></span
+                >
+              </th>
+
+              <td data-field="name"></td>
+              <td>
+                <span class="progress-meter"
+                  ><progress class="progress-meter__bar" max="100" data-progress></progress
+                  ><span
+                    class="progress-meter__value"
+                    aria-hidden="true"
+                    data-field="progress"
+                  ></span
+                ></span>
+              </td>
+              <td class="text-tabular text-nowrap" data-field="updatedAt"></td>
+              <td class="text-end">
+                <a
+                  class="btn btn-outline-primary btn-sm"
+                  href="/pages/course-form-identification.html"
+                  data-link
+                  data-label-key="courses.list.continueDraft"
+                  data-i18n="home.director.continue"
+                  >Continuar</a
+                >
+              </td>
+            </tr>
+          </template>
+          <template data-template="draft-card">
+            <li class="record-card">
+              <div class="record-card__header">
+                <span class="record-card__code" data-field="code"></span
+                ><span class="tag tag--warning" data-code-pending hidden
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/img/icons.svg#i-hash"></use></svg
+                  ><span data-i18n="courses.codePending">Por asignar</span></span
+                >
+              </div>
+              <h3 class="record-card__title">
+                <a
+                  class="record-card__link"
+                  href="/pages/course-form-identification.html"
+                  data-link
+                  data-field="name"
+                ></a>
+              </h3>
+              <p class="record-card__meta d-flex align-items-center justify-content-between gap-3">
+                <span data-i18n="courseForm.stepper.requiredComplete">Obligatorios completos</span>
+                <span class="progress-meter"
+                  ><progress class="progress-meter__bar" max="100" data-progress></progress
+                  ><span
+                    class="progress-meter__value"
+                    aria-hidden="true"
+                    data-field="progress"
+                  ></span
+                ></span>
               </p>
-            </div>
-          </div>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
+              <svg class="icon record-card__chevron" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-chevron-right"></use>
+              </svg>
+            </li>
+          </template>
         </main>
       </div>
 
