@@ -15,7 +15,11 @@
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
-      <header class="app-mobilebar d-md-none" aria-label="Barra superior móvil">
+      <header
+        class="app-mobilebar d-md-none"
+        aria-label="Barra superior móvil"
+        data-i18n-attr="aria-label:shell.mobileBar"
+      >
         <button
           class="icon-button icon-button--on-brand"
           type="button"
@@ -23,6 +27,7 @@
           data-bs-target="#app-sidebar"
           aria-controls="app-sidebar"
           aria-label="Abrir menú"
+          data-i18n-attr="aria-label:shell.openMenu"
         >
           <svg class="icon" aria-hidden="true" focusable="false">
             <use href="/img/icons.svg#i-menu"></use>
@@ -32,16 +37,21 @@
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
-          aria-label="Avisos, 3 sin leer"
+          aria-label="Avisos"
+          data-notifications-toggle
         >
           <svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/img/icons.svg#i-bell"></use></svg
-          ><span class="icon-button__badge" aria-hidden="true">3</span>
+            <use href="/img/icons.svg#i-bell"></use>
+          </svg>
         </a>
       </header>
 
       <!-- Riel de navegación (tablet, 768–1199 px) -->
-      <nav class="app-rail d-none d-md-flex d-xl-none" aria-label="Principal compacta">
+      <nav
+        class="app-rail d-none d-md-flex d-xl-none"
+        aria-label="Principal compacta"
+        data-i18n-attr="aria-label:shell.compactNav"
+      >
         <button
           class="icon-button icon-button--on-brand"
           type="button"
@@ -49,6 +59,7 @@
           data-bs-target="#app-sidebar"
           aria-controls="app-sidebar"
           aria-label="Abrir menú"
+          data-i18n-attr="aria-label:shell.openMenu"
         >
           <svg class="icon" aria-hidden="true" focusable="false">
             <use href="/img/icons.svg#i-menu"></use>
@@ -86,6 +97,7 @@
           id="app-sidebar"
           tabindex="-1"
           aria-label="Menú principal"
+          data-i18n-attr="aria-label:shell.mainMenu"
         >
           <div class="offcanvas-header">
             <button
@@ -94,6 +106,7 @@
               data-bs-dismiss="offcanvas"
               data-bs-target="#app-sidebar"
               aria-label="Cerrar menú"
+              data-i18n-attr="aria-label:shell.closeMenu"
             ></button>
           </div>
           <div class="offcanvas-body app-sidebar__body">
@@ -106,11 +119,13 @@
                 height="95"
               />
             </a>
-            <p class="app-sidebar__product d-none d-xl-block">Sistema de Gestión de Cursos</p>
-            <p class="app-sidebar__user d-xl-none">Ana Mora Quesada · Directora</p>
+            <p class="app-sidebar__product d-none d-xl-block" data-i18n="common.productName">
+              Sistema de Gestión de Cursos
+            </p>
+            <p class="app-sidebar__user d-xl-none"></p>
             <hr class="app-sidebar__divider" />
             <nav aria-labelledby="sidebar-menu-label">
-              <p class="app-sidebar__heading" id="sidebar-menu-label">Menú</p>
+              <p class="app-sidebar__heading" id="sidebar-menu-label" data-i18n="nav.menu">Menú</p>
               <ul class="app-sidebar__list">
                 <li>
                   <a class="app-sidebar__link" href="/pages/home-director.html"
@@ -136,7 +151,12 @@
               </ul>
             </nav>
             <div class="d-xl-none mt-auto pt-4">
-              <div class="lang-switch" role="group" aria-label="Idioma de la interfaz">
+              <div
+                class="lang-switch"
+                role="group"
+                aria-label="Idioma de la interfaz"
+                data-i18n-attr="aria-label:common.interfaceLanguage"
+              >
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-globe"></use>
                 </svg>
@@ -161,7 +181,11 @@
                   EN
                 </button>
               </div>
-              <p class="app-sidebar__user mt-3">Cerrar sesión: fuera de alcance (ERS §1.2).</p>
+              <button class="btn btn-outline-light w-100 mt-3" type="button" data-action="logout">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-log-out"></use></svg
+                ><span data-i18n="session.logout">Cerrar sesión</span>
+              </button>
             </div>
             <p class="app-sidebar__footer d-none d-xl-block">Universidad CENFOTEC</p>
           </div>
@@ -170,8 +194,12 @@
 
       <div class="app-main">
         <!-- Barra superior (≥ 768 px) -->
-        <header class="app-topbar d-none d-md-flex" aria-label="Barra superior">
-          <nav aria-label="Ruta de navegación">
+        <header
+          class="app-topbar d-none d-md-flex"
+          aria-label="Barra superior"
+          data-i18n-attr="aria-label:shell.topBar"
+        >
+          <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><a href="/pages/my-courses.html">Mis cursos</a></li>
               <li class="breadcrumb-item active" aria-current="page">
@@ -180,7 +208,12 @@
             </ol>
           </nav>
           <div class="app-topbar__actions">
-            <div class="lang-switch" role="group" aria-label="Idioma de la interfaz">
+            <div
+              class="lang-switch"
+              role="group"
+              aria-label="Idioma de la interfaz"
+              data-i18n-attr="aria-label:common.interfaceLanguage"
+            >
               <svg class="icon" aria-hidden="true" focusable="false">
                 <use href="/img/icons.svg#i-globe"></use>
               </svg>
@@ -211,11 +244,12 @@
               data-bs-toggle="offcanvas"
               data-bs-target="#notifications-panel"
               aria-controls="notifications-panel"
-              aria-label="Avisos, 3 sin leer"
+              aria-label="Avisos"
+              data-notifications-toggle
             >
               <svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-bell"></use></svg
-              ><span class="icon-button__badge" aria-hidden="true">3</span>
+                <use href="/img/icons.svg#i-bell"></use>
+              </svg>
             </button>
             <span class="app-topbar__separator" aria-hidden="true"></span>
             <div class="dropdown">
@@ -226,11 +260,11 @@
                 data-bs-auto-close="outside"
                 aria-expanded="false"
               >
-                <span class="visually-hidden">Menú de usuario:</span>
-                <span class="avatar" aria-hidden="true">AM</span>
+                <span class="visually-hidden" data-i18n="shell.userMenu">Menú de usuario:</span>
+                <span class="avatar" aria-hidden="true"></span>
                 <span class="user-menu__identity">
-                  <span class="user-menu__name">Ana Mora Quesada</span>
-                  <span class="user-menu__role">Directora · Ing. del Software</span>
+                  <span class="user-menu__name"></span>
+                  <span class="user-menu__role"></span>
                 </span>
                 <svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chevron-down"></use>
@@ -238,20 +272,22 @@
               </button>
               <div class="dropdown-menu dropdown-menu-end user-menu__panel">
                 <div class="user-menu__header">
-                  <span class="avatar avatar--lg" aria-hidden="true">AM</span>
+                  <span class="avatar avatar--lg" aria-hidden="true"></span>
                   <div>
-                    <p class="user-menu__name mb-0">Ana Mora Quesada</p>
-                    <p class="user-menu__email">amora@ucenfotec.ac.cr</p>
+                    <p class="user-menu__name mb-0"></p>
+                    <p class="user-menu__email"></p>
                   </div>
                 </div>
                 <dl class="user-menu__details">
-                  <dt>Rol</dt>
-                  <dd>Director de Escuela</dd>
+                  <dt data-i18n="shell.role">Rol</dt>
+                  <dd></dd>
                   <dt>Escuela</dt>
                   <dd>Ingeniería del Software</dd>
                 </dl>
                 <fieldset>
-                  <legend class="form-legend">Idioma de la interfaz</legend>
+                  <legend class="form-legend" data-i18n="common.interfaceLanguage">
+                    Idioma de la interfaz
+                  </legend>
                   <div class="form-check">
                     <input
                       class="form-check-input"
@@ -273,12 +309,21 @@
                     />
                     <label class="form-check-label" for="user-language-en" lang="en">English</label>
                   </div>
-                  <p class="form-text">Se recuerda su preferencia (RF-044 CA3).</p>
+                  <p class="form-text" data-i18n="shell.languageRemembered">
+                    Se recuerda su preferencia.
+                  </p>
                 </fieldset>
-                <p class="user-menu__note">
-                  Cerrar sesión no está disponible: fuera de alcance de la ERS (§1.2) y pendiente de
-                  validar (Apéndice E).
-                </p>
+                <div class="user-menu__footer">
+                  <button
+                    class="btn btn-outline-secondary w-100"
+                    type="button"
+                    data-action="logout"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-log-out"></use></svg
+                    ><span data-i18n="session.logout">Cerrar sesión</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -715,7 +760,13 @@ El curso aborda los fundamentos de la arquitectura de software: atributos de cal
       aria-labelledby="notifications-panel-title"
     >
       <div class="offcanvas-header">
-        <h2 class="offcanvas-title h3" id="notifications-panel-title">Avisos</h2>
+        <h2
+          class="offcanvas-title h3"
+          id="notifications-panel-title"
+          data-i18n="notifications.panel.title"
+        >
+          Avisos
+        </h2>
         <button
           class="btn btn-link btn-sm ms-auto"
           type="button"
@@ -728,55 +779,23 @@ El curso aborda los fundamentos de la arquitectura de software: atributos de cal
           type="button"
           data-bs-dismiss="offcanvas"
           aria-label="Cerrar avisos"
+          data-i18n-attr="aria-label:notifications.panel.close"
         ></button>
       </div>
       <div class="offcanvas-body">
-        <ul class="notification-list">
-          <li class="notification-item notification-item--unread">
-            <span class="icon-circle icon-circle--success"
-              ><svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-circle-check"></use></svg
-            ></span>
-            <div>
-              <p class="notification-item__title">
-                Curso aprobado<span class="visually-hidden"> (no leído)</span>
-              </p>
-              <p class="notification-item__meta">SOFT-101 · Fundamentos de programación</p>
-              <p class="notification-item__time">Hace 2 h</p>
-            </div>
-          </li>
-          <li class="notification-item notification-item--unread">
-            <span class="icon-circle icon-circle--success"
-              ><svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-circle-check"></use></svg
-            ></span>
-            <div>
-              <p class="notification-item__title">
-                Curso aprobado<span class="visually-hidden"> (no leído)</span>
-              </p>
-              <p class="notification-item__meta">SOFT-118 · Desarrollo web I</p>
-              <p class="notification-item__time">11/10/2026</p>
-            </div>
-          </li>
-          <li class="notification-item notification-item--unread">
-            <span class="icon-circle icon-circle--success"
-              ><svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/img/icons.svg#i-circle-check"></use></svg
-            ></span>
-            <div>
-              <p class="notification-item__title">
-                Curso aprobado<span class="visually-hidden"> (no leído)</span>
-              </p>
-              <p class="notification-item__meta">SOFT-220 · Ingeniería de requerimientos</p>
-              <p class="notification-item__time">20/09/2026</p>
-            </div>
-          </li>
-        </ul>
-        <p class="notification-panel__note">
-          <span class="tag tag--outline">Propuesta UX</span> La ERS define avisos por correo
-          (RF-036, RF-038) y notificación de escritorio (RF-037). Este panel solo los reúne dentro
-          de la aplicación; requiere validación.
-        </p>
+        <div class="empty-state" data-notifications-empty>
+          <span class="icon-circle icon-circle--lg"
+            ><svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/icons.svg#i-bell"></use></svg
+          ></span>
+          <p class="empty-state__title" data-i18n="notifications.panel.emptyTitle">
+            No tiene avisos nuevos
+          </p>
+          <p class="empty-state__description" data-i18n="notifications.panel.emptyDescription">
+            Los avisos de cursos enviados aparecerán aquí.
+          </p>
+        </div>
+        <ul class="notification-list" data-notification-list hidden></ul>
       </div>
     </div>
   </body>
