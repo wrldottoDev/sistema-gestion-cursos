@@ -1,0 +1,339 @@
+{
+  "common": {
+    "productName": "Course Management System",
+    "skipToContent": "Skip to main content",
+    "interfaceLanguage": "Interface language",
+    "requiredHint": "(required)",
+    "closeNotice": "Close notice",
+    "selectOption": "Select an option",
+    "all": "All",
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "back": "Back",
+    "search": "Search",
+    "clearSearch": "Clear search",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "yes": "Yes",
+    "no": "No",
+    "none": "No data",
+    "understood": "Got it",
+    "actions": "Actions",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "Page {page} of {totalPages}",
+    "deletedUser": "Deleted user",
+    "loadError": "The information could not be loaded.",
+    "results": {
+      "one": "{count} result",
+      "other": "{count} results"
+    }
+  },
+  "nav": {
+    "menu": "Menu",
+    "users": "Users",
+    "catalogs": "Catalogs",
+    "csvImport": "Import CSV",
+    "reviewInbox": "Review inbox",
+    "myCourses": "My courses",
+    "courses": "Courses",
+    "reports": "Reports",
+    "home": "Home",
+    "notices": "Notices",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "userMenu": "User menu:",
+    "role": "Role",
+    "languageRemembered": "Your preference is remembered."
+  },
+  "domain": {
+    "role": {
+      "admin": "Administrator",
+      "curriculum_development": "Curriculum Development",
+      "school_director": "School Director",
+      "rector": "Rector's Office",
+      "vice_rector": "Vice-Rector's Office"
+    },
+    "courseStatus": {
+      "draft": "Draft",
+      "in_development": "In development",
+      "approved": "Approved",
+      "in_production": "In production",
+      "inactive": "Inactive"
+    },
+    "modality": {
+      "in_person": "In person",
+      "online_synchronous": "Online synchronous",
+      "online_asynchronous": "Online asynchronous",
+      "hybrid": "Hybrid"
+    },
+    "complexityLevel": {
+      "basic": "Basic",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "certification": "Certification",
+      "variable": "Variable level"
+    },
+    "currency": {
+      "CRC": "Colones",
+      "USD": "Dollars"
+    },
+    "sex": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "certification": {
+      "none": "None"
+    }
+  },
+  "errors": {
+    "unknown_error": "An unexpected error occurred. Try again.",
+    "network_error": "There is no connection to the server. Check your network and try again.",
+    "internal_error": "A server error occurred. Try again later.",
+    "malformed_json": "The request could not be processed.",
+    "invalid_parameter": "A query filter is not valid.",
+    "unauthenticated": "Your session ended. Sign in again.",
+    "invalid_credentials": "Incorrect email or password",
+    "invalid_google_token": "The Google account could not be verified.",
+    "forbidden": "Your role does not allow this action.",
+    "account_not_authorized": "Your account is not authorized",
+    "origin_not_allowed": "The request does not come from this site.",
+    "not_found": "The requested item was not found.",
+    "import_not_supported": "This catalog does not support CSV upload.",
+    "method_not_allowed": "This catalog is fixed and cannot be modified.",
+    "unique_role_taken": "That position is already assigned to another user.",
+    "invalid_transition": "The course status already changed. Refresh the page.",
+    "code_not_validated": "Validate the course code before approving it.",
+    "course_not_editable": "The course can no longer be edited because it is not a draft.",
+    "catalog_item_in_use": "It cannot be deleted: it is used by {count} record(s).",
+    "director_has_courses": "It cannot be deleted: the Director has {count} registered course(s).",
+    "self_deletion_forbidden": "You cannot delete your own account or remove your Administrator role.",
+    "payload_too_large": "The submitted information is too large.",
+    "file_too_large": "The file exceeds the maximum size allowed.",
+    "unsupported_media_type": "The request format is not valid.",
+    "file_type_not_allowed": "The file type is not allowed.",
+    "validation_failed": "Check the highlighted fields.",
+    "csv_invalid": "The CSV file has errors and no records were loaded.",
+    "too_many_requests": "Too many attempts. Wait a few minutes and try again.",
+    "csv_processor_failed": "The CSV file could not be processed.",
+    "ai_unavailable": "Gemini is not available right now. Your text was kept.",
+    "integration_not_configured": "This feature is not configured in this environment.",
+    "ai_timeout": "Gemini took too long to respond. Your text was kept.",
+    "required": "This field is required.",
+    "min_length": "It must have at least {min} characters.",
+    "max_length": "Maximum {max} characters (it has {actual}).",
+    "invalid_format": "The format is not valid.",
+    "not_integer": "It must be a whole number.",
+    "out_of_range": "It must be between {min} and {max}.",
+    "invalid_email_domain": "The email must end in @{domain}.",
+    "password_policy": "The password must have between {min} and {max} characters, with at least one uppercase letter, one lowercase letter and one number.",
+    "age_out_of_range": "The age must be between {min} and {max} years.",
+    "invalid_option": "Select a valid option.",
+    "invalid_reference": "The selected item no longer exists.",
+    "date_range_invalid": "The end date cannot be earlier than the start date.",
+    "duplicate_value": "This value is already registered.",
+    "unknown_field": "A field that does not exist was sent.",
+    "read_only_field": "This field is assigned by the system and cannot be modified.",
+    "field_not_allowed": "This field does not support this action."
+  },
+  "auth": {
+    "login": {
+      "documentTitle": "Sign in · Course Management System",
+      "title": "Sign in",
+      "lead": "Use your institutional account @ucenfotec.ac.cr",
+      "intro": "Register, review and browse the university's course offering in one place, with clear rules by role and school.",
+      "feature1": "Progressive registration with the validations of the institutional standard",
+      "feature2": "Review and approval by Curriculum Development",
+      "feature3": "Browsing and reports by school, status and period",
+      "divider": "or with your institutional email",
+      "email": "Institutional email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign in",
+      "help": "Trouble signing in? Contact the system Administrator.",
+      "googleUnavailable": "Google sign-in is not available right now. Use your email and password."
+    },
+    "alerts": {
+      "invalid_credentials": {
+        "title": "Incorrect email or password",
+        "description": "Check your details and try again."
+      },
+      "account_not_authorized": {
+        "title": "Your account is not authorized",
+        "description": "The Google account is not registered in the system. Request access from the Administrator. If you used another domain, sign in with an @ucenfotec.ac.cr account."
+      },
+      "invalid_google_token": {
+        "title": "Google sign-in failed",
+        "description": "Google did not confirm your account. Try again."
+      },
+      "too_many_requests": {
+        "title": "Too many attempts",
+        "description": "Wait a few minutes before trying again."
+      },
+      "unavailable": {
+        "title": "Sign-in failed",
+        "description": "The service did not respond. Try again; your details were kept."
+      }
+    }
+  },
+  "session": {
+    "expiryWarning": "Due to inactivity, your session will end in one minute. Do you want to keep working?",
+    "logout": "Sign out",
+    "loggedOut": "You have signed out.",
+    "expired": "Your session ended due to inactivity. Please sign in again.",
+    "expiryTitle": "Your session is about to end",
+    "extend": "Stay signed in"
+  },
+  "accessDenied": {
+    "title": "You do not have access to this view",
+    "description": "Your role does not allow opening this page or the course belongs to another school. We are taking you to your home view.",
+    "goHome": "Go to my home",
+    "breadcrumb": "Access denied",
+    "documentTitle": "Access denied · Course Management System"
+  },
+  "notifications": {
+    "courseSubmitted": {
+      "title": "New course for review",
+      "body": "{code} · {name}"
+    },
+    "panel": {
+      "title": "Notifications",
+      "close": "Close notifications",
+      "emptyTitle": "You have no new notifications",
+      "emptyDescription": "Notifications about submitted courses will appear here.",
+      "bell": {
+        "one": "Notifications, {count} new",
+        "other": "Notifications, {count} new"
+      },
+      "bellNone": "Notifications, none new",
+      "unread": "Unread: "
+    },
+    "page": {
+      "documentTitle": "Notifications · Course Management System",
+      "title": "Notifications",
+      "subtitle": "Notifications received during this session",
+      "listLabel": "Notification list",
+      "markAllRead": "Mark all as read"
+    }
+  },
+  "courses": {
+    "codePending": "To be assigned"
+  },
+  "users": {
+    "created": "User registered successfully",
+    "updated": "Changes saved successfully",
+    "deleted": "User deleted",
+    "list": {
+      "documentTitle": "Users · Course Management System",
+      "title": "Users",
+      "subtitle": "Staff with access to the system",
+      "count": {
+        "one": "{count} user",
+        "other": "{count} users"
+      },
+      "register": "Register user",
+      "filtersLabel": "Search and filter users",
+      "search": "Search by name, ID number or email",
+      "roleFilter": "Role:",
+      "applyFilters": "Apply filters",
+      "caption": "System users",
+      "columns": {
+        "name": "Name",
+        "nationalId": "ID number",
+        "email": "Institutional email",
+        "role": "Role",
+        "school": "School",
+        "age": "Age"
+      },
+      "summary": "Showing {from}–{to} of {total}",
+      "paginationLabel": "Users pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "editUser": "Edit user {name}",
+      "deleteUser": "Delete user {name}",
+      "emptyTitle": "No users match",
+      "emptyDescription": "The search ignores upper case and accents and is combined with the selected role.",
+      "errorTitle": "We could not load the users",
+      "errorDescription": "Check your connection. Your search and role filter were kept."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "Their personal data will be deleted and they will no longer be able to sign in. This action cannot be undone.",
+      "confirm": "Delete user",
+      "blockedTitle": "{name} cannot be deleted",
+      "close": "Close"
+    },
+    "form": {
+      "newDocumentTitle": "Register user · Course Management System",
+      "editDocumentTitle": "Edit user · Course Management System",
+      "newTitle": "Register user",
+      "editTitle": "Edit user",
+      "editBreadcrumb": "Edit",
+      "requiredNote": "Fields marked with * are required",
+      "optional": "(optional)",
+      "personalData": "Personal data",
+      "personalDataHint": "Only the data needed to identify, contact and authenticate the user.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "nationalId": "ID number",
+      "nationalIdPlaceholder": "9 to 12 digits, no hyphens",
+      "nationalIdHelp": "Numbers only, no hyphens.",
+      "birthDate": "Date of birth",
+      "age": "Age",
+      "ageYears": {
+        "one": "{count} year",
+        "other": "{count} years"
+      },
+      "ageHelp": "Calculated automatically (18 to 100 years).",
+      "sex": "Sex",
+      "phone": "Mobile phone",
+      "phoneHelp": "8 digits.",
+      "personalEmail": "Personal email",
+      "personalEmailPlaceholder": "user@domain.com",
+      "photo": "Photo",
+      "photoHelp": "PNG, JPG or WEBP · 500 KB maximum.",
+      "removePhoto": "Remove photo",
+      "photoRemoved": "Photo removed",
+      "photoNotSaved": "The user was registered, but the photo could not be saved. Attach it again.",
+      "account": "Account and access",
+      "accountHint": "One role per user.",
+      "email": "Institutional email",
+      "emailPlaceholder": "user@ucenfotec.ac.cr",
+      "emailHelp": "Must end in @ucenfotec.ac.cr.",
+      "role": "Role",
+      "roleHelp": "Administrator, Rector's Office and Vice-Rector's Office allow a single user.",
+      "school": "School",
+      "schoolHelp": "Required only for School Director.",
+      "password": "Password",
+      "passwordPlaceholder": "8 to 15 characters",
+      "passwordHelp": "Upper case, lower case and a number. Only its hash is stored.",
+      "passwordKeepPlaceholder": "Leave it empty to keep it",
+      "passwordKeepHelp": "If left empty, the current password is kept.",
+      "passwordConfirmation": "Confirm password",
+      "passwordConfirmationPlaceholder": "Repeat the password",
+      "passwordMismatch": "The passwords do not match.",
+      "submitNew": "Register user",
+      "loadErrorTitle": "We could not load the user",
+      "loadErrorDescription": "It may no longer exist or the server cannot be reached.",
+      "backToList": "Back to Users"
+    }
+  },
+  "shell": {
+    "languageRemembered": "Your preference is remembered.",
+    "role": "Role",
+    "userMenu": "User menu:",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainMenu": "Main menu",
+    "mobileBar": "Mobile top bar",
+    "compactNav": "Compact main navigation",
+    "topBar": "Top bar",
+    "breadcrumb": "Breadcrumb"
+  }
+}
