@@ -20,3 +20,6 @@ Thumbs.db
 
 # Archivos temporales de Microsoft Office mientras un documento está abierto
 ~$*
+
+# Caché local de herramientas de diseño
+.impeccable/
