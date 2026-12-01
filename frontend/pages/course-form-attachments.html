@@ -3,13 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Adjuntos · SOFT-210 · Arquitectura de software · Sistema de Gestión de Cursos</title>
+    <title data-i18n="courseForm.steps.attachments.documentTitle">
+      Curso · Adjuntos · Sistema de Gestión de Cursos
+    </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/course-form-attachments.page.js"></script> (F-07, RF-027) -->
+    <script type="module" src="/js/pages/course-form-attachments.page.js"></script>
+    <!-- F-07 · RF-027 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
@@ -31,7 +36,7 @@
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">SOFT-210</p>
+        <p class="app-mobilebar__title" aria-hidden="true" data-field="courseCode"></p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
@@ -199,10 +204,13 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/my-courses.html">Mis cursos</a></li>
-              <li class="breadcrumb-item active" aria-current="page">
-                SOFT-210 · Arquitectura de software
+              <li class="breadcrumb-item">
+                <a href="/" data-i18n="nav.home">Inicio</a>
               </li>
+              <li class="breadcrumb-item">
+                <a href="/pages/my-courses.html" data-i18n="nav.myCourses">Mis cursos</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page" data-field="courseTitle"></li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
@@ -279,8 +287,6 @@
                 <dl class="user-menu__details">
                   <dt data-i18n="shell.role">Rol</dt>
                   <dd></dd>
-                  <dt>Escuela</dt>
-                  <dd>Ingeniería del Software</dd>
                 </dl>
                 <fieldset>
                   <legend class="form-legend" data-i18n="common.interfaceLanguage">
@@ -333,23 +339,68 @@
               <a class="page-header__back" href="/pages/my-courses.html"
                 ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-arrow-left"></use></svg
-                >Mis cursos</a
+                ><span data-i18n="nav.myCourses">Mis cursos</span></a
               >
-              <h1 class="page-header__title page-header__title--mobile-hidden">
-                SOFT-210 · Arquitectura de software
-              </h1>
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-field="courseTitle"
+              ></h1>
               <p class="page-header__meta">
-                <span class="badge status-badge status-badge--draft"
+                <span class="badge status-badge status-badge--draft" data-saved-only
                   ><svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-pencil"></use></svg
-                  >Borrador</span
-                ><span>Ingeniería del Software · Último guardado 12/10/2026 10:24</span>
+                  ><span data-i18n="domain.courseStatus.draft">Borrador</span></span
+                ><span data-field="courseMeta"></span>
               </p>
             </div>
           </div>
-          <form class="course-form" id="course-form" data-form="course" novalidate>
+
+          <div class="card" data-state-panel="loading">
+            <div class="empty-state" role="status">
+              <div class="spinner-border text-primary" aria-hidden="true"></div>
+              <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+            </div>
+          </div>
+          <section
+            class="card"
+            aria-labelledby="course-load-error-title"
+            data-state-panel="error"
+            hidden
+          >
+            <div class="empty-state" role="alert">
+              <span class="icon-circle icon-circle--lg icon-circle--error"
+                ><svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-circle-alert"></use></svg
+              ></span>
+              <h2
+                class="empty-state__title"
+                id="course-load-error-title"
+                data-i18n="courseForm.loadErrorTitle"
+              >
+                No pudimos cargar el curso
+              </h2>
+              <p class="empty-state__description" data-i18n="courseForm.loadErrorDescription">
+                Puede que ya no exista o que no haya conexión con el servidor.
+              </p>
+              <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                ><span data-i18n="common.retry">Reintentar</span>
+              </button>
+            </div>
+          </section>
+          <form
+            class="course-form"
+            id="course-form"
+            data-form="course"
+            novalidate
+            data-state-panel="ready"
+            hidden
+          >
             <nav class="stepper" aria-labelledby="stepper-title">
-              <h2 class="stepper__title" id="stepper-title">Secciones del curso</h2>
+              <h2 class="stepper__title" id="stepper-title" data-i18n="courseForm.stepper.title">
+                Secciones del curso
+              </h2>
               <button
                 class="stepper__toggle d-md-none"
                 type="button"
@@ -358,136 +409,194 @@
                 aria-expanded="false"
                 aria-controls="stepper-list"
               >
-                <span>Paso 7 de 8 · Adjuntos</span>
+                <span data-field="stepPosition"></span>
                 <svg class="icon icon--sm" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-chevron-down"></use>
                 </svg>
               </button>
-              <p class="stepper__summary d-none d-md-block d-xl-none">
-                Paso 7 de 8 · 95 % de obligatorios
-              </p>
+              <p class="stepper__summary d-none d-md-block d-xl-none" data-field="stepSummary"></p>
               <div class="stepper__progress">
                 <p class="stepper__progress-label" id="required-progress-label">
-                  <span>Obligatorios completos</span><span>95 %</span>
+                  <span data-i18n="courseForm.stepper.requiredComplete">Obligatorios completos</span
+                  ><span data-field="requiredPercent"></span>
                 </p>
                 <progress
                   class="stepper__meter"
                   max="100"
-                  value="95"
+                  value="0"
                   aria-labelledby="required-progress-label"
-                >
-                  95 %
-                </progress>
+                  data-required-meter
+                ></progress>
               </div>
               <ol class="stepper__list collapse" id="stepper-list">
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-identification.html">
+                <li class="stepper__item" data-step="identification">
+                  <a
+                    class="stepper__link"
+                    href="/pages/course-form-identification.html"
+                    data-step-link
+                  >
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>1</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">1. </span>Identificación</span
+                        ><span class="stepper__index">1. </span
+                        ><span data-i18n="courseForm.steps.identification.title"
+                          >Identificación</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status>Escuela, código y nombre</span>
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-classification.html">
+                <li class="stepper__item" data-step="classification">
+                  <a
+                    class="stepper__link"
+                    href="/pages/course-form-classification.html"
+                    data-step-link
+                  >
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>2</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">2. </span>Clasificación académica</span
+                        ><span class="stepper__index">2. </span
+                        ><span data-i18n="courseForm.steps.classification.title"
+                          >Clasificación académica</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Catálogos institucionales</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-workload.html">
+                <li class="stepper__item" data-step="workload">
+                  <a class="stepper__link" href="/pages/course-form-workload.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>3</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">3. </span>Carga académica</span
+                        ><span class="stepper__index">3. </span
+                        ><span data-i18n="courseForm.steps.workload.title"
+                          >Carga académica</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Créditos, horas y modalidad</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-texts.html">
+                <li class="stepper__item" data-step="texts">
+                  <a class="stepper__link" href="/pages/course-form-texts.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>4</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">4. </span>Textos y descripciones</span
+                        ><span class="stepper__index">4. </span
+                        ><span data-i18n="courseForm.steps.texts.title"
+                          >Textos y descripciones</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status>Límites 40 / 250 / 155</span>
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-competency.html">
+                <li class="stepper__item" data-step="competency">
+                  <a class="stepper__link" href="/pages/course-form-competency.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>5</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">5. </span>Competencia y perfiles</span
+                        ><span class="stepper__index">5. </span
+                        ><span data-i18n="courseForm.steps.competency.title"
+                          >Competencia y perfiles</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Competencia, requisitos, perfiles</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--complete">
-                  <a class="stepper__link" href="/pages/course-form-program.html">
+                <li class="stepper__item" data-step="program">
+                  <a class="stepper__link" href="/pages/course-form-program.html" data-step-link>
                     <span class="stepper__marker" aria-hidden="true"
-                      ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-check"></use></svg
+                      ><span data-step-number>6</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
                     ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">6. </span>Programa, e-commerce y
-                        metadata</span
+                        ><span class="stepper__index">6. </span
+                        ><span data-i18n="courseForm.steps.program.title"
+                          >Programa, e-commerce y metadata</span
+                        ></span
                       >
-                      <span class="stepper__status">Completo</span>
+                      <span class="stepper__status" data-step-status
+                        >Programa, e-commerce, metadata</span
+                      >
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item stepper__item--current">
+                <li class="stepper__item stepper__item--current" data-step="attachments">
                   <a
                     class="stepper__link"
                     href="/pages/course-form-attachments.html"
                     aria-current="step"
+                    data-step-link
                   >
-                    <span class="stepper__marker" aria-hidden="true">7</span>
+                    <span class="stepper__marker" aria-hidden="true"
+                      ><span data-step-number>7</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
+                    ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">7. </span>Adjuntos</span
+                        ><span class="stepper__index">7. </span
+                        ><span data-i18n="courseForm.steps.attachments.title">Adjuntos</span></span
                       >
-                      <span class="stepper__status">Word o PDF · opcional</span>
+                      <span class="stepper__status" data-step-status>Word o PDF · opcional</span>
                     </span>
                   </a>
                 </li>
-                <li class="stepper__item">
-                  <a class="stepper__link" href="/pages/course-form-review.html">
-                    <span class="stepper__marker" aria-hidden="true">8</span>
+                <li class="stepper__item" data-step="review">
+                  <a class="stepper__link" href="/pages/course-form-review.html" data-step-link>
+                    <span class="stepper__marker" aria-hidden="true"
+                      ><span data-step-number>8</span
+                      ><span data-step-icon hidden
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-check" data-step-icon-use></use></svg></span
+                    ></span>
                     <span class="stepper__text">
                       <span class="stepper__label"
-                        ><span class="stepper__index">8. </span>Revisión y envío</span
+                        ><span class="stepper__index">8. </span
+                        ><span data-i18n="courseForm.steps.review.title"
+                          >Revisión y envío</span
+                        ></span
                       >
-                      <span class="stepper__status">Validación completa</span>
+                      <span class="stepper__status" data-step-status>Validación completa</span>
                     </span>
                   </a>
                 </li>
@@ -497,17 +606,25 @@
               <section class="card" aria-labelledby="section-attachments-title">
                 <div class="card-body">
                   <div class="course-form__section-header">
-                    <h2 class="course-form__section-title" id="section-attachments-title">
+                    <h2
+                      class="course-form__section-title"
+                      id="section-attachments-title"
+                      data-i18n="courseForm.steps.attachments.sectionTitle"
+                    >
                       7. Adjuntos (opcional)
                     </h2>
-                    <p class="course-form__section-subtitle">
+                    <p
+                      class="course-form__section-subtitle"
+                      data-i18n="courseForm.steps.attachments.sectionSubtitle"
+                    >
                       Respaldan la revisión de Desarrollo Curricular
                     </p>
                   </div>
-                  <div class="file-dropzone file-dropzone--error">
-                    <span class="icon-circle icon-circle--error"
+
+                  <div class="file-dropzone" data-dropzone data-no-dirty>
+                    <span class="icon-circle"
                       ><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/img/icons.svg#i-circle-alert"></use></svg
+                        <use href="/img/icons.svg#i-file-up"></use></svg
                     ></span>
                     <input
                       class="visually-hidden"
@@ -516,132 +633,107 @@
                       type="file"
                       accept=".doc,.docx,.pdf"
                       multiple
-                      aria-describedby="attachments-error attachments-help"
-                      aria-invalid="true"
+                      aria-describedby="attachments-errors attachments-help"
+                      data-attachment-input
                     />
                     <p class="file-dropzone__text">
-                      Arrastre archivos aquí o
-                      <label class="file-dropzone__browse" for="attachments"
+                      <span data-i18n="courseForm.attachments.dropPrefix"
+                        >Arrastre archivos aquí o</span
+                      >
+                      <label
+                        class="file-dropzone__browse"
+                        for="attachments"
+                        data-i18n="courseForm.attachments.browse"
                         >seleccione desde su equipo</label
                       >
                     </p>
-                    <p class="file-dropzone__error" id="attachments-error">
-                      "programa.png" no se adjuntó: solo .doc, .docx o .pdf de hasta 10 MB.
+                    <p class="form-text mb-0" role="status" data-uploading hidden>
+                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                      <span data-i18n="courseForm.attachments.uploading">Subiendo archivos…</span>
                     </p>
+                    <div id="attachments-errors" role="alert" data-attachment-errors></div>
                   </div>
-                  <ul class="file-list mt-3">
-                    <li class="file-item">
-                      <span class="file-item__icon"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-file-text"></use></svg
-                      ></span>
-                      <div class="file-item__text">
-                        <p class="file-item__name">Sílabo_SOFT-210.pdf</p>
-                        <p class="file-item__meta">1,2 MB · 12/10/2026 10:15</p>
-                      </div>
-                      <div class="file-item__actions">
-                        <button
-                          class="icon-button"
-                          type="button"
-                          data-action="download-attachment"
-                          aria-label="Descargar Sílabo_SOFT-210.pdf"
-                        >
-                          <svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-download"></use>
-                          </svg>
-                        </button>
-                        <button
-                          class="icon-button icon-button--danger"
-                          type="button"
-                          data-action="delete-attachment"
-                          aria-label="Eliminar Sílabo_SOFT-210.pdf"
-                        >
-                          <svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-trash-2"></use>
-                          </svg>
-                        </button>
-                      </div>
-                    </li>
-                    <li class="file-item">
-                      <span class="file-item__icon"
-                        ><svg class="icon" aria-hidden="true" focusable="false">
-                          <use href="/img/icons.svg#i-file-text"></use></svg
-                      ></span>
-                      <div class="file-item__text">
-                        <p class="file-item__name">Programa_detallado.docx</p>
-                        <p class="file-item__meta">840 KB · 12/10/2026 10:18</p>
-                      </div>
-                      <div class="file-item__actions">
-                        <button
-                          class="icon-button"
-                          type="button"
-                          data-action="download-attachment"
-                          aria-label="Descargar Programa_detallado.docx"
-                        >
-                          <svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-download"></use>
-                          </svg>
-                        </button>
-                        <button
-                          class="icon-button icon-button--danger"
-                          type="button"
-                          data-action="delete-attachment"
-                          aria-label="Eliminar Programa_detallado.docx"
-                        >
-                          <svg class="icon" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-trash-2"></use>
-                          </svg>
-                        </button>
-                      </div>
-                    </li>
-                  </ul>
-                  <p class="form-text" id="attachments-help">
-                    Solo .doc, .docx o .pdf de hasta 10 MB cada uno (RN-28).
+                  <ul
+                    class="file-list mt-3"
+                    aria-label="Archivos adjuntos"
+                    data-i18n-attr="aria-label:courseForm.attachments.listLabel"
+                    data-attachment-list
+                    hidden
+                  ></ul>
+                  <p
+                    class="form-text mt-3"
+                    data-attachments-empty
+                    data-i18n="courseForm.attachments.empty"
+                  >
+                    Aún no hay archivos adjuntos.
                   </p>
+                  <p
+                    class="form-text"
+                    id="attachments-help"
+                    data-i18n="courseForm.attachments.help"
+                  >
+                    Solo .doc, .docx o .pdf de hasta 10 MB cada uno.
+                  </p>
+                  <template data-template="attachment">
+                    <li class="file-item">
+                      <span class="file-item__icon"
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                          <use href="/img/icons.svg#i-file-text"></use></svg
+                      ></span>
+                      <div class="file-item__text">
+                        <p class="file-item__name" data-field="fileName"></p>
+                        <p class="file-item__meta" data-field="fileMeta"></p>
+                      </div>
+                      <div class="file-item__actions">
+                        <a class="icon-button" download data-attachment-download
+                          ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-download"></use></svg
+                        ></a>
+                        <button
+                          class="icon-button icon-button--danger"
+                          type="button"
+                          data-action="delete-attachment"
+                        >
+                          <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-trash-2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                  </template>
                 </div>
               </section>
             </div>
             <div class="form-action-bar">
-              <p class="form-action-bar__status" role="status">
+              <p class="form-action-bar__status" role="status" data-save-status>
                 <svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-circle-check"></use></svg
-                ><span class="d-xl-none">Guardado 10:24</span
-                ><span class="d-none d-xl-inline">Borrador guardado · 12/10/2026 10:24</span>
+                  <use href="/img/icons.svg#i-circle-check" data-save-status-icon></use></svg
+                ><span class="d-xl-none" data-field="saveStatusShort"></span
+                ><span class="d-none d-xl-inline" data-field="saveStatusLong"></span>
               </p>
-              <a class="btn btn-link form-action-bar__cancel" href="/pages/my-courses.html"
+              <a
+                class="btn btn-link form-action-bar__cancel"
+                href="/pages/my-courses.html"
+                data-i18n="common.cancel"
                 >Cancelar</a
               >
               <button
-                class="btn btn-outline-primary"
-                type="submit"
-                name="intent"
-                value="save-draft"
-                data-action="save-draft"
+                class="btn btn-outline-secondary"
+                type="button"
+                data-action="previous-step"
+                data-step-action="previous"
               >
                 <svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-save"></use></svg
-                >Guardar borrador
-              </button>
-              <button
-                class="btn btn-primary"
-                type="submit"
-                name="intent"
-                value="submit"
-                data-action="submit-for-review"
-              >
-                <svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="/img/icons.svg#i-send"></use></svg
-                >Listo para enviar
+                  <use href="/img/icons.svg#i-arrow-left"></use></svg
+                ><span data-i18n="common.previous">Anterior</span></button
+              ><button class="btn btn-primary" type="submit" data-step-action="next">
+                <span data-i18n="common.next">Siguiente</span
+                ><svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/img/icons.svg#i-arrow-right"></use>
+                </svg>
               </button>
             </div>
           </form>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
         </main>
       </div>
     </div>
@@ -665,6 +757,7 @@
           class="btn btn-link btn-sm ms-auto"
           type="button"
           data-action="mark-all-notifications-read"
+          data-i18n="notifications.page.markAllRead"
         >
           Marcar todo como leído
         </button>
@@ -677,18 +770,6 @@
         ></button>
       </div>
       <div class="offcanvas-body">
-        <div class="empty-state" data-notifications-empty>
-          <span class="icon-circle icon-circle--lg"
-            ><svg class="icon" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-bell"></use></svg
-          ></span>
-          <p class="empty-state__title" data-i18n="notifications.panel.emptyTitle">
-            No tiene avisos nuevos
-          </p>
-          <p class="empty-state__description" data-i18n="notifications.panel.emptyDescription">
-            Los avisos de cursos enviados aparecerán aquí.
-          </p>
-        </div>
         <ul class="notification-list" data-notification-list hidden></ul>
       </div>
     </div>
