@@ -223,7 +223,174 @@
     }
   },
   "courses": {
-    "codePending": "Por asignar"
+    "codePending": "Por asignar",
+    "modal": {
+      "close": "Cerrar"
+    },
+    "list": {
+      "documentTitle": "Cursos · Sistema de Gestión de Cursos",
+      "subtitle": "Cursos de todas las escuelas · los Inactivos se ven con el filtro Estado",
+      "count": {
+        "one": "{count} curso",
+        "other": "{count} cursos"
+      },
+      "filtersLabel": "Buscar y filtrar cursos",
+      "search": "Buscar por código o nombre",
+      "schoolFilter": "Escuela:",
+      "allSchools": "Todas",
+      "statusFilter": "Estado:",
+      "allExceptInactive": "Todos excepto Inactivo",
+      "applyFilters": "Aplicar filtros",
+      "caption": "Cursos de todas las escuelas",
+      "columns": {
+        "code": "Código",
+        "name": "Nombre del curso",
+        "school": "Escuela",
+        "status": "Estado",
+        "updatedAt": "Última modificación"
+      },
+      "summary": "Mostrando {from}–{to} de {total}",
+      "paginationLabel": "Paginación de cursos",
+      "previousPage": "Página anterior",
+      "nextPage": "Página siguiente",
+      "emptyTitle": "Aún no hay cursos",
+      "emptyDescription": "Cuando las escuelas registren cursos aparecerán aquí.",
+      "noResultsTitle": "No hay cursos que coincidan",
+      "noResultsDescription": "Pruebe con otro término o limpie los filtros. La búsqueda no distingue mayúsculas ni tildes.",
+      "clearFilters": "Limpiar filtros",
+      "errorTitle": "No pudimos cargar los cursos",
+      "errorDescription": "Revise su conexión. Sus filtros y búsqueda se conservaron.",
+      "viewCourse": "Ver detalle de {course}",
+      "continueDraft": "Continuar borrador {course}",
+      "reviewCourse": "Revisar {course}",
+      "deactivateCourse": "Cambiar {course} a Inactivo"
+    },
+    "mine": {
+      "documentTitle": "Mis cursos · Sistema de Gestión de Cursos",
+      "subtitle": "Cursos de su escuela",
+      "newCourse": "Nuevo curso",
+      "filtersLabel": "Buscar y filtrar mis cursos",
+      "filtersToggle": "Filtros",
+      "caption": "Cursos de su escuela",
+      "emptyTitle": "Aún no tiene cursos",
+      "emptyDescription": "Use \"Nuevo curso\" para registrar el primero."
+    },
+    "deactivate": {
+      "title": "¿Cambiar {course} a Inactivo?",
+      "description": "El curso deja de aparecer en el listado por defecto. No se borra: conserva sus datos e historial y se consulta con el filtro Estado = Inactivo.",
+      "confirm": "Cambiar a Inactivo",
+      "done": "El curso cambió a Inactivo."
+    },
+    "production": {
+      "title": "¿Pasar {course} a En producción?",
+      "description": "Indica que el curso ya se oferta. Se registrarán la fecha y su usuario.",
+      "confirm": "Pasar a En producción",
+      "done": "El curso pasó a En producción."
+    },
+    "detail": {
+      "documentTitle": "Detalle de curso · Sistema de Gestión de Cursos",
+      "title": "Detalle de curso",
+      "readOnly": "Solo lectura",
+      "updatedMeta": "{school} · Última modificación {updatedAt}",
+      "tabsLabel": "Secciones del curso",
+      "codeRequestedPending": "Pendiente (solicitado a Desarrollo Curricular)",
+      "totalHoursValue": "{hours} (calculado)",
+      "programValue": "Sí · {name}",
+      "ecommerceOpen": "Sí · {start} – {end}",
+      "noAttachments": "Este curso no tiene adjuntos.",
+      "downloadAttachment": "Descargar {name}",
+      "fileSize": {
+        "kb": "{size} KB",
+        "mb": "{size} MB"
+      },
+      "side": {
+        "label": "Estado y acciones del curso",
+        "codeValidated": "{code} · validado",
+        "codeNotValidated": "{code} · sin validar",
+        "submittedAt": "Enviado a revisión",
+        "approvedAt": "Aprobado",
+        "productionAt": "En producción desde",
+        "deactivatedAt": "Inactivo desde"
+      },
+      "history": {
+        "created": "Creado como borrador",
+        "status": "Cambió a {status}",
+        "codeAssigned": "Código asignado: {code}",
+        "codeCorrected": "Código corregido: {from} → {to}",
+        "current": "estado actual",
+        "done": "completado"
+      },
+      "actions": {
+        "continueEditing": "Continuar edición"
+      },
+      "notFoundTitle": "Curso no encontrado",
+      "notFoundDescription": "El curso no existe o usted no tiene acceso a él.",
+      "errorTitle": "No pudimos cargar el curso",
+      "errorDescription": "Revise su conexión e intente de nuevo.",
+      "tabs": {
+        "summary": "Resumen",
+        "competency": "Competencia y perfiles",
+        "program": "Programa y metadata",
+        "attachments": "Adjuntos",
+        "history": "Historial"
+      },
+      "fields": {
+        "code": "Código",
+        "school": "Escuela",
+        "name": "Nombre del curso",
+        "codeRequested": "Solicitó código a Desarrollo Curricular",
+        "createdBy": "Registrado por",
+        "createdAt": "Fecha de registro",
+        "sfiaArea": "Área SFIA",
+        "topic": "Temática",
+        "learningMethodology": "Metodología de aprendizaje",
+        "complexityLevel": "Nivel de complejidad",
+        "certification": "Certificación",
+        "certifyingBody": "Casa certificadora",
+        "credits": "Créditos",
+        "modality": "Modalidad",
+        "classHours": "Horas clase",
+        "extraClassHours": "Horas extra clase",
+        "totalHours": "Total de horas",
+        "powerCampusName": "Nombre en Power Campus",
+        "metaDescription": "Meta descripción",
+        "shortDescription": "Descripción corta",
+        "longDescription": "Descripción larga",
+        "competency": "Competencia",
+        "specificCapabilities": "Capacidades específicas",
+        "requiredPrerequisites": "Requisitos institucionales",
+        "desiredPrerequisites": "Requisitos deseables",
+        "entryProfile": "Perfil de ingreso",
+        "exitProfile": "Perfil de salida",
+        "keywords": "Palabras clave",
+        "belongsToProgram": "Pertenece a un programa",
+        "ecommerce": "E-commerce abierto",
+        "currency": "Moneda",
+        "metadataUpdatedAt": "Última modificación de metadata",
+        "metadata": "Metadata"
+      },
+      "sections": {
+        "identification": "Identificación",
+        "classification": "Clasificación académica",
+        "workload": "Carga académica y modalidad",
+        "texts": "Textos y descripciones",
+        "competency": "Competencia y perfiles",
+        "program": "Programa, e-commerce y metadata",
+        "attachments": "Adjuntos",
+        "history": "Historial del curso"
+      }
+    },
+    "powerCampus": {
+      "title": "Datos para Power Campus",
+      "subtitle": "Copie cada valor al transcribir",
+      "hours": "Horas clase / extra clase",
+      "total": "Total {hours}",
+      "copy": "Copiar {field}",
+      "copied": "{field}: valor copiado.",
+      "copyFailed": "No se pudo copiar. Seleccione el texto y cópielo manualmente.",
+      "manualTitle": "Transcripción manual",
+      "manualText": "El sistema no se integra con Power Campus."
+    }
   },
   "users": {
     "created": "Usuario registrado correctamente",
@@ -581,6 +748,424 @@
       "viewCatalog": "Ver catálogo"
     }
   },
+  "courseForm": {
+    "newTitle": "Nuevo curso",
+    "saved": "Borrador guardado.",
+    "counter": "{count}/{max}",
+    "requiredNote": "Los campos marcados con * son obligatorios para enviar a revisión.",
+    "optional": "(opcional)",
+    "loadErrorTitle": "No pudimos cargar el curso",
+    "loadErrorDescription": "Puede que ya no exista o que no haya conexión con el servidor.",
+    "header": {
+      "newMeta": "Se crea en estado Borrador al guardar",
+      "meta": "{school} · Último guardado {date}",
+      "metaNoSchool": "Último guardado {date}"
+    },
+    "status": {
+      "unsaved": "Sin guardar",
+      "unsavedChanges": "Cambios sin guardar",
+      "savedShort": "Guardado",
+      "saved": "Borrador guardado · {date}"
+    },
+    "actions": {
+      "saveDraft": "Guardar borrador",
+      "readyToSubmit": "Listo para enviar"
+    },
+    "stepper": {
+      "title": "Secciones del curso",
+      "position": "Paso {current} de {total} · {name}",
+      "summary": "Paso {current} de {total} · {percent} % de obligatorios",
+      "requiredComplete": "Obligatorios completos",
+      "percent": "{percent} %",
+      "complete": "Completo",
+      "toFix": {
+        "one": "{count} campo por corregir",
+        "other": "{count} campos por corregir"
+      }
+    },
+    "steps": {
+      "identification": {
+        "title": "Identificación",
+        "hint": "Escuela, código y nombre",
+        "documentTitle": "Curso · Identificación · Sistema de Gestión de Cursos",
+        "sectionTitle": "1. Identificación",
+        "sectionSubtitle": "Datos mínimos para crear el borrador"
+      },
+      "classification": {
+        "title": "Clasificación académica",
+        "hint": "Catálogos institucionales",
+        "documentTitle": "Curso · Clasificación académica · Sistema de Gestión de Cursos",
+        "sectionTitle": "2. Clasificación académica",
+        "sectionSubtitle": "Solo se ofrecen valores vigentes de cada catálogo"
+      },
+      "workload": {
+        "title": "Carga académica",
+        "hint": "Créditos, horas y modalidad",
+        "documentTitle": "Curso · Carga académica · Sistema de Gestión de Cursos",
+        "sectionTitle": "3. Carga académica y modalidad",
+        "sectionSubtitle": "El total de horas se calcula automáticamente"
+      },
+      "texts": {
+        "title": "Textos y descripciones",
+        "hint": "Límites 40 / 250 / 155",
+        "documentTitle": "Curso · Textos y descripciones · Sistema de Gestión de Cursos",
+        "sectionTitle": "4. Textos y descripciones",
+        "sectionSubtitle": "Contadores en tiempo real; el texto no se recorta automáticamente"
+      },
+      "competency": {
+        "title": "Competencia y perfiles",
+        "hint": "Competencia, requisitos, perfiles",
+        "documentTitle": "Curso · Competencia y perfiles · Sistema de Gestión de Cursos",
+        "sectionTitle": "5. Competencia, requisitos y perfiles",
+        "sectionSubtitle": "Propósito formativo y a quién está dirigido"
+      },
+      "program": {
+        "title": "Programa, e-commerce y metadata",
+        "hint": "Programa, e-commerce, metadata",
+        "documentTitle": "Curso · Programa, e-commerce y metadata · Sistema de Gestión de Cursos",
+        "sectionTitle": "6a. Programa",
+        "sectionSubtitle": "Si marca la casilla, el nombre del programa es obligatorio"
+      },
+      "attachments": {
+        "title": "Adjuntos",
+        "hint": "Word o PDF · opcional",
+        "documentTitle": "Curso · Adjuntos · Sistema de Gestión de Cursos",
+        "sectionTitle": "7. Adjuntos (opcional)",
+        "sectionSubtitle": "Respaldan la revisión de Desarrollo Curricular"
+      },
+      "review": {
+        "title": "Revisión y envío",
+        "hint": "Validación completa",
+        "documentTitle": "Curso · Revisión y envío · Sistema de Gestión de Cursos",
+        "sectionTitle": "Resumen antes de enviar"
+      }
+    },
+    "fields": {
+      "schoolId": "Escuela",
+      "code": "Código del curso",
+      "codeRequested": "Solicitar código a Desarrollo Curricular",
+      "name": "Nombre del curso",
+      "sfiaAreaId": "Área SFIA",
+      "topicId": "Temática",
+      "learningMethodologyId": "Metodología de aprendizaje",
+      "complexityLevel": "Nivel de complejidad",
+      "certificationId": "Certificación",
+      "certifyingBodyId": "Casa certificadora",
+      "credits": "Créditos",
+      "totalHours": "Total de horas",
+      "classHours": "Horas clase",
+      "extraClassHours": "Horas extra clase",
+      "modality": "Modalidad",
+      "currency": "Moneda",
+      "powerCampusName": "Nombre en Power Campus",
+      "shortDescription": "Descripción corta",
+      "metaDescription": "Meta descripción",
+      "longDescription": "Descripción larga",
+      "learningMethodology": "Metodología de aprendizaje (redacción)",
+      "competency": "Competencia",
+      "specificCapabilities": "Capacidades específicas",
+      "requiredPrerequisites": "Requisitos indispensables",
+      "desiredPrerequisites": "Requisitos deseables",
+      "entryProfile": "Perfil de ingreso",
+      "exitProfile": "Perfil de salida",
+      "keywords": "Palabras clave",
+      "belongsToProgram": "Pertenece a un programa",
+      "programName": "Nombre del programa",
+      "ecommerce": {
+        "isOpen": "E-commerce abierto",
+        "startDate": "Fecha de inicio",
+        "endDate": "Fecha de fin"
+      },
+      "metadata": "Metadata",
+      "metadataUpdatedAt": "Última modificación de la metadata"
+    },
+    "identification": {
+      "infoTitle": "Guardado progresivo",
+      "infoText": "Para guardar el borrador bastan Escuela, Código (o la solicitud a Desarrollo Curricular) y Nombre. Los demás campos se exigen al enviar.",
+      "schoolHelp": "Asignada según su perfil; no se puede cambiar.",
+      "codeHelp": "Formato PREFIJO-NÚMERO, p. ej. SOFT-101. Debe ser único.",
+      "codeRequestedHelp": "Si no conoce el código, márquelo: el campo Código deja de ser obligatorio y Desarrollo Curricular lo generará durante la revisión.",
+      "nameHelp": "Mínimo 3 caracteres."
+    },
+    "classification": {
+      "sfiaHelp": "Puede dejarse sin seleccionar.",
+      "certificationHelp": "Incluye siempre la opción «No tiene».",
+      "certifyingBodyHelp": "Obligatoria porque el curso tiene certificación."
+    },
+    "workload": {
+      "creditsHelp": "Número entero entre 1 y 12.",
+      "totalHoursHelp": "Horas clase + Horas extra clase · no editable.",
+      "hoursHelp": "Entero entre 0 y 300."
+    },
+    "texts": {
+      "aiInfoTitle": "Asistencia de redacción con Gemini",
+      "aiInfoText": "Disponible en Metodología, Descripción corta, Meta descripción y Descripción larga. La propuesta solo reemplaza su texto si usted la acepta.",
+      "powerCampusHelp": "Máximo 40 caracteres (límite de Power Campus).",
+      "methodologyPending": "Pendiente de validación",
+      "methodologyHelp": "La metodología se elige del catálogo en el paso 2. Gemini puede proponer una redacción de apoyo que usted puede copiar; no se guarda en el curso."
+    },
+    "ai": {
+      "suggest": "Sugerir con Gemini",
+      "suggestFor": {
+        "shortDescription": "Sugerir con Gemini para la descripción corta",
+        "metaDescription": "Sugerir con Gemini para la meta descripción",
+        "longDescription": "Sugerir con Gemini para la descripción larga",
+        "learningMethodology": "Sugerir con Gemini para la metodología de aprendizaje"
+      },
+      "title": "Propuesta de Gemini",
+      "disclaimer": "Generado por IA · revise antes de usar",
+      "loading": "Generando propuesta…",
+      "errorTitle": "Gemini no respondió",
+      "discard": "Descartar",
+      "regenerate": "Regenerar",
+      "accept": "Usar propuesta",
+      "copy": "Copiar texto",
+      "copied": "Texto copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar. Seleccione el texto y cópielo manualmente.",
+      "proposalLabel": "Propuesta para {field}",
+      "length": {
+        "one": "{count} carácter",
+        "other": "{count} caracteres"
+      }
+    },
+    "competency": {
+      "competencyHelp": "Sin asistencia de IA."
+    },
+    "keywords": {
+      "placeholder": "Escriba y separe con coma…",
+      "help": "Se guardan como etiquetas individuales, sin duplicados.",
+      "remove": "Quitar palabra clave {keyword}"
+    },
+    "program": {
+      "ecommerceTitle": "6b. E-commerce",
+      "ecommerceSubtitle": "Disponibilidad comercial del curso",
+      "metadataTitle": "6c. Metadata",
+      "metadataSubtitle": "Texto libre · estructura pendiente de validación",
+      "metadataUpdatedAtHelp": "Independiente de la última modificación del curso.",
+      "metadataNotSaved": "Aún no se ha guardado metadata"
+    },
+    "attachments": {
+      "dropPrefix": "Arrastre archivos aquí o",
+      "browse": "seleccione desde su equipo",
+      "help": "Solo .doc, .docx o .pdf de hasta 10 MB cada uno.",
+      "listLabel": "Archivos adjuntos",
+      "empty": "Aún no hay archivos adjuntos.",
+      "uploading": "Subiendo archivos…",
+      "sizeKb": "{size} KB",
+      "sizeMb": "{size} MB",
+      "meta": "{size} · {date}",
+      "download": "Descargar {fileName}",
+      "delete": "Quitar {fileName}",
+      "confirmDelete": "¿Quitar «{fileName}» del curso? Esta acción no se puede deshacer.",
+      "deleted": "Adjunto eliminado.",
+      "uploaded": {
+        "one": "{count} archivo adjuntado.",
+        "other": "{count} archivos adjuntados."
+      },
+      "rejected": {
+        "file_type_not_allowed": "«{fileName}» no se adjuntó: solo se admiten archivos .doc, .docx o .pdf.",
+        "file_too_large": "«{fileName}» no se adjuntó: supera el máximo de 10 MB."
+      }
+    },
+    "review": {
+      "allComplete": "Todas las secciones obligatorias están completas",
+      "missing": {
+        "one": "Falta {count} campo para poder enviar",
+        "other": "Faltan {count} campos para poder enviar"
+      },
+      "complete": "Completo",
+      "pending": {
+        "one": "{count} campo por completar",
+        "other": "{count} campos por completar"
+      },
+      "attachments": {
+        "one": "{count} adjunto (opcional)",
+        "other": "{count} adjuntos (opcional)"
+      },
+      "goToSection": "Ir a la sección",
+      "keyDataTitle": "Datos clave del curso",
+      "keyDataSubtitle": "Verifique antes de enviar",
+      "infoTitle": "Qué ocurre al enviar",
+      "infoText": "El curso pasa a En desarrollo, Desarrollo Curricular recibe un correo y una notificación de escritorio, y usted ya no podrá editarlo.",
+      "blockedTitle": {
+        "one": "No se puede enviar: {count} campo requiere atención",
+        "other": "No se puede enviar: {count} campos requieren atención"
+      },
+      "blockedText": "Corríjalos en las secciones indicadas. Todo lo digitado se conservó.",
+      "blockedItem": "{field}: {message}",
+      "confirmTitle": "¿Enviar {course} a revisión?",
+      "confirmDescription": "El curso pasará a En desarrollo y ya no podrá editarlo. Desarrollo Curricular recibirá un correo y una notificación de escritorio.",
+      "confirm": "Enviar a revisión",
+      "closeDialog": "Cerrar"
+    },
+    "submitted": {
+      "documentTitle": "Curso enviado · Sistema de Gestión de Cursos",
+      "readOnly": "Solo lectura",
+      "meta": "Enviado {date} · {school}",
+      "alertTitle": "Curso enviado a revisión",
+      "alertText": "Desarrollo Curricular fue notificado. Le avisaremos por correo cuando sea aprobado. El curso ya no es editable.",
+      "viewDetail": "Ver detalle del curso",
+      "backToCourses": "Volver a Mis cursos"
+    }
+  },
+  "review": {
+    "inbox": {
+      "documentTitle": "Bandeja de revisión · Sistema de Gestión de Cursos",
+      "subtitle": "Cursos En desarrollo de todas las escuelas · del más antiguo al más reciente",
+      "count": {
+        "one": "{count} curso pendiente",
+        "other": "{count} cursos pendientes"
+      },
+      "filtersLabel": "Buscar y filtrar la bandeja",
+      "caption": "Cursos En desarrollo pendientes de revisión, del más antiguo al más reciente",
+      "columns": {
+        "submittedAt": "Enviado",
+        "waiting": "En espera"
+      },
+      "waitingToday": "Hoy",
+      "waitingDays": {
+        "one": "{count} día",
+        "other": "{count} días"
+      },
+      "review": "Revisar",
+      "paginationLabel": "Paginación de la bandeja",
+      "cardsLabel": "Cursos pendientes de revisión",
+      "emptyTitle": "No hay cursos pendientes de revisión",
+      "emptyDescription": "Los cursos que envíen las escuelas aparecerán aquí."
+    },
+    "course": {
+      "documentTitle": "Revisión de curso · Sistema de Gestión de Cursos",
+      "title": "Revisión de curso",
+      "submittedMeta": "{school} · Enviado por {author} · {submittedAt}"
+    },
+    "code": {
+      "title": "Código del curso",
+      "registeredLabel": "Registrado por la Dirección de Escuela",
+      "notValidated": "Sin validar",
+      "validated": "Validado",
+      "correct": "Corregir",
+      "validate": "Validar código",
+      "requestedTitle": "La Dirección de Escuela solicitó el código",
+      "requestedText": "Genere el siguiente código disponible con el prefijo de la escuela y ajústelo si es necesario.",
+      "generate": "Generar código",
+      "newCode": "Nuevo código",
+      "proposedCode": "Código propuesto",
+      "formatHint": "Formato PREFIJO-NÚMERO, único (por ejemplo, SOFT-102). Se registrará quién y cuándo cambió el código.",
+      "save": "Guardar código",
+      "validatedNotice": "Código validado.",
+      "savedNotice": "Código guardado y validado."
+    },
+    "decision": {
+      "title": "Decisión",
+      "approve": "Aprobar curso",
+      "approveHint": "Valide el código para habilitar la aprobación.",
+      "productionHint": "\"Pasar a En producción\" cuando el curso empiece a ofertarse.",
+      "notInReview": "Este curso ya no está en revisión."
+    },
+    "approve": {
+      "title": "¿Aprobar {course}?",
+      "description": "El estado cambiará a Aprobado y se registrarán su usuario y la fecha. Se avisará a la Dirección de la Escuela y a Vicerrectoría para la transcripción a Power Campus."
+    },
+    "approved": {
+      "title": "Curso aprobado",
+      "text": "Se registraron su usuario y la fecha ({date}). El sistema avisa a la Dirección de la Escuela y a Vicerrectoría."
+    },
+    "error": {
+      "title": "No se pudo aprobar el curso",
+      "text": "El curso conserva su estado anterior: no quedó aprobado a medias.",
+      "retry": "Reintentar aprobación"
+    }
+  },
+  "reports": {
+    "readOnly": "Solo lectura",
+    "calculatedAt": "Calculado al momento de la consulta",
+    "noExport": "Sin exportación",
+    "updated": "Reporte actualizado",
+    "scrollHint": "Desplace horizontalmente para ver todas las columnas →",
+    "requiredNote": "Los campos marcados con * son obligatorios.",
+    "errorTitle": "No pudimos cargar el reporte",
+    "errorDescription": "Revise su conexión. Los filtros se conservaron.",
+    "notRunTitle": "Consulta no ejecutada",
+    "tabs": {
+      "label": "Tipos de reporte",
+      "production": "Producción",
+      "history": "Histórico y comparativo",
+      "historyLabel": "Tipo de reporte histórico",
+      "period": "Por período",
+      "comparison": "Comparativo"
+    },
+    "events": {
+      "created": "Creados",
+      "approved": "Aprobados",
+      "deactivated": "Inactivados"
+    },
+    "production": {
+      "documentTitle": "Reporte de producción · Sistema de Gestión de Cursos",
+      "title": "Producción de cursos",
+      "filtersLabel": "Filtrar reporte de producción",
+      "schoolFilter": "Escuela:",
+      "programFilter": "Carrera:",
+      "allOption": "Todas",
+      "programFilterPending": "Filtro por carrera: relación curso–carrera pendiente de validar",
+      "schoolLocked": "El filtro de escuela está fijo para su rol.",
+      "applyFilters": "Aplicar filtros",
+      "courses": "Cursos",
+      "shareOfTotal": "{percent} del total",
+      "schoolCount": {
+        "one": "{count} escuela",
+        "other": "{count} escuelas"
+      },
+      "courseCount": {
+        "one": "Total: {count} curso",
+        "other": "Total: {count} cursos"
+      },
+      "byStatusTitle": "Cursos por estado",
+      "tableTitle": "Cursos por escuela y estado",
+      "bySchoolTitle": "Por escuela",
+      "school": "Escuela",
+      "total": "Total",
+      "institutionalTotal": "Total institucional",
+      "emptyTitle": "No hay cursos para mostrar",
+      "emptyDescription": "Aún no hay cursos registrados con el filtro seleccionado."
+    },
+    "history": {
+      "documentTitle": "Reporte histórico por período · Sistema de Gestión de Cursos",
+      "title": "Histórico y comparativo",
+      "filtersTitle": "Período del reporte",
+      "from": "Desde",
+      "to": "Hasta",
+      "apply": "Aplicar",
+      "inPeriod": "En el período",
+      "chartTitle": "Creados, aprobados e inactivados",
+      "inactiveNote": "Los cursos Inactivos se cuentan en el período en que se crearon o aprobaron.",
+      "monthlyTable": "Ver tabla de datos por mes",
+      "caption": "Cursos creados, aprobados e inactivados por mes",
+      "month": "Mes",
+      "emptyTitle": "Sin movimientos en el período",
+      "emptyDescription": "No se crearon, aprobaron ni inactivaron cursos entre las fechas elegidas.",
+      "notRunDescription": "Corrija el rango de fechas para ver los resultados."
+    },
+    "comparison": {
+      "documentTitle": "Reporte comparativo · Sistema de Gestión de Cursos",
+      "title": "Histórico y comparativo",
+      "filtersTitle": "Meses a comparar",
+      "month": "Mes",
+      "yearA": "Año A",
+      "yearB": "Año B",
+      "sameYear": "Elija dos años distintos.",
+      "compare": "Comparar",
+      "versus": "{a} vs. {b}",
+      "caption": "Comparativo de {a} y {b}",
+      "tableSubtitle": "Valores lado a lado con su diferencia",
+      "metric": "Métrica",
+      "difference": "Diferencia",
+      "chartTitle": "Comparación visual",
+      "chartSubtitle": "Año A vs. Año B",
+      "emptyTitle": "Sin movimientos en los meses comparados",
+      "emptyDescription": "No se crearon, aprobaron ni inactivaron cursos en ninguno de los dos meses.",
+      "notRunDescription": "Elija dos años distintos para comparar."
+    }
+  },
   "shell": {
     "languageRemembered": "Se recuerda su preferencia.",
     "role": "Rol",
@@ -592,5 +1177,105 @@
     "compactNav": "Principal compacta",
     "topBar": "Barra superior",
     "breadcrumb": "Ruta de navegación"
+  },
+  "home": {
+    "documentTitle": "Inicio · Sistema de Gestión de Cursos",
+    "updated": "Resumen actualizado",
+    "errorTitle": "No pudimos cargar el resumen",
+    "errorDescription": "Revise su conexión e intente de nuevo.",
+    "notAvailable": "—",
+    "allSchools": "Todas las escuelas",
+    "coursesRegistered": "Cursos registrados",
+    "approvedMeta": "Pendientes de pasar a producción",
+    "offered": "Ofertándose",
+    "viewAll": "Ver todos",
+    "productionReport": "Reporte de producción",
+    "chart": {
+      "caption": "Gráfico con valores rotulados; la tabla de datos presenta la misma información.",
+      "showTable": "Ver tabla de datos",
+      "schoolsTitle": "Cursos por estado y escuela",
+      "schoolsSubtitle": "Cantidad actual por escuela",
+      "schoolSummary": {
+        "one": "{school}: {count} curso",
+        "other": "{school}: {count} cursos"
+      },
+      "monthSummary": "{month}: {count}"
+    },
+    "admin": {
+      "subtitle": "Resumen al momento de la consulta",
+      "users": "Usuarios",
+      "directorCount": {
+        "one": "{count} director de escuela",
+        "other": "{count} directores de escuela"
+      },
+      "inReview": "En revisión",
+      "inReviewMeta": "Cursos en estado En desarrollo",
+      "programCount": {
+        "one": "{count} carrera",
+        "other": "{count} carreras"
+      },
+      "quickLinks": "Accesos rápidos",
+      "newUser": "Registrar usuario",
+      "csvImport": "Importar CSV de catálogos",
+      "schoolsAndPrograms": "Escuelas y carreras"
+    },
+    "director": {
+      "greeting": "Hola, {name}",
+      "scope": "{school} · solo cursos de su escuela",
+      "draftMeta": "Pendientes de enviar a revisión",
+      "inDevelopmentMeta": "En revisión por Desarrollo Curricular",
+      "draftsTitle": "Continuar donde lo dejó",
+      "draftsSubtitle": "Borradores ordenados por último guardado",
+      "progress": "Progreso",
+      "lastSaved": "Último guardado",
+      "progressLabel": "Obligatorios completos de {course}",
+      "continue": "Continuar",
+      "noDraftsTitle": "No tiene borradores pendientes",
+      "noDraftsDescription": "Los cursos que guarde como borrador aparecerán aquí."
+    },
+    "curriculum": {
+      "subtitle": "Revisión institucional de cursos",
+      "openInbox": "Abrir bandeja",
+      "pending": "Pendientes de revisión",
+      "oldest": "Envío más antiguo",
+      "codePending": "Código pendiente",
+      "codePendingMeta": "Solicitado por los directores",
+      "nextTitle": "Próximos en la bandeja",
+      "nextSubtitle": "Del más antiguo al más reciente",
+      "viewInbox": "Ver bandeja",
+      "caption": "Próximos cursos en la bandeja de revisión, del más antiguo al más reciente"
+    },
+    "rector": {
+      "documentTitle": "Producción institucional · Sistema de Gestión de Cursos",
+      "title": "Producción institucional",
+      "viewReports": "Ver reportes",
+      "approvedYear": "Aprobados {year}",
+      "monthRange": "{from} – {to}",
+      "inactive": "Inactivos",
+      "inactiveMeta": "Conservan su historial",
+      "productionTitle": "Producción por escuela",
+      "productionSubtitle": "Cursos por estado",
+      "approvedByMonth": "Aprobados por mes · {year}",
+      "approvedSubtitle": "Cursos que pasaron a Aprobado",
+      "approvedColumn": "Aprobados",
+      "month": "Mes",
+      "noApproved": "Aún no hay cursos aprobados este año"
+    },
+    "viceRector": {
+      "documentTitle": "Cursos aprobados recientes · Sistema de Gestión de Cursos",
+      "title": "Cursos aprobados recientes",
+      "transcription": "Para transcripción manual a Power Campus",
+      "week": "Aprobados (7 días)",
+      "since": "Desde el {date}",
+      "month": "Aprobados este mes",
+      "recentTitle": "Aprobados recientes",
+      "recentSubtitle": "Cursos en estado Aprobado, del más reciente al más antiguo",
+      "caption": "Cursos aprobados recientes con su Nombre en Power Campus",
+      "viewDetail": "Ver detalle",
+      "noApprovedTitle": "No hay cursos en estado Aprobado",
+      "noApprovedDescription": "Los cursos que apruebe Desarrollo Curricular aparecerán aquí.",
+      "manualTitle": "Sin integración con Power Campus",
+      "manualDescription": "La transcripción es manual y se realiza fuera del sistema."
+    }
   }
 }
