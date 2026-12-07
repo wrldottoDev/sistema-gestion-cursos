@@ -324,6 +324,263 @@
       "backToList": "Back to Users"
     }
   },
+  "catalogs": {
+    "index": {
+      "documentTitle": "Catalogs · Course Management System",
+      "title": "Master catalogs",
+      "subtitle": "Standardized values used by the course forms",
+      "importCsv": "Import CSV",
+      "open": "Open",
+      "modeManual": "Manual",
+      "modeManualCsv": "Manual + CSV",
+      "modeFixed": "Fixed"
+    },
+    "nav": {
+      "title": "Catalogs"
+    },
+    "count": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "list": {
+      "searchLabel": "Search the catalog",
+      "search": "Search by code or name",
+      "searchByName": "Search by name",
+      "schoolFilter": "School:",
+      "allSchools": "All",
+      "applyFilters": "Apply filters",
+      "columns": {
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "school": "School",
+        "protection": "Protection"
+      },
+      "noDescription": "No description",
+      "summary": "Showing {from}–{to} of {total}",
+      "paginationLabel": "Catalog pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "editItem": "Edit {name}",
+      "deleteItem": "Delete {name}",
+      "systemOption": "System option",
+      "systemProtected": "Always available · cannot be deleted",
+      "emptyTitle": "This catalog has no items yet",
+      "emptyDescription": "Use the register button to add the first one.",
+      "noResultsTitle": "No items match",
+      "noResultsDescription": "The search ignores case and accents.",
+      "errorTitle": "We could not load the catalog",
+      "errorDescription": "Check your connection. Your search was kept."
+    },
+    "form": {
+      "description": "The item becomes available in the course forms right away.",
+      "code": "Code",
+      "name": "Name",
+      "descriptionField": "Description",
+      "school": "School",
+      "optional": "(optional)",
+      "autoCode": "Generated automatically",
+      "schoolCodeHelp": "2 to 5 uppercase letters. It is the prefix of the course codes (for example, SOFT-101).",
+      "close": "Close"
+    },
+    "created": "Item registered.",
+    "updated": "Changes saved.",
+    "deleted": "Item deleted.",
+    "delete": {
+      "title": "Delete “{name}”?",
+      "description": "It will no longer be offered in the forms. This action cannot be undone.",
+      "blockedTitle": "“{name}” cannot be deleted",
+      "blockedDescription": "Only items that no course, user or degree program uses can be deleted.",
+      "codeLine": "Code {code}",
+      "inUse": {
+        "one": "Used by {count} record",
+        "other": "Used by {count} records"
+      }
+    },
+    "fixed": {
+      "hintTitle": "Fixed system catalog",
+      "hintText": "It cannot be deleted or renamed: the system depends on these values.",
+      "protected": "Fixed · cannot be deleted"
+    },
+    "items": {
+      "schools": {
+        "title": "Schools",
+        "documentTitle": "Schools · Course Management System",
+        "subtitle": "The code is unique",
+        "summary": "Code and name",
+        "register": "Register school",
+        "edit": "Edit school",
+        "caption": "Registered schools",
+        "hintTitle": "School code = course code prefix",
+        "hintText": "Example: SOFT-101. The Director of each school is assigned from Users."
+      },
+      "degreePrograms": {
+        "title": "Degree programs",
+        "documentTitle": "Degree programs · Course Management System",
+        "subtitle": "Each degree program belongs to a school and appears in the report filters",
+        "summary": "Code, name and school",
+        "register": "Register degree program",
+        "edit": "Edit degree program",
+        "caption": "Registered degree programs"
+      },
+      "sfiaAreas": {
+        "title": "SFIA areas",
+        "documentTitle": "SFIA areas · Course Management System",
+        "subtitle": "Manual entry or CSV",
+        "summary": "Auto-numbered, name and description",
+        "register": "Register SFIA area",
+        "edit": "Edit SFIA area",
+        "caption": "Registered SFIA areas",
+        "hintTitle": "Auto-numbered code · optional description",
+        "hintText": "The system generates the code on registration. The SFIA area is optional in the course."
+      },
+      "topics": {
+        "title": "Topics",
+        "documentTitle": "Topics · Course Management System",
+        "subtitle": "Manual entry or CSV",
+        "summary": "Auto-numbered, name and description",
+        "register": "Register topic",
+        "edit": "Edit topic",
+        "caption": "Registered topics",
+        "hintTitle": "Auto-numbered code · optional description",
+        "hintText": "The system generates the code on registration. The topic is optional in the course."
+      },
+      "learningMethodologies": {
+        "title": "Learning methodologies",
+        "documentTitle": "Learning methodologies · Course Management System",
+        "subtitle": "Code, name and description are required",
+        "summary": "Code, name and description",
+        "register": "Register methodology",
+        "edit": "Edit methodology",
+        "caption": "Registered learning methodologies"
+      },
+      "certifyingBodies": {
+        "title": "Certifying bodies",
+        "documentTitle": "Certifying bodies · Course Management System",
+        "subtitle": "Unique code and name · manual entry or CSV",
+        "summary": "Code and name",
+        "register": "Register certifying body",
+        "edit": "Edit certifying body",
+        "caption": "Registered certifying bodies"
+      },
+      "certifications": {
+        "title": "Certifications",
+        "documentTitle": "Certifications · Course Management System",
+        "subtitle": "Unique name · always includes “None”",
+        "summary": "Name · includes “None”",
+        "register": "Register certification",
+        "edit": "Edit certification",
+        "caption": "Registered certifications",
+        "hintTitle": "Certification and certifying body",
+        "hintText": "If the course has a certification other than “None”, the certifying body is required on submission."
+      },
+      "courseStatuses": {
+        "title": "Course statuses",
+        "documentTitle": "Course statuses · Course Management System",
+        "subtitle": "Approval flow · managed by the system",
+        "summary": "Flow of 5 statuses",
+        "caption": "System course statuses"
+      },
+      "complexityLevels": {
+        "title": "Complexity levels",
+        "documentTitle": "Complexity levels · Course Management System",
+        "subtitle": "Managed by the system",
+        "summary": "5 system values",
+        "caption": "System complexity levels"
+      },
+      "modalities": {
+        "title": "Modalities",
+        "documentTitle": "Modalities · Course Management System",
+        "subtitle": "Managed by the system",
+        "summary": "Ways of delivering the course",
+        "caption": "System modalities"
+      },
+      "currencies": {
+        "title": "Currency",
+        "documentTitle": "Currency · Course Management System",
+        "subtitle": "Managed by the system",
+        "summary": "Colones and dollars",
+        "caption": "System currencies"
+      }
+    }
+  },
+  "csvImport": {
+    "documentTitle": "Import CSV · Course Management System",
+    "title": "Import CSV",
+    "subtitle": "Bulk load of SFIA areas, Topics and Certifying bodies · all or nothing",
+    "steps": {
+      "select": "Select",
+      "validate": "Validate",
+      "result": "Result",
+      "done": "(completed)",
+      "current": "(current step)",
+      "upcoming": "(pending)"
+    },
+    "target": {
+      "title": "1. Target catalog",
+      "subtitle": "Choose where the items will be created",
+      "legend": "Target catalog",
+      "headersNameDescription": "Headers: nombre,descripcion",
+      "headersCodeName": "Headers: codigo,nombre"
+    },
+    "file": {
+      "title": "2. File",
+      "subtitle": ".csv file in UTF-8 · 1 MB maximum · up to 1,000 rows",
+      "formatTitle": "Required format",
+      "formatHelp": "First row with the exact headers \"{headers}\". If a row has an error, the whole load is rejected; duplicates are skipped and reported.",
+      "dropText": "Drag the file here or",
+      "browse": "select it from your device",
+      "help": ".csv file · UTF-8 · 1 MB maximum",
+      "size": "{size} KB",
+      "remove": "Remove file {name}"
+    },
+    "submit": "Validate and import",
+    "validating": "Validating the file…",
+    "rejected": {
+      "title": "Load rejected · no records were imported",
+      "description": {
+        "one": "The file has {count} error. Fix it and upload it again: the import is all or nothing.",
+        "other": "The file has {count} errors. Fix them and upload it again: the import is all or nothing."
+      },
+      "errorsTitle": "Errors found",
+      "caption": "Errors by row of the file",
+      "columns": {
+        "row": "Row",
+        "column": "Column",
+        "error": "Error"
+      },
+      "wholeFile": "File",
+      "chooseAnother": "Choose another file"
+    },
+    "errors": {
+      "header": "The headers \"{expected}\" were expected.",
+      "columns": "The row must have {expected} columns.",
+      "encoding": "The file must be encoded in UTF-8.",
+      "malformed": "The file is not a valid CSV."
+    },
+    "result": {
+      "title": "Import completed",
+      "description": {
+        "one": "{count} item was imported into the {catalog} catalog.",
+        "other": "{count} items were imported into the {catalog} catalog."
+      },
+      "imported": "Imported",
+      "importedMeta": "New items",
+      "duplicates": "Duplicates skipped",
+      "duplicatesMeta": "Already existed or repeated in the file",
+      "duplicatesTitle": "Rows skipped as duplicates",
+      "duplicatesSubtitle": "They do not stop the load",
+      "duplicatesCaption": "Rows skipped because of a duplicate value",
+      "columns": {
+        "row": "Row",
+        "value": "Value",
+        "reason": "Reason"
+      },
+      "duplicateReason": "Duplicate",
+      "importAnother": "Import another file",
+      "viewCatalog": "View catalog"
+    }
+  },
   "shell": {
     "languageRemembered": "Your preference is remembered.",
     "role": "Role",
