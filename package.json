@@ -1,6 +1,6 @@
 {
   "name": "sistema-gestion-cursos",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Sistema de Gestión y Estandarización de Cursos de la Universidad CENFOTEC.",
   "main": "backend/src/server.js",
   "directories": {
