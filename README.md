@@ -4,7 +4,7 @@
 
 **Plataforma institucional para registrar, revisar, aprobar y consultar el catálogo de cursos de la Universidad CENFOTEC.**
 
-[![Estado](https://img.shields.io/badge/estado-planificaci%C3%B3n%20%2F%20especificaci%C3%B3n-orange?style=flat-square)](#-estado-actual-del-proyecto)
+[![Estado](https://img.shields.io/badge/estado-iteraci%C3%B3n%202%20entregada-brightgreen?style=flat-square)](#-estado-actual-del-proyecto)
 [![Tipo](https://img.shields.io/badge/tipo-proyecto%20acad%C3%A9mico-blue?style=flat-square)](#-equipo-de-desarrollo)
 [![Universidad](https://img.shields.io/badge/Universidad-CENFOTEC-003366?style=flat-square)](https://www.ucenfotec.ac.cr/)
 [![Metodología](https://img.shields.io/badge/metodolog%C3%ADa-Scrum%20%2B%20Jira-0052CC?style=flat-square&logo=jira&logoColor=white)](#-metodología-de-trabajo)
@@ -12,8 +12,8 @@
 
 </div>
 
-> [!IMPORTANT]
-> Este repositorio se encuentra en **etapa de planificación y especificación**. Todo lo descrito a continuación corresponde al **alcance previsto** del sistema, no a funcionalidad ya implementada.
+> [!NOTE]
+> Proyecto Integrador I · Universidad CENFOTEC · 2026. Esta es la **versión final de la Iteración 2**: frontend con Bootstrap, API con Node.js y Express, y persistencia en MongoDB Atlas. El detalle de lo implementado está en [Estado actual del proyecto](#-estado-actual-del-proyecto).
 
 ---
 
@@ -52,7 +52,7 @@ Actualmente parte de esa información se maneja mediante documentos, formularios
 
 Existen **cinco roles fijos y predefinidos**. Cada usuario posee exactamente un rol y **no existe auto-registro**: el Administrador registra a los usuarios.
 
-| Rol | Responsabilidades previstas | Alcance de consulta |
+| Rol | Responsabilidades | Alcance de consulta |
 |---|---|---|
 | 🛠️ **Administrador** | Registra usuarios, asigna roles y administra catálogos | Acceso general al sistema |
 | 📋 **Desarrollo Curricular** | Consulta cursos enviados a revisión, revisa la información, verifica y corrige el código oficial del curso, aprueba cursos | Cursos enviados a revisión |
@@ -82,7 +82,7 @@ El registro de un curso puede iniciarse con un mínimo de tres datos — **Escue
 
 ---
 
-## ✨ Principales funcionalidades previstas
+## ✨ Principales funcionalidades
 
 ### 🔐 Autenticación y usuarios
 - Inicio de sesión mediante correo y contraseña.
@@ -90,7 +90,7 @@ El registro de un curso puede iniciarse con un mínimo de tres datos — **Escue
 - Registro de usuarios y asignación de roles a cargo del Administrador.
 
 <details>
-<summary><strong>Reglas previstas para la contraseña</strong></summary>
+<summary><strong>Reglas de la contraseña</strong></summary>
 
 <br>
 
@@ -198,7 +198,7 @@ El desarrollo se plantea en dos iteraciones con alcances tecnológicos distintos
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-| Elemento | Uso previsto |
+| Elemento | Uso |
 |---|---|
 | HTML semántico | Estructura de la interfaz |
 | CSS responsive | Presentación y adaptabilidad |
@@ -216,7 +216,7 @@ Alcance principal: registro, autenticación básica, roles, creación y modifica
 ![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
-| Elemento | Uso previsto |
+| Elemento | Uso |
 |---|---|
 | Bootstrap | Componentes e interfaz |
 | Node.js | Backend |
@@ -227,11 +227,11 @@ Alcance principal: registro, autenticación básica, roles, creación y modifica
 | Correos y notificaciones | Comunicación del flujo |
 | Gemini | Sugerencias asistidas |
 | Reportes y filtros | Consulta institucional e histórica |
-| Python | Integración indicada en los requerimientos académicos de la Iteración 2; **su propósito exacto aún no está definido** |
+| Python | Lectura de los archivos CSV de la carga masiva de catálogos (RF-017) |
 
 ---
 
-## 🔌 Integraciones previstas
+## 🔌 Integraciones
 
 | Integración | Propósito |
 |---|---|
@@ -240,7 +240,7 @@ Alcance principal: registro, autenticación básica, roles, creación y modifica
 | **Correo electrónico** | Notificaciones en HTML con identidad institucional |
 | **Notificaciones del sistema operativo** | Avisos de escritorio |
 | **Power Campus** | Registro realizado **manualmente** por Vicerrectoría tras la aprobación; no es una integración automática |
-| **Python** | Integración requerida en la Iteración 2; propósito aún sin definir |
+| **Python** | Lee y entrega como JSON los archivos CSV de Áreas SFIA, Temáticas y Casas certificadoras; el servidor revalida cada fila antes de guardar (RF-017) |
 
 ### Sobre Gemini
 
@@ -309,28 +309,89 @@ gantt
 | Valentina Cristancho | Calidad |
 | Sebastian Fernandez | Administración |
 
-> Los roles específicos de Scrum aún no han sido asignados.
+Curso: **Proyecto Integrador I** · Universidad CENFOTEC · 2026.
+
+| Integrante | Módulo de la Iteración 2 |
+|---|---|
+| Otoniel González | Núcleo de la API, sesiones, inicio de sesión, usuarios, avisos e interfaz común (SGC-220) |
+| Valentina Cristancho | Catálogos e importación CSV con Python (SGC-221) |
+| Sebastian Fernandez | Cursos, revisión, aprobación y reportes (SGC-228) |
 
 ---
 
 ## 🚦 Estado actual del proyecto
 
-El proyecto se encuentra en **planificación y especificación**, con la preparación del **Product Backlog** en curso.
+La Iteración 2 está implementada de punta a punta: frontend (HTML, CSS, Bootstrap 5.3 y ES Modules), API REST con Node.js y Express, y persistencia en MongoDB.
 
 | Ámbito | Estado |
 |---|---|
-| Definición de requerimientos | En elaboración |
-| Product Backlog (Epics y User Stories) | En preparación |
-| Estimación y priorización | En preparación |
-| Interfaz visual (HTML, CSS y Bootstrap 5.3, Iteración 2) | Implementada: 59 páginas estáticas con datos ficticios ([matriz de cobertura visual](docs/MATRIZ-COBERTURA-VISUAL.md)) |
-| Lógica JavaScript, API, backend y MongoDB | No iniciados |
+| Autenticación (correo y contraseña, Google), sesiones, roles y cierre de sesión | Implementado |
+| Usuarios, catálogos e importación CSV | Implementado |
+| Cursos (formulario de 8 pasos, adjuntos, Gemini), revisión, aprobación, producción e inactivación | Implementado |
+| Reportes, tableros de inicio por rol, avisos, idiomas español e inglés | Implementado |
+| Contrato de la API | [`docs/api/openapi.yaml`](docs/api/openapi.yaml) |
+| Pruebas | Unitarias e integración (`node:test`) y E2E (Playwright) |
 
-Ninguna de las funcionalidades descritas en este documento funciona todavía: la interfaz se ve, pero no valida, no guarda ni consulta datos.
+Google, Gemini y el correo necesitan sus claves en `.env`. Sin ellas, la aplicación funciona y esas opciones muestran "no disponible".
 
-Para ver la interfaz, sirva la carpeta `frontend/` como raíz y abra `http://localhost:8080/`:
+### Cómo ejecutarlo
+
+Requisitos: Node.js 24 o superior, Python 3 (carga CSV; ruta en `PYTHON_BIN`) y una base MongoDB (Atlas o local).
 
 ```bash
-python3 -m http.server 8080 --directory frontend
+npm ci
+cp .env.example .env              # complete MONGODB_URI, SESSION_SECRET y SEED_USER_PASSWORD
+npm run db:migrate                # colecciones, validadores e índices
+npm run db:seed                   # usuarios, catálogos y cursos de prueba
+npm run dev                       # http://localhost:3000
+```
+
+Los usuarios de prueba están en `backend/src/db/seeds/`; todos usan la contraseña `SEED_USER_PASSWORD`:
+
+| Rol | Correo |
+|---|---|
+| Administrador | `admin@ucenfotec.ac.cr` |
+| Desarrollo Curricular | `curricular@ucenfotec.ac.cr` |
+| Rectoría | `rectoria@ucenfotec.ac.cr` |
+| Vicerrectoría | `vicerrectoria@ucenfotec.ac.cr` |
+| Director de Escuela | `direccion.soft@ucenfotec.ac.cr`, `direccion.ciber@ucenfotec.ac.cr` |
+
+### Pruebas
+
+```bash
+npm test                          # unitarias e integración; MongoDB en 127.0.0.1:27018 (o TEST_MONGODB_URI)
+npm run test:e2e                  # flujos completos en el navegador (Playwright)
+```
+
+Para MongoDB local de prueba: `docker run -d --name sgc-mongo-test -p 127.0.0.1:27018:27017 mongo:8.2`.
+Las pruebas E2E recrean la base `sgc_e2e` y usan Google Chrome. Con otro navegador basado en Chromium, indique su ruta en `E2E_BROWSER_PATH`.
+
+---
+
+## 🗂️ Estructura del proyecto
+
+```text
+backend/
+  src/
+    app.js, server.js     # aplicación Express y arranque
+    config/               # variables de entorno
+    db/                   # migraciones y semillas
+    integrations/         # Google, Gemini, correo y Python
+    lib/                  # errores, entradas, contraseñas, logger
+    middlewares/          # seguridad, origen, subida de archivos, errores
+    modules/              # auth, users, catalogs, courses, reports, notifications
+  scripts/python/         # process_csv.py (carga CSV)
+  test/                   # pruebas unitarias e integración (node:test)
+frontend/
+  index.html              # inicio de sesión
+  pages/                  # vistas HTML
+  js/                     # core/, features/ y pages/ (ES Modules)
+  css/, i18n/, img/       # estilos, diccionarios es/en e imágenes
+  fonts/, vendor/         # tipografías y Bootstrap 5.3 local
+shared/                   # constantes y reglas de validación comunes
+e2e/                      # pruebas de punta a punta (Playwright)
+docs/                     # ERS, diseño, estándares, ADR y OpenAPI
+wireframes/               # prototipos y Design System
 ```
 
 ---
@@ -355,6 +416,8 @@ Los documentos del proyecto se enlazarán en esta sección conforme se elaboren.
 | [Documento de Diseño 1](<docs/Documento Diseno Iteración 1.docx>) | Entregado |
 | [Documento de Diseño 2](<docs/Documento Diseno Iteración 2.pdf>) ([DOCX editable](<docs/Documento Diseno Iteración 2.docx>)) | Versión para entrega (15 nov 2026) |
 | [Matriz de cobertura visual](docs/MATRIZ-COBERTURA-VISUAL.md) | Vigente |
+| [Contrato de la API (OpenAPI 3.1)](docs/api/openapi.yaml) | Vigente |
+| [Integraciones externas](docs/INTEGRACIONES.md) | Vigente |
 | [Casos de prueba de la Iteración 1](<docs/Casos de prueba Iteración 1.pdf>) | Entregado |
 | Otros documentos | Pendiente |
 | [Estándares de ingeniería](docs/standards/README.md) y [guía de contribución](CONTRIBUTING.md) | Vigente (v1.0.0) |

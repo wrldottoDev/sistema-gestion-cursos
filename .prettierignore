@@ -6,3 +6,6 @@ wireframes/
 
 # Distribuciones de terceros copiadas sin modificar (PV-04).
 frontend/vendor/
+
+# Caché local de herramientas de diseño.
+.impeccable/

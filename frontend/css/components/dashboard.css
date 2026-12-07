@@ -13,6 +13,7 @@
 .kpi-card {
   display: grid;
   grid-template-columns: 1fr auto;
+  align-content: start; /* el valor queda alineado aunque la etiqueta ocupe dos líneas */
   gap: var(--space-1) var(--space-3);
   padding: var(--space-5) var(--space-6);
   border-radius: var(--radius-xl);
