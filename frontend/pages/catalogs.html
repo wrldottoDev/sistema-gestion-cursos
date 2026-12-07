@@ -3,13 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Catálogos · Sistema de Gestión de Cursos</title>
+    <title data-i18n="catalogs.index.documentTitle">Catálogos · Sistema de Gestión de Cursos</title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/catalogs.page.js"></script> (K-01, RF-010) -->
+    <script type="module" src="/js/pages/catalogs.page.js"></script>
+    <!-- K-01 · RF-010 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
@@ -31,7 +34,7 @@
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">Catálogos</p>
+        <p class="app-mobilebar__title" aria-hidden="true" data-i18n="nav.catalogs">Catálogos</p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
@@ -241,8 +244,12 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/home-admin.html">Inicio</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Catálogos</li>
+              <li class="breadcrumb-item">
+                <a href="/" data-i18n="nav.home">Inicio</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page" data-i18n="nav.catalogs">
+                Catálogos
+              </li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
@@ -368,18 +375,21 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-i18n="catalogs.index.title"
+              >
                 Catálogos maestros
               </h1>
-              <p class="page-header__subtitle">
-                Valores estandarizados que usan los formularios de curso (RN-05)
+              <p class="page-header__subtitle" data-i18n="catalogs.index.subtitle">
+                Valores estandarizados que usan los formularios de curso
               </p>
             </div>
             <div class="page-header__actions">
               <a class="btn btn-outline-primary" href="/pages/csv-import.html"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-upload"></use></svg
-                >Importar CSV</a
+                ><span data-i18n="catalogs.index.importCsv">Importar CSV</span></a
               >
             </div>
           </div>
@@ -392,14 +402,30 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-building-2"></use></svg
                     ></span>
-                    <span class="tag tag--outline">Manual</span>
+                    <span class="tag tag--outline" data-i18n="catalogs.index.modeManual"
+                      >Manual</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Escuelas</h2>
-                  <p class="text-body-secondary small mb-0">Código, nombre, director</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.schools.title">
+                    Escuelas
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.schools.summary"
+                  >
+                    Código y nombre
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">7 elementos</p>
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="schools" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
                     <a class="btn btn-link btn-sm" href="/pages/catalog-schools.html"
-                      >Abrir<span class="visually-hidden"> Escuelas</span></a
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.schools.title"
+                        >Escuelas</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -413,14 +439,30 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-graduation-cap"></use></svg
                     ></span>
-                    <span class="tag tag--outline">Manual</span>
+                    <span class="tag tag--outline" data-i18n="catalogs.index.modeManual"
+                      >Manual</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Carreras</h2>
-                  <p class="text-body-secondary small mb-0">Código, nombre, escuela</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.degreePrograms.title">
+                    Carreras
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.degreePrograms.summary"
+                  >
+                    Código, nombre y escuela
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">18 elementos</p>
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="degree-programs" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
                     <a class="btn btn-link btn-sm" href="/pages/catalog-degree-programs.html"
-                      >Abrir<span class="visually-hidden"> Carreras</span></a
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.degreePrograms.title"
+                        >Carreras</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -434,14 +476,30 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-layers"></use></svg
                     ></span>
-                    <span class="tag tag--info">Manual + CSV</span>
+                    <span class="tag tag--info" data-i18n="catalogs.index.modeManualCsv"
+                      >Manual + CSV</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Áreas SFIA</h2>
-                  <p class="text-body-secondary small mb-0">Autonumérico, nombre, descripción</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.sfiaAreas.title">
+                    Áreas SFIA
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.sfiaAreas.summary"
+                  >
+                    Autonumérico, nombre y descripción
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">12 elementos</p>
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="sfia-areas" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
                     <a class="btn btn-link btn-sm" href="/pages/catalog-sfia-areas.html"
-                      >Abrir<span class="visually-hidden"> Áreas SFIA</span></a
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.sfiaAreas.title"
+                        >Áreas SFIA</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -455,14 +513,30 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-tag"></use></svg
                     ></span>
-                    <span class="tag tag--info">Manual + CSV</span>
+                    <span class="tag tag--info" data-i18n="catalogs.index.modeManualCsv"
+                      >Manual + CSV</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Temáticas</h2>
-                  <p class="text-body-secondary small mb-0">Autonumérico, nombre, descripción</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.topics.title">
+                    Temáticas
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.topics.summary"
+                  >
+                    Autonumérico, nombre y descripción
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">30 elementos</p>
-                    <a class="btn btn-link btn-sm" href="/pages/catalogs.html"
-                      >Abrir<span class="visually-hidden"> Temáticas</span></a
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="topics" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
+                    <a class="btn btn-link btn-sm" href="/pages/catalog-topics.html"
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.topics.title"
+                        >Temáticas</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -476,14 +550,35 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-book-open"></use></svg
                     ></span>
-                    <span class="tag tag--outline">Manual</span>
+                    <span class="tag tag--outline" data-i18n="catalogs.index.modeManual"
+                      >Manual</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Metodologías de aprendizaje</h2>
-                  <p class="text-body-secondary small mb-0">Código, nombre, descripción</p>
+                  <h2
+                    class="card-title mt-2 mb-0"
+                    data-i18n="catalogs.items.learningMethodologies.title"
+                  >
+                    Metodologías de aprendizaje
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.learningMethodologies.summary"
+                  >
+                    Código, nombre y descripción
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">8 elementos</p>
-                    <a class="btn btn-link btn-sm" href="/pages/catalogs.html"
-                      >Abrir<span class="visually-hidden"> Metodologías de aprendizaje</span></a
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="learning-methodologies" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
+                    <a class="btn btn-link btn-sm" href="/pages/catalog-learning-methodologies.html"
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span
+                        class="visually-hidden"
+                        data-i18n="catalogs.items.learningMethodologies.title"
+                        >Metodologías de aprendizaje</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -500,15 +595,34 @@
                     <span class="tag"
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-lock"></use></svg
-                      >Fijo</span
+                      ><span data-i18n="catalogs.index.modeFixed">Fijo</span></span
                     >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Niveles de complejidad</h2>
-                  <p class="text-body-secondary small mb-0">5 valores del sistema</p>
+                  <h2
+                    class="card-title mt-2 mb-0"
+                    data-i18n="catalogs.items.complexityLevels.title"
+                  >
+                    Niveles de complejidad
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.complexityLevels.summary"
+                  >
+                    5 valores del sistema
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">5 elementos</p>
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="complexity-levels" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
                     <a class="btn btn-link btn-sm" href="/pages/catalog-complexity-levels.html"
-                      >Abrir<span class="visually-hidden"> Niveles de complejidad</span></a
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span
+                        class="visually-hidden"
+                        data-i18n="catalogs.items.complexityLevels.title"
+                        >Niveles de complejidad</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -522,14 +636,35 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-badge-check"></use></svg
                     ></span>
-                    <span class="tag tag--info">Manual + CSV</span>
+                    <span class="tag tag--info" data-i18n="catalogs.index.modeManualCsv"
+                      >Manual + CSV</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Casas certificadoras</h2>
-                  <p class="text-body-secondary small mb-0">Código, nombre</p>
+                  <h2
+                    class="card-title mt-2 mb-0"
+                    data-i18n="catalogs.items.certifyingBodies.title"
+                  >
+                    Casas certificadoras
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.certifyingBodies.summary"
+                  >
+                    Código y nombre
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">9 elementos</p>
-                    <a class="btn btn-link btn-sm" href="/pages/catalogs.html"
-                      >Abrir<span class="visually-hidden"> Casas certificadoras</span></a
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="certifying-bodies" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
+                    <a class="btn btn-link btn-sm" href="/pages/catalog-certifying-bodies.html"
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span
+                        class="visually-hidden"
+                        data-i18n="catalogs.items.certifyingBodies.title"
+                        >Casas certificadoras</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -543,14 +678,30 @@
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-circle-check"></use></svg
                     ></span>
-                    <span class="tag tag--outline">Manual</span>
+                    <span class="tag tag--outline" data-i18n="catalogs.index.modeManual"
+                      >Manual</span
+                    >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Certificaciones</h2>
-                  <p class="text-body-secondary small mb-0">Nombre · incluye "No tiene"</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.certifications.title">
+                    Certificaciones
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.certifications.summary"
+                  >
+                    Nombre · incluye «No tiene»
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">14 elementos</p>
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="certifications" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
                     <a class="btn btn-link btn-sm" href="/pages/catalog-certifications.html"
-                      >Abrir<span class="visually-hidden"> Certificaciones</span></a
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.certifications.title"
+                        >Certificaciones</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -567,15 +718,68 @@
                     <span class="tag"
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-lock"></use></svg
-                      >Fijo</span
+                      ><span data-i18n="catalogs.index.modeFixed">Fijo</span></span
                     >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Estados de curso</h2>
-                  <p class="text-body-secondary small mb-0">Flujo de 5 estados</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.courseStatuses.title">
+                    Estados de curso
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.courseStatuses.summary"
+                  >
+                    Flujo de 5 estados
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">5 elementos</p>
-                    <a class="btn btn-link btn-sm" href="/pages/catalogs.html"
-                      >Abrir<span class="visually-hidden"> Estados de curso</span></a
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="course-statuses" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
+                    <a class="btn btn-link btn-sm" href="/pages/catalog-course-statuses.html"
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.courseStatuses.title"
+                        >Estados de curso</span
+                      ></a
+                    >
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li class="col">
+              <article class="card h-100">
+                <div class="card-body d-flex flex-column gap-2">
+                  <div class="d-flex align-items-start justify-content-between gap-2">
+                    <span class="icon-circle bg-body-secondary text-body-secondary"
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-globe"></use></svg
+                    ></span>
+                    <span class="tag"
+                      ><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="/img/icons.svg#i-lock"></use></svg
+                      ><span data-i18n="catalogs.index.modeFixed">Fijo</span></span
+                    >
+                  </div>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.modalities.title">
+                    Modalidades
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.modalities.summary"
+                  >
+                    Formas de impartir el curso
+                  </p>
+                  <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="modalities" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
+                    <a class="btn btn-link btn-sm" href="/pages/catalog-modalities.html"
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.modalities.title"
+                        >Modalidades</span
+                      ></a
                     >
                   </div>
                 </div>
@@ -592,33 +796,35 @@
                     <span class="tag"
                       ><svg class="icon" aria-hidden="true" focusable="false">
                         <use href="/img/icons.svg#i-lock"></use></svg
-                      >Fijo</span
+                      ><span data-i18n="catalogs.index.modeFixed">Fijo</span></span
                     >
                   </div>
-                  <h2 class="card-title mt-2 mb-0">Moneda</h2>
-                  <p class="text-body-secondary small mb-0">Colones, Dólares</p>
+                  <h2 class="card-title mt-2 mb-0" data-i18n="catalogs.items.currencies.title">
+                    Moneda
+                  </h2>
+                  <p
+                    class="text-body-secondary small mb-0"
+                    data-i18n="catalogs.items.currencies.summary"
+                  >
+                    Colones y dólares
+                  </p>
                   <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                    <p class="fw-medium mb-0">2 elementos</p>
-                    <a class="btn btn-link btn-sm" href="/pages/catalogs.html"
-                      >Abrir<span class="visually-hidden"> Moneda</span></a
+                    <p class="fw-medium mb-0">
+                      <span data-catalog-count="currencies" hidden
+                        ><span data-field="label"></span
+                      ></span>
+                    </p>
+                    <a class="btn btn-link btn-sm" href="/pages/catalog-currencies.html"
+                      ><span data-i18n="catalogs.index.open">Abrir</span>
+                      <span class="visually-hidden" data-i18n="catalogs.items.currencies.title"
+                        >Moneda</span
+                      ></a
                     >
                   </div>
                 </div>
               </article>
             </li>
           </ul>
-          <p class="view-note">
-            Temáticas, Metodologías de aprendizaje, Casas certificadoras, Estados de curso y Moneda
-            reutilizan el patrón de Áreas SFIA o de Niveles de complejidad; sus vistas propias no
-            tienen diseño independiente.
-          </p>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
         </main>
       </div>
 
@@ -630,7 +836,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-layout-dashboard"></use></svg></span
-              >Inicio</a
+              ><span data-i18n="nav.home">Inicio</span></a
             >
           </li>
           <li>
@@ -638,7 +844,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-user"></use></svg></span
-              >Usuarios</a
+              ><span data-i18n="nav.users">Usuarios</span></a
             >
           </li>
           <li>
@@ -646,7 +852,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-book-open"></use></svg></span
-              >Cursos</a
+              ><span data-i18n="nav.courses">Cursos</span></a
             >
           </li>
           <li>
@@ -654,7 +860,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-bell"></use></svg></span
-              >Avisos</a
+              ><span data-i18n="nav.notices">Avisos</span></a
             >
           </li>
         </ul>
