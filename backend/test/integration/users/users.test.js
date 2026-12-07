@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { ObjectId } from 'mongodb';
+import { createSchool } from '../../support/catalog-fixtures.js';
 import { createUser, createUsersOfEveryRole, validUserInput } from '../../support/fixtures.js';
 import { api, loginAs, startTestServer, TEST_PASSWORD } from '../../support/server.js';
 
@@ -20,6 +21,7 @@ describe('RF-003, RF-004 user registration', () => {
   before(async () => {
     server = await startTestServer();
     users = await createUsersOfEveryRole(server.db);
+    await createSchool(server.db, { _id: users.director.schoolId });
     cookie = await loginAs(server, users.admin);
   });
   after(() => server.close());
@@ -118,7 +120,10 @@ describe('RF-003, RF-004 user registration', () => {
 
     const created = await api(server, 'POST', '/users', {
       cookie,
-      body: validUserInput({ role: 'school_director', schoolId: new ObjectId().toString() }),
+      body: validUserInput({
+        role: 'school_director',
+        schoolId: (await createSchool(server.db)).id,
+      }),
     });
     assert.equal(created.status, 201);
   });
@@ -248,7 +253,7 @@ describe('RF-005, RF-007 user list, search and edition', () => {
     const targetCookie = await loginAs(server, target);
     const changed = await api(server, 'PATCH', `/users/${target.id}`, {
       cookie,
-      body: { role: 'school_director', schoolId: new ObjectId().toString() },
+      body: { role: 'school_director', schoolId: (await createSchool(server.db)).id },
     });
     assert.equal(changed.status, 200);
     assert.equal(changed.body.data.role, 'school_director');
@@ -275,6 +280,7 @@ describe('RF-006 user deletion and photo', () => {
   before(async () => {
     server = await startTestServer();
     users = await createUsersOfEveryRole(server.db);
+    await createSchool(server.db, { _id: users.director.schoolId });
     cookie = await loginAs(server, users.admin);
   });
   after(() => server.close());

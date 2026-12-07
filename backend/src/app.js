@@ -23,6 +23,11 @@ import { createUsersRepository } from './modules/users/users.repository.js';
 import { createUsersRouter } from './modules/users/users.routes.js';
 import { createUsersService } from './modules/users/users.service.js';
 // [imports:catalogs] Módulo de catálogos (SGC-221): sus imports van debajo de esta línea.
+import { createCsvProcessor } from './integrations/python-csv.js';
+import { createCatalogsController } from './modules/catalogs/catalogs.controller.js';
+import { createCatalogsRepository } from './modules/catalogs/catalogs.repository.js';
+import { createCatalogsRouter } from './modules/catalogs/catalogs.routes.js';
+import { createCatalogsService } from './modules/catalogs/catalogs.service.js';
 
 // [imports:courses] Módulo de cursos (SGC-228): sus imports van debajo de esta línea.
 
@@ -86,6 +91,17 @@ export function createApp({ env, db, mongoClient, dummyPasswordHash, integration
   api.use('/notifications', createNotificationsRouter(notificationStream, guards));
 
   // [module:catalogs] Composición y rutas del módulo de catálogos (SGC-221) debajo de esta línea.
+  // El módulo de cursos reasigna services.countCoursesUsing en su bloque (DB-12).
+  services.countCoursesUsing = async () => 0;
+  const catalogsService = createCatalogsService({
+    catalogsRepository: createCatalogsRepository(db),
+    countCoursesUsing: (referenceField, itemId) =>
+      services.countCoursesUsing(referenceField, itemId),
+    countUsersBySchool: usersService.countBySchool,
+    processCsv: createCsvProcessor({ pythonBin: env.pythonBin }),
+  });
+  services.schoolExists = catalogsService.schoolExists;
+  api.use('/catalogs', createCatalogsRouter(createCatalogsController(catalogsService), guards));
 
   // [module:courses] Composición y rutas del módulo de cursos (SGC-228) debajo de esta línea.
 
