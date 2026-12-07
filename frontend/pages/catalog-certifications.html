@@ -3,13 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Certificaciones · Sistema de Gestión de Cursos</title>
+    <title data-i18n="catalogs.items.certifications.documentTitle">
+      Certificaciones · Sistema de Gestión de Cursos
+    </title>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <!-- Integración futura: <script type="module" src="/js/pages/catalog.page.js"></script> (K-08, RF-013, RF-015, RF-016) -->
+    <script type="module" src="/js/pages/catalog-certifications.page.js"></script>
+    <!-- K-08 · RF-013, RF-015, RF-016 -->
   </head>
   <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Saltar al contenido principal</a>
+    <a class="visually-hidden-focusable skip-link" href="#main" data-i18n="common.skipToContent"
+      >Saltar al contenido principal</a
+    >
 
     <div class="app-shell">
       <!-- Barra superior móvil (< 768 px) -->
@@ -31,7 +36,13 @@
             <use href="/img/icons.svg#i-menu"></use>
           </svg>
         </button>
-        <p class="app-mobilebar__title" aria-hidden="true">Certificaciones</p>
+        <p
+          class="app-mobilebar__title"
+          aria-hidden="true"
+          data-i18n="catalogs.items.certifications.title"
+        >
+          Certificaciones
+        </p>
         <a
           class="icon-button icon-button--on-brand"
           href="/pages/notifications.html"
@@ -241,8 +252,16 @@
         >
           <nav aria-label="Ruta de navegación" data-i18n-attr="aria-label:shell.breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="/pages/catalogs.html">Catálogos</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Certificaciones</li>
+              <li class="breadcrumb-item">
+                <a href="/pages/catalogs.html" data-i18n="nav.catalogs">Catálogos</a>
+              </li>
+              <li
+                class="breadcrumb-item active"
+                aria-current="page"
+                data-i18n="catalogs.items.certifications.title"
+              >
+                Certificaciones
+              </li>
             </ol>
           </nav>
           <div class="app-topbar__actions">
@@ -368,123 +387,202 @@
         <main id="main" class="app-content" tabindex="-1">
           <div class="page-header">
             <div class="page-header__text">
-              <h1 class="page-header__title page-header__title--mobile-hidden">Certificaciones</h1>
-              <p class="page-header__subtitle">Nombre único · incluye siempre «No tiene»</p>
+              <h1
+                class="page-header__title page-header__title--mobile-hidden"
+                data-i18n="catalogs.items.certifications.title"
+              >
+                Certificaciones
+              </h1>
+              <p class="page-header__subtitle">
+                <span data-i18n="catalogs.items.certifications.subtitle"
+                  >Nombre único · incluye siempre «No tiene»</span
+                ><span data-field="total"></span>
+              </p>
             </div>
             <div class="page-header__actions">
-              <button class="btn btn-primary" type="button" data-action="create-catalog-item">
+              <button class="btn btn-primary" type="button" data-action="create-item">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-plus"></use></svg
-                >Registrar certificación
+                ><span data-i18n="catalogs.items.certifications.register"
+                  >Registrar certificación</span
+                >
               </button>
             </div>
           </div>
+          <!-- A11Y-26: anuncia el total de resultados sin mover el foco -->
+          <p class="visually-hidden" role="status" data-list-status></p>
           <div class="catalog-layout">
             <nav class="catalog-nav" aria-labelledby="catalog-nav-title">
-              <p class="catalog-nav__title" id="catalog-nav-title">Catálogos</p>
+              <p class="catalog-nav__title" id="catalog-nav-title" data-i18n="catalogs.nav.title">
+                Catálogos
+              </p>
               <ul class="catalog-nav__list">
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalog-schools.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-building-2"></use></svg
-                    ><span class="catalog-nav__name">Escuelas</span
-                    ><span class="catalog-nav__count"
-                      >7<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-schools.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-building-2"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.schools.title"
+                      >Escuelas</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="schools" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalog-degree-programs.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-graduation-cap"></use></svg
-                    ><span class="catalog-nav__name">Carreras</span
-                    ><span class="catalog-nav__count"
-                      >18<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-degree-programs.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-graduation-cap"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.degreePrograms.title"
+                      >Carreras</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="degree-programs" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalog-sfia-areas.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-layers"></use></svg
-                    ><span class="catalog-nav__name">Áreas SFIA</span
-                    ><span class="catalog-nav__count"
-                      >12<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-sfia-areas.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-layers"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.sfiaAreas.title"
+                      >Áreas SFIA</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="sfia-areas" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalogs.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-tag"></use></svg
-                    ><span class="catalog-nav__name">Temáticas</span
-                    ><span class="catalog-nav__count"
-                      >30<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-topics.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-tag"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.topics.title"
+                      >Temáticas</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="topics" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalogs.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-book-open"></use></svg
-                    ><span class="catalog-nav__name">Metodologías de aprendizaje</span
-                    ><span class="catalog-nav__count"
-                      >8<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-learning-methodologies.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-book-open"></use>
+                    </svg>
+                    <span
+                      class="catalog-nav__name"
+                      data-i18n="catalogs.items.learningMethodologies.title"
+                      >Metodologías de aprendizaje</span
+                    >
+                    <span
+                      class="catalog-nav__count"
+                      data-catalog-count="learning-methodologies"
+                      hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalog-complexity-levels.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-lock"></use></svg
-                    ><span class="catalog-nav__name">Niveles de complejidad</span
-                    ><span class="catalog-nav__count"
-                      >5<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-complexity-levels.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-lock"></use>
+                    </svg>
+                    <span
+                      class="catalog-nav__name"
+                      data-i18n="catalogs.items.complexityLevels.title"
+                      >Niveles de complejidad</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="complexity-levels" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalogs.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-badge-check"></use></svg
-                    ><span class="catalog-nav__name">Casas certificadoras</span
-                    ><span class="catalog-nav__count"
-                      >9<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-certifying-bodies.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-badge-check"></use>
+                    </svg>
+                    <span
+                      class="catalog-nav__name"
+                      data-i18n="catalogs.items.certifyingBodies.title"
+                      >Casas certificadoras</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="certifying-bodies" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
                   <a
                     class="catalog-nav__link"
                     href="/pages/catalog-certifications.html"
                     aria-current="page"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-circle-check"></use></svg
-                    ><span class="catalog-nav__name">Certificaciones</span
-                    ><span class="catalog-nav__count"
-                      >14<span class="visually-hidden"> elementos</span></span
-                    ></a
                   >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-check"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.certifications.title"
+                      >Certificaciones</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="certifications" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalogs.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-lock"></use></svg
-                    ><span class="catalog-nav__name">Estados de curso</span
-                    ><span class="catalog-nav__count"
-                      >5<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-course-statuses.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-lock"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.courseStatuses.title"
+                      >Estados de curso</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="course-statuses" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
                 <li>
-                  <a class="catalog-nav__link" href="/pages/catalogs.html"
-                    ><svg class="icon" aria-hidden="true" focusable="false">
-                      <use href="/img/icons.svg#i-lock"></use></svg
-                    ><span class="catalog-nav__name">Moneda</span
-                    ><span class="catalog-nav__count"
-                      >2<span class="visually-hidden"> elementos</span></span
-                    ></a
-                  >
+                  <a class="catalog-nav__link" href="/pages/catalog-modalities.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-lock"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.modalities.title"
+                      >Modalidades</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="modalities" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="catalog-nav__link" href="/pages/catalog-currencies.html">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-lock"></use>
+                    </svg>
+                    <span class="catalog-nav__name" data-i18n="catalogs.items.currencies.title"
+                      >Moneda</span
+                    >
+                    <span class="catalog-nav__count" data-catalog-count="currencies" hidden
+                      ><span aria-hidden="true" data-field="value"></span
+                      ><span class="visually-hidden" data-field="label"></span
+                    ></span>
+                  </a>
                 </li>
               </ul>
             </nav>
@@ -493,193 +591,249 @@
                 class="filter-bar"
                 role="search"
                 aria-label="Buscar en el catálogo"
+                data-i18n-attr="aria-label:catalogs.list.searchLabel"
                 data-form="catalog-search"
               >
                 <div class="search-field">
                   <svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/img/icons.svg#i-search"></use>
                   </svg>
-                  <label class="visually-hidden" for="certification-search"
+                  <label
+                    class="visually-hidden"
+                    for="catalog-search"
+                    data-i18n="catalogs.list.searchByName"
                     >Buscar por nombre</label
                   >
                   <input
                     class="form-control"
-                    id="certification-search"
+                    id="catalog-search"
                     name="q"
                     type="search"
                     placeholder="Buscar por nombre"
+                    data-i18n-attr="placeholder:catalogs.list.searchByName"
+                    autocomplete="off"
                   />
                 </div>
-                <button class="btn btn-primary visually-hidden-focusable" type="submit">
+
+                <button
+                  class="btn btn-primary visually-hidden-focusable"
+                  type="submit"
+                  data-i18n="common.search"
+                >
                   Buscar
                 </button>
               </form>
-              <section class="data-card mb-4" aria-labelledby="certifications-caption">
-                <div class="table-responsive" tabindex="0">
+              <section
+                class="data-card mb-4"
+                aria-labelledby="catalog-caption"
+                aria-busy="true"
+                data-catalog-card
+              >
+                <div class="empty-state" role="status" data-state-panel="loading">
+                  <div class="spinner-border text-primary" aria-hidden="true"></div>
+                  <p class="empty-state__description" data-i18n="common.loading">Cargando…</p>
+                </div>
+                <div class="table-responsive" tabindex="0" data-state-panel="ready" hidden>
                   <table class="table table-hover">
-                    <caption class="visually-hidden" id="certifications-caption">
+                    <caption
+                      class="visually-hidden"
+                      id="catalog-caption"
+                      data-i18n="catalogs.items.certifications.caption"
+                    >
                       Certificaciones registradas
                     </caption>
                     <thead>
                       <tr>
-                        <th scope="col">Nombre</th>
-                        <th class="text-end" scope="col">En uso</th>
-                        <th class="text-end" scope="col">Acciones</th>
+                        <th scope="col" data-i18n="catalogs.list.columns.name">Nombre</th>
+                        <th
+                          class="d-none d-xl-table-cell"
+                          scope="col"
+                          data-i18n="catalogs.list.columns.description"
+                        >
+                          Descripción
+                        </th>
+                        <th class="text-end" scope="col" data-i18n="common.actions">Acciones</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row">
-                          <span class="d-flex flex-wrap align-items-center gap-2"
-                            ><span class="fw-semibold">No tiene</span
-                            ><span class="tag"
-                              ><svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-lock"></use></svg
-                              >Opción del sistema</span
-                            ></span
-                          >
-                        </th>
-                        <td class="text-end text-tabular fw-semibold">204 cursos</td>
-                        <td class="text-end text-body-secondary small">
-                          Siempre disponible · no se elimina
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="fw-normal" scope="row">AWS Certified Cloud Practitioner</th>
-                        <td class="text-end text-tabular fw-semibold">6 cursos</td>
-                        <td>
-                          <div class="data-table__actions">
-                            <button
-                              class="icon-button"
-                              type="button"
-                              data-action="edit-catalog-item"
-                              aria-label="Editar certificación AWS Certified Cloud Practitioner"
-                            >
-                              <svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-pencil"></use>
-                              </svg>
-                            </button>
-                            <button
-                              class="icon-button icon-button--danger"
-                              type="button"
-                              data-action="delete-catalog-item"
-                              aria-label="Eliminar certificación AWS Certified Cloud Practitioner"
-                            >
-                              <svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-trash-2"></use>
-                              </svg>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="fw-normal" scope="row">Cisco CCNA</th>
-                        <td class="text-end text-tabular fw-semibold">9 cursos</td>
-                        <td>
-                          <div class="data-table__actions">
-                            <button
-                              class="icon-button"
-                              type="button"
-                              data-action="edit-catalog-item"
-                              aria-label="Editar certificación Cisco CCNA"
-                            >
-                              <svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-pencil"></use>
-                              </svg>
-                            </button>
-                            <button
-                              class="icon-button icon-button--danger"
-                              type="button"
-                              data-action="delete-catalog-item"
-                              aria-label="Eliminar certificación Cisco CCNA"
-                            >
-                              <svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-trash-2"></use>
-                              </svg>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="fw-normal" scope="row">Scrum Fundamentals Certified</th>
-                        <td class="text-end text-tabular">0</td>
-                        <td>
-                          <div class="data-table__actions">
-                            <button
-                              class="icon-button"
-                              type="button"
-                              data-action="edit-catalog-item"
-                              aria-label="Editar certificación Scrum Fundamentals Certified"
-                            >
-                              <svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-pencil"></use>
-                              </svg>
-                            </button>
-                            <button
-                              class="icon-button icon-button--danger"
-                              type="button"
-                              data-action="delete-catalog-item"
-                              aria-label="Eliminar certificación Scrum Fundamentals Certified"
-                            >
-                              <svg class="icon" aria-hidden="true" focusable="false">
-                                <use href="/img/icons.svg#i-trash-2"></use>
-                              </svg>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
+                    <tbody data-catalog-rows></tbody>
                   </table>
                 </div>
-                <div class="data-card__footer">
-                  <p class="data-card__summary">Mostrando 1–4 de 14</p>
-                  <nav aria-label="Paginación de certificaciones">
+                <div class="data-card__footer" data-state-panel="ready" hidden>
+                  <p class="data-card__summary" data-field="summary"></p>
+                  <nav
+                    aria-label="Paginación del catálogo"
+                    data-i18n-attr="aria-label:catalogs.list.paginationLabel"
+                  >
                     <ul class="pagination">
                       <li class="page-item disabled">
-                        <span class="page-link"
-                          ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-chevron-left"></use></svg
-                          ><span class="visually-hidden">Página anterior</span></span
+                        <button
+                          class="page-link"
+                          type="button"
+                          data-action="previous-page"
+                          aria-label="Página anterior"
+                          data-i18n-attr="aria-label:catalogs.list.previousPage"
+                          disabled
                         >
+                          <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-chevron-left"></use>
+                          </svg>
+                        </button>
                       </li>
                       <li class="page-item active">
-                        <a
+                        <span class="page-link" aria-current="page" data-field="page"></span>
+                      </li>
+                      <li class="page-item disabled">
+                        <button
                           class="page-link"
-                          href="/pages/catalog-certifications.html"
-                          aria-current="page"
-                          >1</a
-                        >
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="/pages/catalog-certifications.html">2</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="/pages/catalog-certifications.html">3</a>
-                      </li>
-                      <li class="page-item pagination__gap" aria-hidden="true">…</li>
-                      <li class="page-item">
-                        <a class="page-link" href="/pages/catalog-certifications.html">5</a>
-                      </li>
-                      <li class="page-item">
-                        <a
-                          class="page-link"
-                          href="/pages/catalog-certifications.html"
+                          type="button"
+                          data-action="next-page"
                           aria-label="Página siguiente"
-                          ><svg class="icon icon--sm" aria-hidden="true" focusable="false">
-                            <use href="/img/icons.svg#i-chevron-right"></use></svg
-                        ></a>
+                          data-i18n-attr="aria-label:catalogs.list.nextPage"
+                          disabled
+                        >
+                          <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-chevron-right"></use>
+                          </svg>
+                        </button>
                       </li>
                     </ul>
                   </nav>
                 </div>
+                <!-- Catálogo sin elementos -->
+                <div class="empty-state" role="status" data-state-panel="empty" hidden>
+                  <span class="icon-circle icon-circle--lg"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-circle-check"></use></svg
+                  ></span>
+                  <h2 class="empty-state__title" data-i18n="catalogs.list.emptyTitle">
+                    Aún no hay elementos en este catálogo
+                  </h2>
+                  <p class="empty-state__description" data-i18n="catalogs.list.emptyDescription">
+                    Use el botón de registrar para agregar el primero.
+                  </p>
+                </div>
+                <!-- Búsqueda sin resultados (RF-016 CA3) -->
+                <div class="empty-state" role="status" data-state-panel="no-results" hidden>
+                  <span class="icon-circle icon-circle--lg"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-search"></use></svg
+                  ></span>
+                  <h2 class="empty-state__title" data-i18n="catalogs.list.noResultsTitle">
+                    No hay elementos que coincidan
+                  </h2>
+                  <p
+                    class="empty-state__description"
+                    data-i18n="catalogs.list.noResultsDescription"
+                  >
+                    La búsqueda no distingue mayúsculas ni tildes.
+                  </p>
+                  <button
+                    class="btn btn-outline-primary"
+                    type="button"
+                    data-action="clear-search"
+                    data-i18n="common.clearSearch"
+                  >
+                    Limpiar búsqueda
+                  </button>
+                </div>
+                <!-- Error de carga con reintento; la búsqueda se conserva -->
+                <div class="empty-state" role="alert" data-state-panel="error" hidden>
+                  <span class="icon-circle icon-circle--lg icon-circle--error"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-wifi-off"></use></svg
+                  ></span>
+                  <h2 class="empty-state__title" data-i18n="catalogs.list.errorTitle">
+                    No pudimos cargar el catálogo
+                  </h2>
+                  <p class="empty-state__description" data-i18n="catalogs.list.errorDescription">
+                    Revise su conexión. Su búsqueda se conservó.
+                  </p>
+                  <button class="btn btn-outline-primary" type="button" data-action="retry-load">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/img/icons.svg#i-refresh-cw"></use></svg
+                    ><span data-i18n="common.retry">Reintentar</span>
+                  </button>
+                </div>
+                <template data-template="catalog-row">
+                  <tr>
+                    <th class="fw-normal" scope="row" data-field="name"></th>
+                    <td class="d-none d-xl-table-cell">
+                      <span data-field="description"></span
+                      ><span data-no-description
+                        ><span class="text-body-secondary" aria-hidden="true">—</span
+                        ><span class="visually-hidden" data-i18n="catalogs.list.noDescription"
+                          >Sin descripción</span
+                        ></span
+                      >
+                    </td>
+                    <td>
+                      <div class="data-table__actions">
+                        <button
+                          class="icon-button"
+                          type="button"
+                          data-action="edit-item"
+                          data-item-id=""
+                        >
+                          <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-pencil"></use>
+                          </svg>
+                        </button>
+                        <button
+                          class="icon-button icon-button--danger"
+                          type="button"
+                          data-action="delete-item"
+                          data-item-id=""
+                        >
+                          <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-trash-2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+                <!-- RF-013 CA3: «No tiene» es una opción del sistema; no se edita ni se elimina -->
+                <template data-template="catalog-system-row">
+                  <tr>
+                    <th scope="row">
+                      <span class="d-flex flex-wrap align-items-center gap-2"
+                        ><span class="fw-semibold" data-field="name"></span
+                        ><span class="tag"
+                          ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/img/icons.svg#i-lock"></use></svg
+                          ><span data-i18n="catalogs.list.systemOption"
+                            >Opción del sistema</span
+                          ></span
+                        ></span
+                      >
+                    </th>
+                    <td class="d-none d-xl-table-cell">
+                      <span data-field="description"></span
+                      ><span data-no-description
+                        ><span class="text-body-secondary" aria-hidden="true">—</span
+                        ><span class="visually-hidden" data-i18n="catalogs.list.noDescription"
+                          >Sin descripción</span
+                        ></span
+                      >
+                    </td>
+                    <td
+                      class="text-end text-body-secondary small"
+                      data-i18n="catalogs.list.systemProtected"
+                    >
+                      Siempre disponible · no se elimina
+                    </td>
+                  </tr>
+                </template>
               </section>
               <div class="alert alert-info">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-info"></use>
                 </svg>
                 <div>
-                  <h2 class="alert-heading">Regla RN-25</h2>
-                  <p>
+                  <h2 class="alert-heading" data-i18n="catalogs.items.certifications.hintTitle">
+                    Certificación y casa certificadora
+                  </h2>
+                  <p data-i18n="catalogs.items.certifications.hintText">
                     Si el curso tiene una certificación distinta de «No tiene», la casa
                     certificadora es obligatoria al enviar.
                   </p>
@@ -687,13 +841,6 @@
               </div>
             </div>
           </div>
-          <p class="demo-note">
-            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
-              <use href="/img/icons.svg#i-info"></use>
-            </svg>
-            Vista estática de demostración: los datos son ficticios y las acciones no están
-            conectadas.
-          </p>
         </main>
       </div>
 
@@ -705,7 +852,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-layout-dashboard"></use></svg></span
-              >Inicio</a
+              ><span data-i18n="nav.home">Inicio</span></a
             >
           </li>
           <li>
@@ -713,7 +860,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-user"></use></svg></span
-              >Usuarios</a
+              ><span data-i18n="nav.users">Usuarios</span></a
             >
           </li>
           <li>
@@ -721,7 +868,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-book-open"></use></svg></span
-              >Cursos</a
+              ><span data-i18n="nav.courses">Cursos</span></a
             >
           </li>
           <li>
@@ -729,7 +876,7 @@
               ><span class="app-bottomnav__icon"
                 ><svg class="icon" aria-hidden="true" focusable="false">
                   <use href="/img/icons.svg#i-bell"></use></svg></span
-              >Avisos</a
+              ><span data-i18n="nav.notices">Avisos</span></a
             >
           </li>
         </ul>
@@ -773,6 +920,207 @@
           </p>
         </div>
         <ul class="notification-list" data-notification-list hidden></ul>
+      </div>
+    </div>
+
+    <!-- K-05: registrar o editar un elemento; el título lo llena catalog-form.view.js (RF-010 a RF-013) -->
+    <div
+      class="modal fade"
+      id="catalog-item-modal"
+      tabindex="-1"
+      aria-labelledby="catalog-item-modal-title"
+      aria-describedby="catalog-item-modal-description"
+      data-modal="catalog-item"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="catalog-item-form" data-form="catalog-item" novalidate>
+          <div class="modal-header">
+            <div class="flex-grow-1">
+              <h2 class="modal-title" id="catalog-item-modal-title" data-field="title"></h2>
+              <p
+                class="modal-description"
+                id="catalog-item-modal-description"
+                data-i18n="catalogs.form.description"
+              >
+                El elemento queda disponible de inmediato en los formularios de curso.
+              </p>
+            </div>
+            <button
+              class="btn-close"
+              type="button"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+              data-i18n-attr="aria-label:catalogs.form.close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label" for="catalog-item-name"
+                ><span data-i18n="catalogs.form.name">Nombre</span>
+                <span class="required-mark" aria-hidden="true">*</span
+                ><span class="visually-hidden" data-i18n="common.requiredHint"
+                  >(obligatorio)</span
+                ></label
+              >
+              <input
+                class="form-control"
+                id="catalog-item-name"
+                name="name"
+                type="text"
+                autocomplete="off"
+                required
+                data-initial-focus
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="catalog-item-description"
+                ><span data-i18n="catalogs.form.descriptionField">Descripción</span>
+                <span class="form-label__optional" data-i18n="catalogs.form.optional"
+                  >(opcional)</span
+                ></label
+              >
+              <textarea
+                class="form-control"
+                id="catalog-item-description"
+                name="description"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              class="btn btn-outline-primary"
+              type="button"
+              data-bs-dismiss="modal"
+              data-i18n="common.cancel"
+            >
+              Cancelar
+            </button>
+            <button class="btn btn-primary" type="submit">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-check"></use></svg
+              ><span data-i18n="common.save">Guardar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirmación destructiva para eliminar un elemento (RF-015 CA1, CA3); mismo patrón que U-06 -->
+    <div
+      class="modal fade"
+      id="delete-item-modal"
+      tabindex="-1"
+      aria-labelledby="delete-item-modal-title"
+      aria-describedby="delete-item-modal-description"
+      data-modal="delete-item"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <span class="icon-circle icon-circle--error"
+              ><svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-triangle-alert"></use></svg
+            ></span>
+            <div class="flex-grow-1">
+              <h2 class="modal-title" id="delete-item-modal-title" data-field="title"></h2>
+              <p
+                class="modal-description"
+                id="delete-item-modal-description"
+                data-i18n="catalogs.delete.description"
+              >
+                Dejará de ofrecerse en los formularios. Esta acción no se puede deshacer.
+              </p>
+            </div>
+            <button
+              class="btn-close"
+              type="button"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+              data-i18n-attr="aria-label:catalogs.form.close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="rounded-3 bg-body-tertiary p-3">
+              <p class="fw-semibold mb-0" data-field="name"></p>
+              <p class="text-body-secondary small mb-0" data-field="code"></p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              class="btn btn-outline-primary"
+              type="button"
+              data-bs-dismiss="modal"
+              data-initial-focus
+              data-i18n="common.cancel"
+            >
+              Cancelar
+            </button>
+            <button
+              class="btn btn-danger"
+              type="button"
+              data-action="confirm-delete"
+              data-i18n="common.delete"
+            >
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- K-07: eliminación bloqueada por elemento en uso (RF-015 CA2, RN-27) -->
+    <div
+      class="modal fade"
+      id="catalog-item-in-use-modal"
+      tabindex="-1"
+      aria-labelledby="catalog-item-in-use-modal-title"
+      aria-describedby="catalog-item-in-use-modal-description"
+      data-modal="item-in-use"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <span class="icon-circle icon-circle--warning"
+              ><svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/icons.svg#i-lock"></use></svg
+            ></span>
+            <div class="flex-grow-1">
+              <h2 class="modal-title" id="catalog-item-in-use-modal-title" data-field="title"></h2>
+              <p
+                class="modal-description"
+                id="catalog-item-in-use-modal-description"
+                data-i18n="catalogs.delete.blockedDescription"
+              >
+                Solo se pueden eliminar elementos que ningún curso, usuario ni carrera utiliza.
+              </p>
+            </div>
+            <button
+              class="btn-close"
+              type="button"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+              data-i18n-attr="aria-label:catalogs.form.close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="rounded-3 bg-body-tertiary p-3">
+              <p class="fw-semibold mb-0" data-field="name"></p>
+              <p class="text-body-secondary small mb-0" data-field="code"></p>
+              <p class="text-body-secondary small mb-0" data-field="usage"></p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              class="btn btn-primary"
+              type="button"
+              data-bs-dismiss="modal"
+              data-i18n="common.understood"
+            >
+              Entendido
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </body>
